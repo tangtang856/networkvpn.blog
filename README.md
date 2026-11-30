@@ -1,4 +1,4 @@
-# NetworkVPN.blog - 2025 专业中文机场推荐与科学上网节点评测门户
+# NetworkVPN.blog - 2027 专业中文机场推荐与科学上网节点评测门户
 
 > **正式域名**：[https://networkvpn.blog](https://networkvpn.blog)  
 > **GitHub 仓库**：[https://github.com/tangtang856/networkvpn.blog](https://github.com/tangtang856/networkvpn.blog)  
@@ -79,7 +79,7 @@ networkvpn.blog/
 │   └── streaming/                 # 4K流媒体超清加速
 │
 ├── ranking/                       # 排行榜体系
-│   ├── overall/                   # 2025年度综合实力排行榜
+│   ├── overall/                   # 2027年度综合实力排行榜
 │   ├── value/                     # 最高性价比排行榜 (单价折算)
 │   ├── budget/                    # 低预算平价排行榜
 │   └── stable/                    # 晚高峰零丢包稳定性排行榜

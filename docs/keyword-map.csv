@@ -1,13 +1,13 @@
 Keyword,Intent,Target URL,Page Type,Priority,Title,H1
-机场推荐,Transactional/Commercial,index.html,Homepage,P0,2025机场推荐与性价比节点测评指南 | NetworkVPN.blog,2025年优质机场推荐与科学上网节点选购指南
-梯子推荐,Commercial,index.html,Homepage,P0,2025机场推荐与性价比节点测评指南 | NetworkVPN.blog,2025年优质机场推荐与科学上网节点选购指南
-性价比机场,Commercial,recommend/budget/index.html,Category,P0,高性价比机场推荐 | 2025平价稳定梯子节点汇总,高性价比机场与平价翻墙梯子推荐清单
+机场推荐,Transactional/Commercial,index.html,Homepage,P0,2027机场推荐与性价比节点测评指南 | NetworkVPN.blog,2027年优质机场推荐与科学上网节点选购指南
+梯子推荐,Commercial,index.html,Homepage,P0,2027机场推荐与性价比节点测评指南 | NetworkVPN.blog,2027年优质机场推荐与科学上网节点选购指南
+性价比机场,Commercial,recommend/budget/index.html,Category,P0,高性价比机场推荐 | 2027平价稳定梯子节点汇总,高性价比机场与平价翻墙梯子推荐清单
 稳定机场,Commercial,recommend/stable/index.html,Category,P0,高可用稳定机场推荐 | 晚高峰抗封锁专线节点选购,晚高峰零丢包与超稳定专线机场节点推荐
-机场节点,Informational/Commercial,airport/index.html,Hub,P0,2025全球高速机场节点大全与选购数据库,精选高速机场节点与主流线路数据库
+机场节点,Informational/Commercial,airport/index.html,Hub,P0,2027全球高速机场节点大全与选购数据库,精选高速机场节点与主流线路数据库
 vpn,Informational,blog/what-is-airport-vs-vpn/index.html,Article,P1,机场与传统VPN有什么区别？技术原理解析与选购建议,深度解析：机场（Proxy）与传统商业VPN的核心区别
 vpn机场,Commercial,recommend/premium/index.html,Category,P1,优质VPN机场与高端IEPL专线节点推荐,高端专线VPN机场：超低延迟与外企商务级连接
-vpn节点,Informational/Commercial,ranking/overall/index.html,Ranking,P0,2025年度机场综合实力排行榜 | 顶级翻墙节点测评,2025年度机场节点综合实力排行榜
-vpn推荐,Commercial,ranking/value/index.html,Ranking,P0,2025最高性价比VPN与机场推荐排行榜,2025年度最高性价比梯子与节点排名榜单
+vpn节点,Informational/Commercial,ranking/overall/index.html,Ranking,P0,2027年度机场综合实力排行榜 | 顶级翻墙节点测评,2027年度机场节点综合实力排行榜
+vpn推荐,Commercial,ranking/value/index.html,Ranking,P0,2027最高性价比VPN与机场推荐排行榜,2027年度最高性价比梯子与节点排名榜单
 便宜机场,Transactional,ranking/budget/index.html,Ranking,P1,低预算平价机场排行榜 | 学生党百兆流量梯子,低预算平价机场与学生党备用梯子排行榜
 新手梯子,Informational,recommend/beginner/index.html,Category,P1,新手友好型机场推荐 | 一键客户端免配置教程,零基础新手入门机场与傻瓜式一键客户端推荐
 AI解锁机场,Commercial,recommend/ai/index.html,Category,P1,ChatGPT与Claude专用解锁机场节点推荐,针对OpenAI与Claude优化的原生IP高纯净度机场

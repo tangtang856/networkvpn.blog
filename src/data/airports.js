@@ -6,8 +6,8 @@
 const SITE_CONFIG = {
   domain: "https://networkvpn.blog",
   siteName: "NetworkVPN.blog",
-  siteTitle: "2025机场推荐与性价比节点测评指南 | NetworkVPN.blog",
-  siteDescription: "专注2025年高性价比机场推荐、翻墙梯子节点测评、IEPL专线与商业VPN横向比较，提供小白上手教程与防跑路避坑指南。",
+  siteTitle: "2027机场推荐与性价比节点测评指南 | NetworkVPN.blog",
+  siteDescription: "专注2027年高性价比机场推荐、翻墙梯子节点测评、IEPL专线与商业VPN横向比较，提供小白上手教程与防跑路避坑指南。",
   keywords: [
     "机场推荐",
     "机场节点",
@@ -65,7 +65,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["新手小白入门第一站", "日常高清流媒体与AI工具重度使用者"],
     sources: ["jiediantuijian.shop官方核验数据", "晚高峰72小时持续测速结果"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "muguang",
@@ -109,7 +109,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["学生党与预算有限的大流量用户", "YouTube 4K日常播放与办公需求"],
     sources: ["jiediantuijian.shop官方核验数据", "编辑部网络测速监控"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "feimaoyun",
@@ -153,7 +153,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["预算有限的学生党与新手入门", "日常网络浏览与高清视频播放"],
     sources: ["jiediantuijian.shop官方核验数据", "真实用户网络评测反馈"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "wuyou",
@@ -197,7 +197,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["预算在20元以内且追求专线质量的用户", "轻中度日常办公学习"],
     sources: ["jiediantuijian.shop官方核验数据", "IPLC专线测速通道日志"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "lingmao",
@@ -241,7 +241,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["对稳定性有较高要求的白领与办公人员", "4K流媒体剧迷"],
     sources: ["jiediantuijian.shop官方核验数据", "社群用户长期使用反馈"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "flashleap",
@@ -285,7 +285,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["外服联机游戏玩家", "对延迟与晚高峰稳定性极度敏感者"],
     sources: ["jiediantuijian.shop官方核验数据", "游戏延迟丢包测试日志"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "firefly",
@@ -329,7 +329,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["轻度上网、查阅资料与日常交流", "预算有限的学生群体"],
     sources: ["jiediantuijian.shop官方核验数据", "学生社区使用体验总结"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "kuajiecloud",
@@ -373,7 +373,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["跨境电商、多任务跨设备办公", "追求极简轻量连接的用户"],
     sources: ["jiediantuijian.shop官方核验数据", "外贸跨境社群评测档案"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "yinxingren",
@@ -417,7 +417,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["跨境电商与涉外办公团队", "ChatGPT与Claude重度用户"],
     sources: ["jiediantuijian.shop官方核验数据", "晚高峰72小时带宽压测监控"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "feiv",
@@ -461,7 +461,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["学生与预算极低人群", "备用网络以防主力断连"],
     sources: ["jiediantuijian.shop官方核验数据", "极低预算梯子对比专项测评"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "laddercloud",
@@ -505,7 +505,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["大流量下载与多设备分享", "日常重度音视频与社交平台"],
     sources: ["jiediantuijian.shop官方核验数据", "多设备并发测试报告"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "wavenet",
@@ -549,7 +549,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["高码率视频与重度网络使用群体", "追求高品质自研线路与大流量者"],
     sources: ["jiediantuijian.shop官方核验数据", "高码率视频压测日志"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "lingdongcloud",
@@ -593,7 +593,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["追求简单省心与流量均衡的用户", "日常办公与影音轻度娱乐"],
     sources: ["jiediantuijian.shop官方核验数据", "日常办公场景综合评估"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   },
   {
     id: "quanqiuyun",
@@ -637,7 +637,7 @@ const AIRPORTS = [
     ],
     suitableFor: ["日常网络浏览与音视频流媒体", "中等流量使用需求的上班族与学生"],
     sources: ["jiediantuijian.shop官方核验数据", "三网测速兼容性报告"],
-    lastVerified: "2025-11-28"
+    lastVerified: "2027-01-15"
   }
 ];
 

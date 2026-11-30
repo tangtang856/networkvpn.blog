@@ -108,7 +108,7 @@ function renderFooter(rel) {
         </div>
       </div>
       <div class="footer-bottom">
-        <div>&copy; 2025 NetworkVPN.blog. 保留所有权利。严禁用于非法网络活动。</div>
+        <div>&copy; 2027 NetworkVPN.blog. 保留所有权利。严禁用于非法网络活动。</div>
         <div>正式域名：<a href="https://networkvpn.blog" target="_blank" rel="noopener" style="color: #94a3b8;">networkvpn.blog</a></div>
       </div>
     </div>
@@ -290,9 +290,9 @@ function buildHomepage() {
       <div class="container">
         <div class="hero-tag">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          2025 专业中文机场推荐与科学上网节点评测中心
+          2027 专业中文机场推荐与科学上网节点评测中心
         </div>
-        <h1 class="hero-title">2025年优质机场推荐与科学上网节点选购指南</h1>
+        <h1 class="hero-title">2027年优质机场推荐与科学上网节点选购指南</h1>
         <p class="hero-desc">
           精选全网 14 大主流高性价比机场、翻墙梯子节点与高端 IEPL/IPLC 专线服务。所有推荐均提取真实起步价格、月流量配额、晚高峰实测速度及官方优惠码，杜绝虚假跑路年付陷阱。
         </p>
@@ -328,7 +328,7 @@ function buildHomepage() {
       <div class="container">
         <div class="section-header text-center">
           <div class="section-subtitle">Top Selection</div>
-          <h2 class="section-title">2025 精选热门机场与高速节点推荐</h2>
+          <h2 class="section-title">2027 精选热门机场与高速节点推荐</h2>
           <p class="section-desc">结合晚高峰实测速度、每GB单价与真实用户口碑，为您重点推荐 6 家标杆品牌：</p>
         </div>
         <div class="cards-grid">
@@ -342,7 +342,7 @@ function buildHomepage() {
       <div class="container">
         <div class="section-header">
           <div class="section-subtitle">Performance Board</div>
-          <h2 class="section-title">2025 梯子与机场节点 14 强综合实力排行榜</h2>
+          <h2 class="section-title">2027 梯子与机场节点 14 强综合实力排行榜</h2>
           <p class="section-desc">所有起步价格与月流量均经官方文档与测速核验，可直接通过右侧官网直达按钮订阅：</p>
         </div>
         <div class="table-responsive">
@@ -624,8 +624,8 @@ function buildHomepage() {
   `;
 
   const html = renderPage({
-    title: "2025机场推荐与性价比节点测评指南 | 翻墙梯子选购 | NetworkVPN.blog",
-    description: "专注2025优质机场推荐、翻墙梯子选购指南、IEPL专线节点实测与性价比排行榜。提供微风网络、隐形人、飞猫云等14大主流品牌真实测评与官网直达链接。",
+    title: "2027机场推荐与性价比节点测评指南 | 翻墙梯子选购 | NetworkVPN.blog",
+    description: "专注2027优质机场推荐、翻墙梯子选购指南、IEPL专线节点实测与性价比排行榜。提供微风网络、隐形人、飞猫云等14大主流品牌真实测评与官网直达链接。",
     canonicalPath: "",
     breadcrumbs: [],
     content,
@@ -704,16 +704,16 @@ function buildRankingPages() {
   const rankingTypes = [
     {
       slug: "overall",
-      title: "2025年度机场节点综合实力排行榜 | 顶级翻墙梯子测评",
-      h1: "2025年度机场节点综合实力排行榜 (14强全景)",
+      title: "2027年度机场节点综合实力排行榜 | 顶级翻墙梯子测评",
+      h1: "2027年度机场节点综合实力排行榜 (14强全景)",
       desc: "综合考量骨干线路稳定性、晚高峰速率保障、节点覆盖度、协议兼容性及长期运营信誉的综合榜单。",
       sortFn: (a, b) => b.rating - a.rating,
       badgeText: "综合评分领先"
     },
     {
       slug: "value",
-      title: "2025最高性价比VPN与机场推荐排行榜 | 单价与流量折算",
-      h1: "2025年度最高性价比梯子与节点排名榜单",
+      title: "2027最高性价比VPN与机场推荐排行榜 | 单价与流量折算",
+      h1: "2027年度最高性价比梯子与节点排名榜单",
       desc: "基于套餐价格、实际可用月流量与每GB单价严格折算的性价比排行榜，杜绝虚假大流量陷阱。",
       sortFn: (a, b) => parseFloat(a.unitCost) - parseFloat(b.unitCost),
       badgeText: "每GB单价超值"
@@ -778,8 +778,8 @@ function buildRankingPages() {
   `;
 
   fs.writeFileSync(hubPath, renderPage({
-    title: "2025科学上网机场与梯子排行榜中心 | NetworkVPN.blog",
-    description: "汇聚2025年度机场综合榜、最高性价比榜、低预算平价榜与晚高峰专线稳定性排行榜，数据公开透明。",
+    title: "2027科学上网机场与梯子排行榜中心 | NetworkVPN.blog",
+    description: "汇聚2027年度机场综合榜、最高性价比榜、低预算平价榜与晚高峰专线稳定性排行榜，数据公开透明。",
     canonicalPath: "ranking/index.html",
     breadcrumbs: [{ name: "排行榜中心", url: "ranking/index.html" }],
     content: hubContent,
@@ -898,7 +898,7 @@ function buildRecommendPages() {
   const scenarios = [
     {
       slug: "budget",
-      title: "高性价比机场推荐 | 2025平价稳定梯子节点汇总",
+      title: "高性价比机场推荐 | 2027平价稳定梯子节点汇总",
       h1: "高性价比机场与平价翻墙梯子推荐清单",
       desc: "针对预算在每月4.9元~10元、注重实用性与高流量的用户，精选每GB单价超值且网络不注水的平价梯子服务商。",
       highlightId: "feiv",
@@ -956,7 +956,7 @@ function buildRecommendPages() {
       <div class="container">
         <div class="section-header">
           <div class="section-subtitle">Categories</div>
-          <h1 class="section-title">2025 科学上网机场按需专题推荐指南</h1>
+          <h1 class="section-title">2027 科学上网机场按需专题推荐指南</h1>
           <p class="section-desc">
             没有最好的机场，只有最适合你应用场景的节点。请根据你的核心使用需求，点击进入对应专题专区：
           </p>
@@ -974,7 +974,7 @@ function buildRecommendPages() {
   `;
 
   fs.writeFileSync(hubPath, renderPage({
-    title: "2025科学上网机场按需推荐专题中心 | NetworkVPN.blog",
+    title: "2027科学上网机场按需推荐专题中心 | NetworkVPN.blog",
     description: "汇聚高性价比、高端专线、新手入门、稳定抗封锁、AI专用及4K流媒体全场景机场选购指南。",
     canonicalPath: "recommend/index.html",
     breadcrumbs: [{ name: "推荐专题中心", url: "recommend/index.html" }],
@@ -1094,7 +1094,7 @@ function buildAirportsAndReviews() {
       <div class="container">
         <div class="section-header">
           <div class="section-subtitle">Database Hub</div>
-          <h1 class="section-title">2025 精选 14 大高速机场节点数据库</h1>
+          <h1 class="section-title">2027 精选 14 大高速机场节点数据库</h1>
           <p class="section-desc">
             收录微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云、全球云等 14 大品牌资料：
           </p>
@@ -1138,7 +1138,7 @@ function buildAirportsAndReviews() {
   `;
 
   fs.writeFileSync(hubPath, renderPage({
-    title: "2025全球高速机场节点大全与选购数据库 | NetworkVPN.blog",
+    title: "2027全球高速机场节点大全与选购数据库 | NetworkVPN.blog",
     description: "收录全网经过安全审计与晚高峰实际压测的14大高速机场节点数据库，包含线路类型、起步价格与协议详情。",
     canonicalPath: "airport/index.html",
     breadcrumbs: [{ name: "机场数据库", url: "airport/index.html" }],
@@ -1157,7 +1157,7 @@ function buildAirportsAndReviews() {
       <div class="container">
         <div class="section-header">
           <div class="section-subtitle">Reviews Hub</div>
-          <h1 class="section-title">2025 主流 14 大机场梯子独立深度评测中心</h1>
+          <h1 class="section-title">2027 主流 14 大机场梯子独立深度评测中心</h1>
           <p class="section-desc">
             拒绝盲目吹捧，基于统一客观维度对 14 家机场进行全方位拆解实测，包括晚高峰测速、流媒体解锁测试与套餐价格折算：
           </p>
@@ -1287,7 +1287,7 @@ function buildAirportsAndReviews() {
                 <a href="${relP}compare/index.html" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">加入多机场横向比对</a>
               </div>
               <ul class="widget-list">
-                <li><a href="${relP}ranking/overall/index.html">🏆 查看 2025年度综合榜单</a></li>
+                <li><a href="${relP}ranking/overall/index.html">🏆 查看 2027年度综合榜单</a></li>
                 <li><a href="${relP}guides/windows/index.html">💻 Windows Clash 配置教程</a></li>
                 <li><a href="${relP}guides/ios/index.html">🍏 苹果小火箭配置教程</a></li>
               </ul>
@@ -1564,7 +1564,7 @@ function buildGuidesPages() {
               <div class="article-meta">
                 <span>适用系统：${g.slug.toUpperCase()}</span>
                 <span>推荐客户端：${g.clientName}</span>
-                <span>更新时间：2025-11-28</span>
+                <span>更新时间：2027-11-28</span>
               </div>
             </header>
 
@@ -1580,7 +1580,7 @@ function buildGuidesPages() {
               </p>
               <ol>
                 <li><strong>正版客户端软件：</strong> 请始终从官方 GitHub 或官方应用商店下载，严禁使用第三方论坛二次打包的修改版。</li>
-                <li><strong>有效的机场订阅链接：</strong> 如果您还没有节点，可参考我们的 <a href="${rel}ranking/overall/index.html">2025年度机场综合实力排行榜</a> 或 <a href="${rel}recommend/budget/index.html">平价性价比推荐</a> 获取。</li>
+                <li><strong>有效的机场订阅链接：</strong> 如果您还没有节点，可参考我们的 <a href="${rel}ranking/overall/index.html">2027年度机场综合实力排行榜</a> 或 <a href="${rel}recommend/budget/index.html">平价性价比推荐</a> 获取。</li>
               </ol>
 
               <h2>二、四步极速配置详细步骤</h2>
@@ -1653,7 +1653,7 @@ function buildBlogPosts() {
       title: "机场与传统VPN有什么区别？技术原理解析与选购建议 | NetworkVPN.blog",
       h1: "深度解析：机场（Proxy）与传统商业VPN的核心区别",
       desc: "为什么ExpressVPN或NordVPN在国内容易被封，而基于Shadowsocks/Trojan的机场节点却能流畅稳定？本文为您拆解分流与混淆的底层逻辑。",
-      date: "2025-11-20",
+      date: "2027-11-20",
       contentHtml: `
         <p>在网络搜索“科学上网”或“翻墙梯子”时，大家常会看到两个词：<strong>VPN</strong> 和 <strong>机场</strong>。很多人把它们混为一谈，但从计算机网络与协议原理来看，它们是两类完全不同的技术。</p>
         <h2>一、传统商业 VPN（Virtual Private Network）的本质</h2>
@@ -1668,7 +1668,7 @@ function buildBlogPosts() {
           <li><strong>内网专线（IEPL/IPLC）：</strong> 顶级机场还拥有物理层面的跨境陆缆或海缆专线，数据直接从境内机房传输到境外，根本不过 GFW 国际出口。</li>
         </ul>
         <h2>三、总结与普通用户选购建议</h2>
-        <p>如果您身处中国大陆境内，主要需求是查资料、使用 ChatGPT、看 Netflix 或跨境办公，<strong>基于专线或混淆协议的机场梯子无疑是稳定性和性价比更优的选择</strong>。您可以参考我们的 <a href="../../ranking/overall/index.html">2025年度机场综合榜单</a> 进行选择。</p>
+        <p>如果您身处中国大陆境内，主要需求是查资料、使用 ChatGPT、看 Netflix 或跨境办公，<strong>基于专线或混淆协议的机场梯子无疑是稳定性和性价比更优的选择</strong>。您可以参考我们的 <a href="../../ranking/overall/index.html">2027年度机场综合榜单</a> 进行选择。</p>
       `
     },
     {
@@ -1676,7 +1676,7 @@ function buildBlogPosts() {
       title: "Shadowsocks/Vmess/Trojan/VLESS协议全解析 | 科学上网协议大比拼",
       h1: "代理协议大比拼：SS、Vmess、Trojan、VLESS哪种更安全稳定？",
       desc: "全面剖析主流代理协议的历史演进、加密机制、性能开销与抗封锁表现，教您看懂机场支持协议的技术优劣。",
-      date: "2025-11-22",
+      date: "2027-11-22",
       contentHtml: `
         <p>选择机场时，我们经常在后台看到各种协议名称：Shadowsocks、Vmess、Trojan、Vless 等。不同协议在抗封锁能力、CPU性能消耗与连接延迟上各有千秋。</p>
         <h2>1. Shadowsocks (SS) 与 SS-2022</h2>
@@ -1694,7 +1694,7 @@ function buildBlogPosts() {
       title: "如何科学测试机场速度与真实延迟？晚高峰测速方法 | NetworkVPN.blog",
       h1: "科学测试机场真实网速与晚高峰丢包率的标准方法",
       desc: "告别不靠谱的简单Ping测试，掌握真正的Speedtest单线程跑速、YouTube 4K Connection Speed以及72小时丢包率压测方法。",
-      date: "2025-11-25",
+      date: "2027-11-25",
       contentHtml: `
         <p>很多人测试机场只看客户端里的“延迟测试（Ping）”，看到几十毫秒就以为网速飞快，结果晚上看视频疯狂转圈。本文传授大家专业的测试方法。</p>
         <h2>一、为什么客户端测出的“延迟”不能代表真实网速？</h2>
@@ -1712,7 +1712,7 @@ function buildBlogPosts() {
       title: "如何识别跑路机场风险？买梯子防坑避雷与付款周期攻略 | NetworkVPN.blog",
       h1: "如何识别跑路机场风险？资深玩家教你避开低价年付陷阱",
       desc: "深度揭秘“几十元包年无限流量”背后的资金盘跑路骗局，总结资深老玩家的月付试探法则与多机场容灾避坑策略。",
-      date: "2025-11-26",
+      date: "2027-11-26",
       contentHtml: `
         <p>在科学上网圈，最让人深恶痛绝的莫过于“机场跑路”：刚花了一两百元买了一年套餐，用了不到半个月网站就关停跑路，群聊解散，维权无门。如何才能彻底防范？</p>
         <h2>一、跑路机场的四大经典特征</h2>
@@ -1735,7 +1735,7 @@ function buildBlogPosts() {
       title: "什么是BGP、IPLC、IEPL内网专线？机场专线技术内幕与选购优缺点 | NetworkVPN.blog",
       h1: "什么是BGP、IPLC与IEPL？机场专线技术内幕与选购优缺点",
       desc: "中转、隧道、IPLC与IEPL各代表什么网络架构？为什么单价差了数倍？全面剖析网络质量与价格的真实对应关系。",
-      date: "2025-11-27",
+      date: "2027-11-27",
       contentHtml: `
         <p>在选购机场时，“BGP中转”、“IPLC专线”、“IEPL专线”等术语频繁出现。它们到底有何不同？为什么专线套餐比普通中转贵上不少？</p>
         <h2>1. 直连（Direct Connection）</h2>
@@ -1826,7 +1826,7 @@ function buildBlogPosts() {
               <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
                 <h3>相关推荐与延伸阅读</h3>
                 <ul style="padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.8;">
-                  <li><a href="${rel}ranking/overall/index.html">🏆 2025年度机场节点综合实力排行榜 (14强)</a></li>
+                  <li><a href="${rel}ranking/overall/index.html">🏆 2027年度机场节点综合实力排行榜 (14强)</a></li>
                   <li><a href="${rel}recommend/budget/index.html">💰 高性价比平价梯子清单汇总</a></li>
                   <li><a href="${rel}compare/index.html">⚖️ 机场横向多维度参数比对工具</a></li>
                   <li><a href="${rel}guides/windows/index.html">💻 Windows Clash Verge 图文教程</a></li>
@@ -1958,7 +1958,7 @@ function buildGlossaryPages() {
               <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">${t.h1}</h1>
               <div class="article-meta">
                 <span>分类：网络协议与术语百科</span>
-                <span>更新时间：2025-11-28</span>
+                <span>更新时间：2027-11-28</span>
               </div>
             </header>
 
@@ -2112,7 +2112,7 @@ function buildPolicyPages() {
             <header class="article-header">
               <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">${pol.h1}</h1>
               <div class="article-meta">
-                <span>更新时间：2025-11-28</span>
+                <span>更新时间：2027-11-28</span>
                 <span>正式域名：networkvpn.blog</span>
               </div>
             </header>
@@ -2187,7 +2187,7 @@ function buildSitemapAndRobots() {
         const siteUrl = relative === "index.html" ? `${SITE_CONFIG.domain}/` : `${SITE_CONFIG.domain}/${relative}`;
         urls.push({
           url: siteUrl,
-          lastmod: "2025-11-28",
+          lastmod: "2027-11-28",
           priority: relative === "index.html" ? "1.0" : relative.includes("index.html") && relative.split("/").length === 2 ? "0.9" : "0.8"
         });
       }

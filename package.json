@@ -1,7 +1,7 @@
 {
   "name": "networkvpn-blog",
   "version": "1.0.0",
-  "description": "NetworkVPN.blog - 2025 专业中文机场推荐与科学上网节点评测门户",
+  "description": "NetworkVPN.blog - 2027 专业中文机场推荐与科学上网节点评测门户",
   "main": "index.html",
   "scripts": {
     "build": "node scripts/build-site.js",
