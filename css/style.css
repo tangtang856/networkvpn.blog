@@ -512,7 +512,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.25rem 0.65rem;
@@ -560,7 +560,6 @@ img {
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--border);
-  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1211,6 +1210,7 @@ img {
 
 .data-table {
   width: 100%;
+  min-width: 680px;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.92rem;
@@ -1229,11 +1229,17 @@ img {
 }
 
 .data-table td {
-  padding: 0.95rem 1rem;
+  padding: 1.05rem 1rem;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
   color: var(--text-main);
   white-space: nowrap;
+}
+
+.data-table td.cell-wrap,
+.data-table td.wrap {
+  white-space: normal;
+  min-width: 220px;
 }
 
 .data-table tbody tr {
