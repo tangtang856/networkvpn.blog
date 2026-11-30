@@ -894,24 +894,83 @@ function buildRankingPages() {
         </div>
         <div class="topic-grid">
           <a href="${relHub}ranking/overall/index.html" class="topic-card">
-            <div class="topic-icon">🏆</div>
-            <h2 class="topic-title">综合实力排行榜</h2>
-            <p class="topic-desc">全维度评分：结合线路、测速、AI解锁、设备数与运营历史的年度大榜。</p>
+            <div>
+              <div class="topic-card-top">
+                <div class="topic-icon-wrap">🏆</div>
+                <span class="topic-badge" style="background: #fef3c7; color: #b45309; border-color: #fde68a;">综合总榜 · 14强</span>
+              </div>
+              <h2 class="topic-title">2027 年度综合实力排行榜</h2>
+              <p class="topic-desc">全维度评分：结合线路、晚高峰测速、AI解锁、设备数与运营历史的年度大榜。</p>
+              <div class="topic-tags">
+                <span class="topic-tag-chip">全网14强</span>
+                <span class="topic-tag-chip">综合评分</span>
+                <span class="topic-tag-chip">晚高峰压测</span>
+              </div>
+            </div>
+            <div class="topic-footer">
+              <span>查看综合排行榜单</span>
+              <span class="topic-arrow">&rarr;</span>
+            </div>
           </a>
+
           <a href="${relHub}ranking/value/index.html" class="topic-card">
-            <div class="topic-icon">💎</div>
-            <h2 class="topic-title">最高性价比排行榜</h2>
-            <p class="topic-desc">按实际每GB单价排名，寻找花最少钱买到最大流量与优质体验的梯子。</p>
+            <div>
+              <div class="topic-card-top">
+                <div class="topic-icon-wrap">💎</div>
+                <span class="topic-badge" style="background: #ecfdf5; color: #047857; border-color: #a7f3d0;">每GB单价超值</span>
+              </div>
+              <h2 class="topic-title">最高性价比与单价折算排行榜</h2>
+              <p class="topic-desc">按实际每GB单价排名，寻找花最少钱买到最大流量与优质体验的梯子。</p>
+              <div class="topic-tags">
+                <span class="topic-tag-chip">单价折算</span>
+                <span class="topic-tag-chip">大流量盘</span>
+                <span class="topic-tag-chip">¥0.04/GB起</span>
+              </div>
+            </div>
+            <div class="topic-footer">
+              <span>查看性价比排行榜单</span>
+              <span class="topic-arrow">&rarr;</span>
+            </div>
           </a>
+
           <a href="${relHub}ranking/budget/index.html" class="topic-card">
-            <div class="topic-icon">🪙</div>
-            <h2 class="topic-title">低预算平价排行榜</h2>
-            <p class="topic-desc">4.9元至10元平价精选，适合学生党查资料与主力梯子之外的防失联备用。</p>
+            <div>
+              <div class="topic-card-top">
+                <div class="topic-icon-wrap">🪙</div>
+                <span class="topic-badge" style="background: #fdf4ff; color: #a21caf; border-color: #f5d0fe;">最低门槛 · 学生党</span>
+              </div>
+              <h2 class="topic-title">低预算平价机场排行榜</h2>
+              <p class="topic-desc">4.9元至10元平价精选，适合学生党查资料与主力梯子之外的防失联备用。</p>
+              <div class="topic-tags">
+                <span class="topic-tag-chip">¥4.9/月起</span>
+                <span class="topic-tag-chip">零压力月付</span>
+                <span class="topic-tag-chip">备用防失联</span>
+              </div>
+            </div>
+            <div class="topic-footer">
+              <span>查看平价排行榜单</span>
+              <span class="topic-arrow">&rarr;</span>
+            </div>
           </a>
+
           <a href="${relHub}ranking/stable/index.html" class="topic-card">
-            <div class="topic-icon">⚡</div>
-            <h2 class="topic-title">稳定性专线排行榜</h2>
-            <p class="topic-desc">全IEPL/IPLC物理专线，晚高峰零丢包、低延迟，跨国外贸与金融办公首选。</p>
+            <div>
+              <div class="topic-card-top">
+                <div class="topic-icon-wrap">⚡</div>
+                <span class="topic-badge" style="background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe;">晚高峰抗封锁 · 纯专线</span>
+              </div>
+              <h2 class="topic-title">晚高峰零丢包稳定性专线排行榜</h2>
+              <p class="topic-desc">全IEPL/IPLC物理专线，晚高峰零丢包、低延迟，跨国外贸与金融办公首选。</p>
+              <div class="topic-tags">
+                <span class="topic-tag-chip">纯IEPL/IPLC</span>
+                <span class="topic-tag-chip">零丢包率</span>
+                <span class="topic-tag-chip">晚高峰680M</span>
+              </div>
+            </div>
+            <div class="topic-footer">
+              <span>查看稳定性专线榜单</span>
+              <span class="topic-arrow">&rarr;</span>
+            </div>
           </a>
         </div>
       </div>
@@ -1046,6 +1105,9 @@ function buildRecommendPages() {
       title: "高性价比机场推荐 | 2027平价稳定梯子节点汇总",
       h1: "高性价比机场与平价翻墙梯子推荐清单",
       desc: "针对预算在每月4.9元~10元、注重实用性与高流量的用户，精选每GB单价超值且网络不注水的平价梯子服务商。",
+      icon: "💰",
+      badge: "平价首选 · ¥4.9起",
+      tags: ["¥4.9元起", "按月试水", "每GB高性价比", "学生党必备"],
       highlightId: "feiv",
       advice: "平价机场的首选是‘起步门槛低’且‘月付无负担’。飞V（¥4.9起）与飞猫云（¥7起）是全网极致性价比的典范。"
     },
@@ -1054,6 +1116,9 @@ function buildRecommendPages() {
       title: "优质高端专线机场推荐 | 全IEPL/IPLC内网专线节点精选",
       h1: "高端专线VPN机场：超低延迟与商务级连接",
       desc: "精选采用真实物理IEPL/IPLC内网专线的顶级机场服务商，不过GFW审查，晚高峰4K秒开，零丢包率。",
+      icon: "⚡",
+      badge: "物理专线 · 商务旗舰",
+      tags: ["纯IEPL/IPLC", "超低延迟30ms", "独立独享光缆", "外服电竞联机"],
       highlightId: "yinxingren",
       advice: "高端专线首推隐形人（评分9.6分，IEPL纯专线）与闪跃 FlashLeap（IPLC纯专线低至30ms），适合涉外商务办公与游戏加速。"
     },
@@ -1062,6 +1127,9 @@ function buildRecommendPages() {
       title: "新手友好型机场推荐 | 一键客户端免配置教程指南",
       h1: "零基础新手入门机场与傻瓜式一键客户端推荐",
       desc: "彻底解决小白配置困难问题，精选提供一键导入与优惠码的机场品牌。",
+      icon: "🍏",
+      badge: "新手友好 · 免繁琐配置",
+      tags: ["一键导入配置", "8元200GB大盘", "专属优惠券", "小白无配置门槛"],
       highlightId: "breezenet",
       advice: "微风网络 Breezenet 提供 8元/月 200GB 超大配额，优惠码【weifeng90】简单好记，支持全平台一键配置。"
     },
@@ -1070,6 +1138,9 @@ function buildRecommendPages() {
       title: "高可用稳定机场推荐 | 晚高峰抗封锁专线节点选购",
       h1: "晚高峰零丢包与超稳定专线机场节点推荐",
       desc: "专注抗封锁与高容灾，采用IPLC/IEPL双专线架构，面对敏感时期与晚高峰依然稳固连接。",
+      icon: "🛡️",
+      badge: "抗封锁 · 晚高峰零丢包",
+      tags: ["三网BGP冗余", "敏感时期高可用", "99.9% SLA", "杜绝频繁掉线"],
       highlightId: "wuyou",
       advice: "稳定性取决于物理专线。无忧链接（IPLC专线，优惠券 wuyou666）与暮光网络能够确保敏感期全天候可用。"
     },
@@ -1078,6 +1149,9 @@ function buildRecommendPages() {
       title: "ChatGPT与Claude专用解锁机场节点推荐 | 纯净原生住宅IP",
       h1: "针对OpenAI与Claude优化的原生IP高纯净度机场",
       desc: "针对OpenAI、Claude及Midjourney等AI平台的严苛风控策略，精选提供住宅原生IP落地的机场节点。",
+      icon: "🤖",
+      badge: "AI生产力 · 原生双ISP",
+      tags: ["ChatGPT-4o实时语音", "Claude 3.5 Sonnet", "防1020封控", "原生落地机房"],
       highlightId: "yinxingren",
       advice: "隐形人与微风网络提供针对ChatGPT Plus和Claude Pro优化的高纯净原生IP，有效规避1020和Access Denied报错。"
     },
@@ -1086,6 +1160,9 @@ function buildRecommendPages() {
       title: "4K流媒体解锁机场推荐 | Netflix/Disney+/YouTube全速加速",
       h1: "Netflix/Disney+/YouTube 4K超高清流媒体解锁机场推荐",
       desc: "精选大带宽、低丢包，全线解锁Netflix非自制剧、Disney+全区及YouTube 4K 60FPS的高清影音加速梯子。",
+      icon: "🎬",
+      badge: "4K/8K极速 · 秒开跨区",
+      tags: ["Netflix非自制剧", "YouTube 4K 60FPS", "Disney+全区", "自研高码率分流"],
       highlightId: "wavenet",
       advice: "浪网 WaveNet 自研客户端优化线路晚高峰实测达550Mbps，灵猫支持4K流媒体跨区，大码率不卡顿。"
     }
@@ -1100,17 +1177,30 @@ function buildRecommendPages() {
     <section class="section" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">Categories</div>
+          <div class="section-subtitle">Categories & Scenarios</div>
           <h1 class="section-title">2027 科学上网机场按需专题推荐指南</h1>
           <p class="section-desc">
-            没有最好的机场，只有最适合你应用场景的节点。请根据你的核心使用需求，点击进入对应专题专区：
+            没有最好的机场，只有最适合你应用场景的节点。请根据你的核心使用需求，点击进入对应专题专区查阅深度推荐与实测清单：
           </p>
         </div>
         <div class="topic-grid">
           ${scenarios.map(s => `
             <a href="${relHub}recommend/${s.slug}/index.html" class="topic-card">
-              <h2 class="topic-title">${s.h1}</h2>
-              <p class="topic-desc">${s.desc}</p>
+              <div>
+                <div class="topic-card-top">
+                  <div class="topic-icon-wrap">${s.icon}</div>
+                  <span class="topic-badge">${s.badge}</span>
+                </div>
+                <h2 class="topic-title">${s.h1}</h2>
+                <p class="topic-desc">${s.desc}</p>
+                <div class="topic-tags">
+                  ${s.tags.map(t => `<span class="topic-tag-chip">${t}</span>`).join("")}
+                </div>
+              </div>
+              <div class="topic-footer">
+                <span>进入专题推荐清单</span>
+                <span class="topic-arrow">&rarr;</span>
+              </div>
             </a>
           `).join("")}
         </div>
