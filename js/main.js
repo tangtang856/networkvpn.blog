@@ -14,6 +14,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 1.1 Contact Dropdown Toggle for Mobile / Touch
+  const contactDropdown = document.querySelector(".nav-item-dropdown");
+  const contactTrigger = document.getElementById("contactDropdownTrigger");
+  if (contactDropdown && contactTrigger) {
+    contactTrigger.addEventListener("click", (e) => {
+      if (window.innerWidth <= 900) {
+        e.preventDefault();
+        contactDropdown.classList.toggle("open");
+        const isExp = contactDropdown.classList.contains("open");
+        contactTrigger.setAttribute("aria-expanded", isExp ? "true" : "false");
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!contactDropdown.contains(e.target)) {
+        contactDropdown.classList.remove("open");
+        contactTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   // 2. FAQ Accordion Toggle
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
