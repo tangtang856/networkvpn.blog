@@ -1,14 +1,15 @@
 /**
  * Compare Tool JS - NetworkVPN.blog
  * Dynamic multi-airport comparison tool (pure vanilla JS)
+ * Supports all 14 target brands with authentic specs and affiliate links
  */
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("compareTableWrap");
   const chipsContainer = document.getElementById("airportChips");
   if (!container || !chipsContainer || typeof AIRPORTS_DATA === "undefined") return;
 
-  // Selected airport IDs (defaults to first 3)
-  let selectedIds = ["feiniao", "jike", "kuadao"];
+  // Selected airport IDs (defaults to 4 representative brands)
+  let selectedIds = ["yinxingren", "breezenet", "feimaoyun", "feiv"];
 
   // Determine relative prefix for links: if inside /compare/, prefix with '../'
   const isSubdir = window.location.pathname.includes("/compare/") || window.location.href.includes("/compare/");
@@ -59,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ${activeAirports.map(a => `
               <th style="text-align: center; min-width: 220px;">
                 <div style="font-size: 1.1rem; font-weight: 800; color: var(--text-main);">${a.name}</div>
+                ${a.coupon ? `<div style="margin-top: 0.25rem;"><span style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">优惠券: ${a.coupon}</span></div>` : ''}
                 <div style="font-size: 0.8rem; font-weight: normal; color: var(--text-light); margin-top: 0.2rem;">${a.tagline}</div>
                 <button type="button" class="btn btn-outline btn-sm remove-airport-btn" data-id="${a.id}" style="margin-top: 0.5rem; font-size: 0.75rem; padding: 0.2rem 0.6rem;">移除</button>
               </th>
@@ -142,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `).join("")}
           </tr>
           <tr>
-            <td style="font-weight: 700; position: sticky; left: 0; background: var(--bg-card);">注意事项</td>
+            <td style="font-weight: 700; position: sticky; left: 0; background: var(--bg-card);">需注意事项</td>
             ${activeAirports.map(a => `
               <td>
                 <ul style="padding-left: 1.2rem; font-size: 0.85rem; color: #b45309;">
@@ -152,10 +154,11 @@ document.addEventListener("DOMContentLoaded", () => {
             `).join("")}
           </tr>
           <tr>
-            <td style="font-weight: 700; position: sticky; left: 0; background: var(--bg-card);">独立深度测评</td>
+            <td style="font-weight: 700; position: sticky; left: 0; background: var(--bg-card);">操作直达</td>
             ${activeAirports.map(a => `
               <td style="text-align: center;">
-                <a href="${relPrefix}${a.reviewUrl}" class="btn btn-primary btn-sm" style="display: inline-block;">查看深度评测</a>
+                <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="display: block; margin-bottom: 0.4rem;">官网直达</a>
+                <a href="${relPrefix}${a.reviewUrl}" class="btn btn-outline btn-sm" style="display: block;">深度测评</a>
               </td>
             `).join("")}
           </tr>
