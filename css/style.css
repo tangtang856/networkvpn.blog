@@ -511,12 +511,14 @@ img {
 .badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.3rem;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.2rem 0.55rem;
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-xs);
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .badge-blue {
@@ -558,6 +560,7 @@ img {
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--border);
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1226,10 +1229,11 @@ img {
 }
 
 .data-table td {
-  padding: 1.1rem 1rem;
+  padding: 0.95rem 1rem;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
   color: var(--text-main);
+  white-space: nowrap;
 }
 
 .data-table tbody tr {
