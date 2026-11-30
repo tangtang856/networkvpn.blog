@@ -129,9 +129,11 @@ img {
   align-items: center;
   justify-content: space-between;
   height: 68px;
+  gap: 1.5rem;
 }
 
 .brand-logo {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -158,31 +160,35 @@ img {
   color: var(--primary);
 }
 
-.main-nav, nav {
+/* Center Navigation Menu */
+.main-nav {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex: 1;
 }
 
-.nav-menu, .nav-list {
+.nav-menu {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  justify-content: center;
+  gap: 1.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.nav-menu li, .nav-list li {
+.nav-menu li {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .nav-link {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-muted);
-  padding: 0.45rem 0.65rem;
+  padding: 0.45rem 0.75rem;
   border-radius: var(--radius-sm);
   transition: all 0.15s ease;
   white-space: nowrap;
@@ -194,12 +200,22 @@ img {
   background: var(--primary-light);
 }
 
+.header-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-only-item {
+  display: none;
+}
+
 .nav-cta {
   background: var(--primary-gradient);
   color: #ffffff !important;
   font-size: 0.88rem;
   font-weight: 700;
-  padding: 0.45rem 0.95rem;
+  padding: 0.45rem 1.05rem;
   border-radius: var(--radius-sm);
   box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
   transition: all 0.15s ease-in-out;
@@ -224,6 +240,7 @@ img {
   padding: 0.45rem;
   cursor: pointer;
   color: var(--text-main);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1220,6 +1237,16 @@ img {
   .mobile-toggle {
     display: block;
   }
+  .header-actions {
+    display: none;
+  }
+  .mobile-only-item {
+    display: block;
+    width: 100%;
+  }
+  .main-nav {
+    display: contents;
+  }
   .nav-menu, .nav-list {
     display: none;
     position: absolute;
@@ -1233,6 +1260,7 @@ img {
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
     gap: 0.75rem;
+    z-index: 999;
   }
   .nav-menu.open, .nav-list.open {
     display: flex;

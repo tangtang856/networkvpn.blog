@@ -38,10 +38,8 @@ function renderHeader(rel) {
         <span class="logo-badge">NV</span>
         <span>NetworkVPN<span class="dot-blog">.blog</span></span>
       </a>
-      <button class="mobile-toggle" aria-label="切换导航菜单" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <nav>
+
+      <nav class="main-nav">
         <ul class="nav-menu">
           <li><a href="${rel}index.html" class="nav-link">首页</a></li>
           <li><a href="${rel}recommend/index.html" class="nav-link">机场推荐</a></li>
@@ -50,9 +48,17 @@ function renderHeader(rel) {
           <li><a href="${rel}compare/index.html" class="nav-link">横向对比</a></li>
           <li><a href="${rel}guides/index.html" class="nav-link">客户端教程</a></li>
           <li><a href="${rel}blog/index.html" class="nav-link">科普文章</a></li>
-          <li><a href="${rel}compare/index.html" class="nav-cta">对比选机</a></li>
+          <li class="mobile-only-item"><a href="${rel}compare/index.html" class="nav-cta" style="margin-top: 0.5rem; width: 100%; text-align: center;">对比选机</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <a href="${rel}compare/index.html" class="nav-cta">对比选机</a>
+      </div>
+
+      <button class="mobile-toggle" aria-label="切换导航菜单" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </header>`;
 }
