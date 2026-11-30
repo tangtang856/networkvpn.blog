@@ -217,9 +217,9 @@ function buildHomepage() {
   const targetPath = path.join(ROOT_DIR, "index.html");
   const rel = getRelPrefix(targetPath);
 
-  // Featured cards (Showcase 6 representative top brands on homepage cards)
-  const featuredSlugs = ["yinxingren", "breezenet", "feimaoyun", "feiv", "flashleap", "wavenet"];
-  const featuredAirports = AIRPORTS.filter(a => featuredSlugs.includes(a.id));
+  // Featured cards (Showcase top brands matching user's ranking list)
+  const featuredSlugs = ["breezenet", "muguang", "feimaoyun", "wuyou", "lingmao", "flashleap"];
+  const featuredAirports = featuredSlugs.map(slug => AIRPORTS.find(a => a.id === slug)).filter(Boolean);
 
   const featuredCardsHtml = featuredAirports.map(a => `
     <article class="airport-card">
@@ -253,14 +253,15 @@ function buildHomepage() {
     </article>
   `).join("");
 
-  // Full table ranking all 14 brands
-  const sortedAirports = [...AIRPORTS].sort((a, b) => b.rating - a.rating);
+  // Full table ranking all 14 brands (Strictly following user-provided order)
+  const sortedAirports = [...AIRPORTS];
 
   const rankingRowsHtml = sortedAirports.map((a, idx) => {
     const rankClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "rank-other";
+    const rankNumber = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
     return `
       <tr>
-        <td style="text-align: center;"><span class="rank-badge ${rankClass}">0${idx + 1}</span></td>
+        <td style="text-align: center;"><span class="rank-badge ${rankClass}">${rankNumber}</span></td>
         <td>
           <div style="font-weight: 700; color: var(--text-main); font-size: 1.05rem;">
             ${a.name}
@@ -706,9 +707,9 @@ function buildRankingPages() {
       slug: "overall",
       title: "2027年度机场节点综合实力排行榜 | 顶级翻墙梯子测评",
       h1: "2027年度机场节点综合实力排行榜 (14强全景)",
-      desc: "综合考量骨干线路稳定性、晚高峰速率保障、节点覆盖度、协议兼容性及长期运营信誉的综合榜单。",
-      sortFn: (a, b) => b.rating - a.rating,
-      badgeText: "综合评分领先"
+      desc: "严格按照官方核验与综合测评排定的 14 强实力排行榜单。",
+      sortFn: null, // Strictly preserves user's exact ranking order 1-14
+      badgeText: "实力前列"
     },
     {
       slug: "value",
@@ -793,7 +794,7 @@ function buildRankingPages() {
     ensureDir(path.dirname(targetPath));
     const rel = getRelPrefix(targetPath);
 
-    const sorted = [...AIRPORTS].sort(rt.sortFn);
+    const sorted = rt.sortFn ? [...AIRPORTS].sort(rt.sortFn) : [...AIRPORTS];
 
     const content = `
       <section class="section" style="padding-top: 2rem;">
@@ -826,9 +827,12 @@ function buildRankingPages() {
                 </tr>
               </thead>
               <tbody>
-                ${sorted.map((a, idx) => `
+                ${sorted.map((a, idx) => {
+                  const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : 'rank-other';
+                  const rankNumber = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
+                  return `
                   <tr>
-                    <td style="text-align: center;"><span class="rank-badge ${idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : 'rank-other'}">0${idx + 1}</span></td>
+                    <td style="text-align: center;"><span class="rank-badge ${rankClass}">${rankNumber}</span></td>
                     <td>
                       <div style="font-weight: 700; font-size: 1.05rem; color: var(--text-main);">
                         ${a.name}
@@ -846,7 +850,8 @@ function buildRankingPages() {
                       <a href="${rel}review/${a.slug}/index.html" class="btn btn-outline btn-sm">测评</a>
                     </td>
                   </tr>
-                `).join("")}
+                `;
+                }).join("")}
               </tbody>
             </table>
           </div>
