@@ -7,6 +7,8 @@
 const fs = require("fs");
 const path = require("path");
 const { SITE_CONFIG, AIRPORTS } = require("../src/data/airports");
+const { GUIDES_DATA } = require("../src/data/guides-data");
+const { ARTICLES_DATA } = require("../src/data/articles-data");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 
@@ -1458,63 +1460,19 @@ function buildAirportsAndReviews() {
 }
 
 // -------------------------------------------------------------
-// 6. Generate Client Tutorials (guides/windows, android, ios, macos)
+// 6. Generate Client Tutorials (guides/30 Tutorials)
 // -------------------------------------------------------------
 function buildGuidesPages() {
-  const guides = [
-    {
-      slug: "windows",
-      title: "Windows 电脑端科学上网教程 | Clash Verge Rev 与 v2rayN 配置指南",
-      h1: "Windows 电脑端科学上网客户端极速配置图文教程",
-      desc: "详细指导如何在 Windows 10/11 系统下安装与配置主流客户端 Clash Verge Rev 与 v2rayN，实现订阅导入与开机自动分流代理。",
-      clientName: "Clash Verge Rev / v2rayN",
-      steps: [
-        { name: "第一步：下载正版客户端", detail: "从官方 GitHub Releases 页面下载 Clash Verge Rev 或 v2rayN 最新 Release 安装包，注意避开搜索引擎假冒钓鱼网站。" },
-        { name: "第二步：获取机场订阅链接", detail: "登录您购买的机场后台，在‘仪表盘’或‘我的订阅’中找到‘Clash 一键导入’或复制‘Clash 订阅 URL’。" },
-        { name: "第三步：导入订阅并更新配置", detail: "打开 Clash Verge Rev，进入‘订阅 (Profiles)’页面，粘贴订阅链接并点击‘下载/更新’，节点列表即刻下载完成。" },
-        { name: "第四步：开启系统代理与分流模式", detail: "在‘代理’页面选择您需要的节点（如香港、新加坡），返回‘设置’打开‘系统代理 (System Proxy)’开关，此时浏览器即可流畅翻墙。" }
-      ]
-    },
-    {
-      slug: "android",
-      title: "Android 安卓手机科学上网教程 | Clash Meta 与 v2rayNG 设置全攻略",
-      h1: "Android 安卓手机科学上网客户端配置与节点导入教程",
-      desc: "全面覆盖小米MIUI/澎湃OS、华为鸿蒙HarmonyOS、OPPO、vivo等主流安卓机型的翻墙客户端下载、后台保活与节点使用技巧。",
-      clientName: "Clash Meta for Android (CMFA) / v2rayNG",
-      steps: [
-        { name: "第一步：安装 Clash Meta APK", detail: "从正规渠道下载 Clash Meta for Android (CMFA) 安装包，安卓手机允许安装未知来源应用并完成安装。" },
-        { name: "第二步：导入机场节点配置", detail: "打开 CMFA，点击‘配置’-> 点击右上角‘+’号 -> 选择‘从 URL 导入’，粘贴机场后台的订阅链接并保存。" },
-        { name: "第三步：启动代理并授权VPN连接", detail: "回到主界面点击配置名称生效，随后点击‘启动’按钮。系统弹出‘网络连接请求’弹窗时点击‘确定’。" },
-        { name: "第四步：设置应用后台防杀保活", detail: "在手机系统‘电池与性能’中，将 Clash 的后台省电策略设置为‘无限制’，并将应用在多任务界面上锁，防止息屏断连。" }
-      ]
-    },
-    {
-      slug: "ios",
-      title: "iOS 苹果设备翻墙教程 | Shadowrocket 小火箭与 Loon 下载配置指南",
-      h1: "iPhone / iPad 苹果设备 Shadowrocket（小火箭）极速配置教程",
-      desc: "指导如何获取外区美区 Apple ID，下载 Shadowrocket（小火箭）以及快速扫码添加机场节点配置的完整指南。",
-      clientName: "Shadowrocket (小火箭) / Loon",
-      steps: [
-        { name: "第一步：准备美区 Apple ID", detail: "由于国内 App Store 下架了网络代理工具，您需要在 App Store 登录非国区（推荐美区或港区）账号搜索购买 Shadowrocket（售价约 $2.99）。" },
-        { name: "第二步：一键导入机场节点", detail: "手机 Safari 浏览器登录机场后台，点击‘一键导入 Shadowrocket’，系统会自动唤起小火箭并导入全部节点。" },
-        { name: "第三步：开启全局路由配置", detail: "全局路由建议选择‘配置 (Rule)’，此模式国内应用走直连省流量，被墙网站自动走代理。" },
-        { name: "第四步：启动并测试连通性", detail: "勾选延迟最低的绿色节点，打开顶部‘未连接’主开关，首次开启需输入 iOS 锁屏密码允许添加 VPN 配置。" }
-      ]
-    },
-    {
-      slug: "macos",
-      title: "macOS 苹果电脑科学上网教程 | Clash Verge Rev 与 Surge 配置指南",
-      h1: "macOS 苹果电脑科学上网客户端极速配置指南",
-      desc: "针对搭载 Apple Silicon (M1/M2/M3/M4) 及 Intel 芯片的 Mac 电脑，指导安装 Clash Verge Rev 并配置增强模式 (Tun Mode)。",
-      clientName: "Clash Verge Rev (macOS)",
-      steps: [
-        { name: "第一步：下载对应芯片架构的 DMG", detail: "M系列芯片下载 aarch64.dmg，Intel 芯片下载 x64.dmg，下载后拖入 Applications 应用程序文件夹。" },
-        { name: "第二步：订阅导入与规则选择", detail: "启动 Clash Verge Rev，在 Profiles 中粘贴机场订阅 URL，保存后勾选该配置为激活状态。" },
-        { name: "第三步：开启系统代理与 Tun 虚拟网卡模式", detail: "开启‘System Proxy’系统代理。如需让 Terminal 终端、Git 及所有软件全局接管，可安装 Service Mode 并开启‘Tun Mode’。" },
-        { name: "第四步：设置开机自启", detail: "在软件偏好设置中勾选‘Auto Start (开机自启)’与‘Silent Start (静默启动)’，开机即用无需重复手动开启。" }
-      ]
+  const guides = GUIDES_DATA;
+
+  // Group guides by category for the hub page
+  const categoriesMap = {};
+  guides.forEach(g => {
+    if (!categoriesMap[g.category]) {
+      categoriesMap[g.category] = [];
     }
-  ];
+    categoriesMap[g.category].push(g);
+  });
 
   // Guides Hub
   const hubPath = path.join(ROOT_DIR, "guides", "index.html");
@@ -1525,27 +1483,44 @@ function buildGuidesPages() {
     <section class="section" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">Guides Hub</div>
-          <h1 class="section-title">全平台科学上网客户端配置图文教程中心</h1>
+          <div class="section-subtitle">Client Guides Hub</div>
+          <h1 class="section-title">全平台科学上网客户端配置图文教程中心 (30篇权威指南)</h1>
           <p class="section-desc">
-            手把手带您完成电脑、手机与平板的翻墙客户端安装、订阅导入与防掉线优化，几分钟内极速上手：
+            全面覆盖 Windows、macOS、Android、iOS、Linux、软路由及智能设备。手把手指导正规客户端下载、机场订阅导入、规则分流与高级防断连优化：
           </p>
         </div>
-        <div class="topic-grid">
-          ${guides.map(g => `
-            <a href="${relHub}guides/${g.slug}/index.html" class="topic-card">
-              <h2 class="topic-title">${g.h1}</h2>
-              <p class="topic-desc">${g.desc}</p>
-            </a>
-          `).join("")}
-        </div>
+
+        ${Object.keys(categoriesMap).map(catName => `
+          <div style="margin-top: 2.5rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-main); border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; display: inline-block;">
+              📂 ${catName}
+            </h2>
+            <div class="topic-grid" style="margin-top: 1rem;">
+              ${categoriesMap[catName].map(g => `
+                <a href="${relHub}guides/${g.slug}/index.html" class="topic-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                      <span class="card-badge" style="position: static; font-size: 0.75rem; padding: 0.15rem 0.5rem;">${g.clientName}</span>
+                      <span style="font-size: 0.8rem; color: var(--text-light);">${g.date}</span>
+                    </div>
+                    <h3 class="topic-title" style="font-size: 1.1rem; margin-bottom: 0.4rem;">${g.h1}</h3>
+                    <p class="topic-desc" style="font-size: 0.88rem; line-height: 1.5;">${g.desc}</p>
+                  </div>
+                  <div style="margin-top: 0.8rem; font-size: 0.85rem; font-weight: 600; color: var(--primary);">
+                    查看图文配置教程 &rarr;
+                  </div>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
       </div>
     </section>
   `;
 
   fs.writeFileSync(hubPath, renderPage({
-    title: "全平台科学上网客户端配置图文教程中心 | NetworkVPN.blog",
-    description: "涵盖 Windows、Android、iOS 和 macOS 苹果电脑的翻墙客户端下载、订阅导入与系统代理设置全攻略。",
+    title: "全平台科学上网客户端配置图文教程中心 | 30篇客户端指南 | NetworkVPN.blog",
+    description: "涵盖 Windows、Android、iOS、macOS、Linux、软路由与游戏主机的翻墙客户端下载、订阅导入与系统代理设置全攻略。",
     canonicalPath: "guides/index.html",
     breadcrumbs: [{ name: "教程中心", url: "guides/index.html" }],
     content: hubContent,
@@ -1553,79 +1528,95 @@ function buildGuidesPages() {
   }), "utf-8");
   console.log("Built: guides/index.html");
 
-  // Sub Guides
+  // Sub Guides (30 tutorials)
   guides.forEach(g => {
     const targetPath = path.join(ROOT_DIR, "guides", g.slug, "index.html");
     ensureDir(path.dirname(targetPath));
     const rel = getRelPrefix(targetPath);
+
+    const relatedGuides = guides.filter(other => other.slug !== g.slug).slice(0, 8);
 
     const content = `
       <section class="section" style="padding-top: 2rem;">
         <div class="container content-layout">
           <article class="article-main">
             <header class="article-header">
-              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">图文教程</div>
-              <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">${g.h1}</h1>
+              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">${g.category}</div>
+              <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); line-height: 1.35;">${g.h1}</h1>
               <div class="article-meta">
-                <span>适用系统：${g.slug.toUpperCase()}</span>
-                <span>推荐客户端：${g.clientName}</span>
-                <span>更新时间：2027-11-28</span>
+                <span>核心工具：${g.clientName}</span>
+                <span>更新时间：${g.date}</span>
+                <span>分类：${g.category}</span>
               </div>
             </header>
 
             <div class="article-body">
               <div class="quick-answer-card">
-                <div class="quick-answer-title">📌 本篇教程目标</div>
+                <div class="quick-answer-title">📌 本篇教程目标与适用场景</div>
                 <p>${g.desc}</p>
               </div>
 
-              <h2>一、前期准备与核心概念</h2>
+              <h2>一、前期准备与核心要求</h2>
               <p>
-                在配置客户端前，您需要准备好两样东西：
+                在开始配置前，请确保具备以下两个基础条件：
               </p>
               <ol>
-                <li><strong>正版客户端软件：</strong> 请始终从官方 GitHub 或官方应用商店下载，严禁使用第三方论坛二次打包的修改版。</li>
-                <li><strong>有效的机场订阅链接：</strong> 如果您还没有节点，可参考我们的 <a href="${rel}ranking/overall/index.html">2027年度机场综合实力排行榜</a> 或 <a href="${rel}recommend/budget/index.html">平价性价比推荐</a> 获取。</li>
+                <li><strong>正规客户端安装包：</strong> 请从官方 GitHub Releases 或正规应用商店获取，杜绝使用来路不明或第三方二次打包版。</li>
+                <li><strong>有效的机场订阅链接：</strong> 本教程需要导入机场节点。若尚未持有稳定节点，可参考我们的 <a href="${rel}ranking/overall/index.html">2027年度机场综合实力排行榜</a> 或 <a href="${rel}recommend/budget/index.html">高性价比平价梯子推荐</a>。</li>
               </ol>
 
-              <h2>二、四步极速配置详细步骤</h2>
+              <h2>二、详细配置操作指南</h2>
               ${g.steps.map((st, i) => `
-                <h3>${st.name}</h3>
-                <p>${st.detail}</p>
+                <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.2rem; margin-bottom: 1.2rem;">
+                  <h3 style="margin-top: 0; font-size: 1.15rem; color: var(--primary);">${st.name}</h3>
+                  <p style="margin-bottom: 0; line-height: 1.65; color: var(--text-muted);">${st.detail}</p>
+                </div>
               `).join("")}
 
-              <h2>三、分流模式（Rule / Global / Direct）怎么选？</h2>
+              <h2>三、智能路由分流（Rule / Global / Direct）机制选择</h2>
               <p>
-                绝大多数现代客户端都支持三种路由分流模式：
+                绝大多数现代代理客户端均支持精细化路由规则配置：
               </p>
               <ul>
-                <li><strong>规则分流 (Rule / 智能分流)：</strong> <strong>强烈推荐！</strong> 客户端内置国内外域名规则，访问国内网站（百度、淘宝、微信）直连，访问国外（Google、YouTube）自动走代理。</li>
-                <li><strong>全局代理 (Global)：</strong> 所有网络流量不论国内外均走代理节点。通常用于某些特殊跨国远程办公或特定游戏环境。</li>
-                <li><strong>直连模式 (Direct)：</strong> 相当于未开启代理，所有流量直连。</li>
+                <li><strong>规则分流 (Rule / 智能分流)：</strong> <strong>默认强烈推荐！</strong> 访问百度、淘宝、微信等大陆域名自动直连，访问 Google、YouTube、ChatGPT 自动走加密节点，兼顾速度与节省流量。</li>
+                <li><strong>全局代理 (Global)：</strong> 所有流量无论境内外均强制走代理。适用于特定跨国远程办公或特定游戏外服环境。</li>
+                <li><strong>直连模式 (Direct)：</strong> 相当于暂停代理，所有流量直连。</li>
               </ul>
 
-              <h2>四、常见报错与排错自查清单</h2>
+              <h2>四、常见报错排查与使用建议</h2>
               <ul>
-                <li><strong>无法导入订阅：</strong> 检查订阅链接是否复制完整，或将网络切换为手机热点重试。</li>
-                <li><strong>能打开 Google 但打不开国内网页：</strong> 检查分流模式是否误选为全局代理，且节点 DNS 发生解析失败。</li>
-                <li><strong>连接后提示 Timeout 或节点全红：</strong> 检查手机/电脑系统时间是否准确到秒（时间偏差超过 90 秒会导致 TLS 握手失败）。</li>
+                <li><strong>节点测试全红 / Timeout：</strong> 90% 以上由系统时间偏差引起，请校准设备时间至秒级（误差超 90 秒将导致 TLS 握手失败）。</li>
+                <li><strong>导入订阅失败：</strong> 检查复制的订阅 URL 是否完整，或尝试切换手机热点排除本地宽带 DNS 污染。</li>
+                <li><strong>国内网站打不开：</strong> 确认没有误开“全局代理”模式且分流规则处于正常激活状态。</li>
               </ul>
 
-              <div style="margin-top: 2rem;">
-                <a href="${rel}compare/index.html" class="btn btn-primary">还没有合适的机场？使用横向比较工具选购 &rarr;</a>
+              <div style="margin-top: 2rem; padding: 1.5rem; background: #eff6ff; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
+                <h4 style="margin-top: 0; color: #1e40af;">🚀 还没有称心的稳定机场？</h4>
+                <p style="margin-bottom: 1rem; color: #1e3a8a; font-size: 0.92rem;">精选全网 14 大实测低延迟、无视晚高峰的优质机场节点，涵盖低至 ¥4.9/月的入门款与顶级 IPLC 专线：</p>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                  <a href="${rel}ranking/overall/index.html" class="btn btn-primary btn-sm">查看综合排行榜 &rarr;</a>
+                  <a href="${rel}compare/index.html" class="btn btn-outline btn-sm">横向参数对比工具 &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
 
           <aside class="article-sidebar">
             <div class="sidebar-widget">
-              <h3 class="widget-title">其他平台教程</h3>
+              <h3 class="widget-title">相关客户端教程推荐</h3>
               <ul class="widget-list">
-                <li><a href="${rel}guides/windows/index.html">💻 Windows 电脑端配置</a></li>
-                <li><a href="${rel}guides/android/index.html">📱 Android 安卓手机配置</a></li>
-                <li><a href="${rel}guides/ios/index.html">🍏 iOS 苹果小火箭配置</a></li>
-                <li><a href="${rel}guides/macos/index.html">🖥️ macOS 苹果电脑配置</a></li>
-                <li><a href="${rel}glossary/clash-subscription/index.html">📖 什么是订阅链接？</a></li>
+                ${relatedGuides.map(other => `
+                  <li><a href="${rel}guides/${other.slug}/index.html">${other.h1}</a></li>
+                `).join("")}
+              </ul>
+            </div>
+            <div class="sidebar-widget" style="margin-top: 1.5rem;">
+              <h3 class="widget-title">优质节点推荐</h3>
+              <ul class="widget-list">
+                <li><a href="${rel}airport/breezenet/index.html">微风网络（¥8/月 200G 专线）</a></li>
+                <li><a href="${rel}airport/yinxingren/index.html">隐形人（纯IEPL专线 商务首选）</a></li>
+                <li><a href="${rel}airport/feiv/index.html">飞V（¥4.9/月 百G备用神机）</a></li>
+                <li><a href="${rel}recommend/budget/index.html">2027平价低预算清单</a></li>
               </ul>
             </div>
           </aside>
@@ -1634,7 +1625,7 @@ function buildGuidesPages() {
     `;
 
     fs.writeFileSync(targetPath, renderPage({
-      title: `${g.title} | NetworkVPN.blog`,
+      title: `${g.title}`,
       description: g.desc,
       canonicalPath: `guides/${g.slug}/index.html`,
       breadcrumbs: [
@@ -1644,116 +1635,15 @@ function buildGuidesPages() {
       content,
       targetFilePath: targetPath
     }), "utf-8");
-    console.log(`Built: guides/${g.slug}/index.html`);
   });
+  console.log(`Built: ${guides.length} guides subpages`);
 }
 
 // -------------------------------------------------------------
-// 7. Generate Blog Posts
+// 7. Generate Blog Posts (105 Articles)
 // -------------------------------------------------------------
 function buildBlogPosts() {
-  const posts = [
-    {
-      slug: "what-is-airport-vs-vpn",
-      title: "机场与传统VPN有什么区别？技术原理解析与选购建议 | NetworkVPN.blog",
-      h1: "深度解析：机场（Proxy）与传统商业VPN的核心区别",
-      desc: "为什么ExpressVPN或NordVPN在国内容易被封，而基于Shadowsocks/Trojan的机场节点却能流畅稳定？本文为您拆解分流与混淆的底层逻辑。",
-      date: "2027-11-20",
-      contentHtml: `
-        <p>在网络搜索“科学上网”或“翻墙梯子”时，大家常会看到两个词：<strong>VPN</strong> 和 <strong>机场</strong>。很多人把它们混为一谈，但从计算机网络与协议原理来看，它们是两类完全不同的技术。</p>
-        <h2>一、传统商业 VPN（Virtual Private Network）的本质</h2>
-        <p>传统商业 VPN（如 ExpressVPN、NordVPN、Surfshark）最初是为跨国公司远程安全通信设计的。其核心特征是：在操作系统层面建立一个虚拟网卡（TUN/TAP），对本机的所有流量进行 100% 全局加密封包，通过标准隧道协议（如 OpenVPN、WireGuard、IKEv2）发送到境外服务器。</p>
-        <p><strong>为什么商业 VPN 在国内经常断连或被封？</strong></p>
-        <p>因为 OpenVPN 和 WireGuard 等标准协议在握手阶段具有非常明显的特征指纹。中国国家防火墙（GFW）的深度包检测（DPI）系统能够轻而易举地识别这些特征并进行针对性的丢包阻断甚至 IP 封锁。</p>
-        <h2>二、中文“机场”（Proxy / 分流代理）的技术突破</h2>
-        <p>所谓的“机场”，本质上是高度定制的<strong>加密混淆应用层代理服务</strong>。它们采用的是 Shadowsocks、Vmess、Trojan、VLESS 等专为穿透 DPI 审查设计的协议。</p>
-        <ul>
-          <li><strong>流量伪装成正常 HTTPS：</strong> 例如 Trojan 协议将翻墙流量直接伪装成访问一个正常网站的标准 TLS 443 端口流量，GFW 无法从特征上区分是正常浏览网页还是在翻墙。</li>
-          <li><strong>智能规则分流：</strong> 机场配合 Clash 或 Shadowrocket 客户端，能够实现精准的“分流”。国内流量不走代理直连加速，国外流量走代理，极大提升了日常上网体验。</li>
-          <li><strong>内网专线（IEPL/IPLC）：</strong> 顶级机场还拥有物理层面的跨境陆缆或海缆专线，数据直接从境内机房传输到境外，根本不过 GFW 国际出口。</li>
-        </ul>
-        <h2>三、总结与普通用户选购建议</h2>
-        <p>如果您身处中国大陆境内，主要需求是查资料、使用 ChatGPT、看 Netflix 或跨境办公，<strong>基于专线或混淆协议的机场梯子无疑是稳定性和性价比更优的选择</strong>。您可以参考我们的 <a href="../../ranking/overall/index.html">2027年度机场综合榜单</a> 进行选择。</p>
-      `
-    },
-    {
-      slug: "shadowsocks-vmess-trojan-vless-protocols",
-      title: "Shadowsocks/Vmess/Trojan/VLESS协议全解析 | 科学上网协议大比拼",
-      h1: "代理协议大比拼：SS、Vmess、Trojan、VLESS哪种更安全稳定？",
-      desc: "全面剖析主流代理协议的历史演进、加密机制、性能开销与抗封锁表现，教您看懂机场支持协议的技术优劣。",
-      date: "2027-11-22",
-      contentHtml: `
-        <p>选择机场时，我们经常在后台看到各种协议名称：Shadowsocks、Vmess、Trojan、Vless 等。不同协议在抗封锁能力、CPU性能消耗与连接延迟上各有千秋。</p>
-        <h2>1. Shadowsocks (SS) 与 SS-2022</h2>
-        <p>Shadowsocks 是最早被广泛采用的轻量级对称加密代理协议。传统 SS 协议因密文熵值特征在近年来容易被 GFW 主动探测。但在 2022 年推出的 <strong>SS-2022</strong> 新标准中，引入了更严苛的会话重放保护与固定长度填充，配合内网专线（IEPL）使用时具有极高的性能与超低延迟。</p>
-        <h2>2. V2Ray (VMess)</h2>
-        <p>Vmess 是 V2Ray 项目原创的协议，具有复杂的握手与多路复用能力。过去几年作为主流协议广泛使用。但由于协议头部较复杂且设计初期未充分考虑主动探测，目前正逐步被更轻量的 Trojan 和 VLESS 替代。</p>
-        <h2>3. Trojan (特洛伊木马伪装)</h2>
-        <p>Trojan 放弃了自创加密算法，直接采用互联网最普及的标准 TLS 握手。它将代理数据伪装成标准 HTTPS 流量，直接接入真实的 Web 服务器。在抗 DPI 深度包检测方面表现极其出色，是目前最稳健的协议之一。</p>
-        <h2>4. VLESS (XTLS / Reality)</h2>
-        <p>VLESS 是由 Xray 社区主导的新型无状态轻量协议。通过剥离冗余加密机制，结合 <strong>Reality</strong> 技术直接借用目标网站的真实证书，彻底摆脱了自建域名证书被封的隐患，在直连网络环境下具备极高的生存能力。</p>
-      `
-    },
-    {
-      slug: "how-to-test-airport-speed-and-latency",
-      title: "如何科学测试机场速度与真实延迟？晚高峰测速方法 | NetworkVPN.blog",
-      h1: "科学测试机场真实网速与晚高峰丢包率的标准方法",
-      desc: "告别不靠谱的简单Ping测试，掌握真正的Speedtest单线程跑速、YouTube 4K Connection Speed以及72小时丢包率压测方法。",
-      date: "2027-11-25",
-      contentHtml: `
-        <p>很多人测试机场只看客户端里的“延迟测试（Ping）”，看到几十毫秒就以为网速飞快，结果晚上看视频疯狂转圈。本文传授大家专业的测试方法。</p>
-        <h2>一、为什么客户端测出的“延迟”不能代表真实网速？</h2>
-        <p>大多数客户端测速仅仅是发送一个 TCP/ICMP 包到入口服务器，此时测出的往往只是<strong>你到国内中转机房的延迟</strong>，根本没有反映出海的真实物理延迟，更无法反映真实带宽与丢包率。</p>
-        <h2>二、科学测试机场网速的三个核心标准</h2>
-        <ol>
-          <li><strong>单线程真实下行带宽：</strong> 绝大多数网页浏览、流媒体播放和 AI 对话都是单线程传输。使用 Speedtest 单线程模式测试，能够准确反映节点的真实承载能力。</li>
-          <li><strong>晚高峰 20:00-23:00 丢包率持续监控：</strong> 白天网络通畅，晚高峰才是照妖镜。只有在晚高峰持续发包 1000 次以上且丢包率低于 1% 的节点才算真正优质。</li>
-          <li><strong>YouTube 4K 详细统计信息 (Stats for nerds)：</strong> 开启 4K 60FPS 视频，右键点击“详细统计信息”，查看 <em>Connection Speed</em> 是否稳定在 50,000 Kbps 以上。</li>
-        </ol>
-      `
-    },
-    {
-      slug: "avoid-running-away-scams",
-      title: "如何识别跑路机场风险？买梯子防坑避雷与付款周期攻略 | NetworkVPN.blog",
-      h1: "如何识别跑路机场风险？资深玩家教你避开低价年付陷阱",
-      desc: "深度揭秘“几十元包年无限流量”背后的资金盘跑路骗局，总结资深老玩家的月付试探法则与多机场容灾避坑策略。",
-      date: "2027-11-26",
-      contentHtml: `
-        <p>在科学上网圈，最让人深恶痛绝的莫过于“机场跑路”：刚花了一两百元买了一年套餐，用了不到半个月网站就关停跑路，群聊解散，维权无门。如何才能彻底防范？</p>
-        <h2>一、跑路机场的四大经典特征</h2>
-        <ul>
-          <li><strong>无脑超低价年付：</strong> 例如“29元包年不限时1000G”，国际带宽和服务器是有硬性成本的，远低于成本的价格必然是资金盘割韭菜。</li>
-          <li><strong>上线时间不足 3 个月的新作坊：</strong> 没有任何信誉背书，靠在各大论坛疯狂发推广广告拉人头。</li>
-          <li><strong>完全不支持月付或月付溢价极高：</strong> 故意把月付定价设得极高逼迫用户选择年付。</li>
-          <li><strong>客服工单长期无响应，官方群经常禁言：</strong> 缺乏基本的售后维护力量。</li>
-        </ul>
-        <h2>二、资深玩家的避险三法则</h2>
-        <ol>
-          <li><strong>坚持月付或季付：</strong> 初次使用新机场，即便年付有折扣，也务必先购买月付体验至少 1~2 个月。</li>
-          <li><strong>认准稳定品牌：</strong> 优先选择运营时间长、拥有独立专线资源的服务商。</li>
-          <li><strong>主力梯子 + 平价备用梯子容灾：</strong> 备一个优质专线作为主力办公（如 <a href="../../airport/yinxingren/index.html">隐形人</a> 或 <a href="../../airport/breezenet/index.html">微风网络</a>），再买一个每月几块钱的平价大流量（如 <a href="../../airport/feiv/index.html">飞V</a>）作为备用。</li>
-        </ol>
-      `
-    },
-    {
-      slug: "airport-node-types-bgp-iplc-iepl",
-      title: "什么是BGP、IPLC、IEPL内网专线？机场专线技术内幕与选购优缺点 | NetworkVPN.blog",
-      h1: "什么是BGP、IPLC与IEPL？机场专线技术内幕与选购优缺点",
-      desc: "中转、隧道、IPLC与IEPL各代表什么网络架构？为什么单价差了数倍？全面剖析网络质量与价格的真实对应关系。",
-      date: "2027-11-27",
-      contentHtml: `
-        <p>在选购机场时，“BGP中转”、“IPLC专线”、“IEPL专线”等术语频繁出现。它们到底有何不同？为什么专线套餐比普通中转贵上不少？</p>
-        <h2>1. 直连（Direct Connection）</h2>
-        <p>用户的电脑直接连接位于国外的服务器。数据直接经过公网出境，必定经过 GFW 的严格审查与过滤。在敏感时期或晚高峰极易被针对性限速或封锁 IP，目前主流优质机场已极少单独采用。</p>
-        <h2>2. BGP 隧道中转（Tunnel Relay）</h2>
-        <p>国内部署具备 BGP 多线接入能力的机房，电信、联通、移动用户均能以极低延迟连入国内中转机房，再由中转机房通过加密隧道发送至境外。其优势是运营商适配极佳，但在公网出海拥堵期依然可能受到微弱影响。</p>
-        <h2>3. IPLC (International Private Leased Circuit) 国际私有租用线路</h2>
-        <p>点对点国际内网专线。数据直接在物理内网中传输，<strong>不经过 GFW 防火墙审查</strong>。由于完全不过公网，其丢包率接近于 0，即使在重大敏感期也极其稳定，但造价昂贵。</p>
-        <h2>4. IEPL (International Ethernet Private Line) 国际以太网专线</h2>
-        <p>基于二层以太网技术的现代专线标准。相较于传统 IPLC，IEPL 具有更高的灵活性、更好的带宽扩展性与更低的协议抖动，是目前顶级专线机场（如 <a href="../../airport/yinxingren/index.html">隐形人</a>、<a href="../../airport/breezenet/index.html">微风网络</a>）的核心骨干。</p>
-      `
-    }
-  ];
+  const posts = ARTICLES_DATA;
 
   // Blog Hub
   const hubPath = path.join(ROOT_DIR, "blog", "index.html");
@@ -1764,25 +1654,31 @@ function buildBlogPosts() {
     <section class="section" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">Blog & Insights</div>
-          <h1 class="section-title">科学上网与机场生态深度科普文章专栏</h1>
+          <div class="section-subtitle">Blog & Articles Archive</div>
+          <h1 class="section-title">科学上网与机场生态深度专栏 (100+ 篇精选深度文章)</h1>
           <p class="section-desc">
-            由网络安全工程师与评测室编辑撰写的原创技术科普，带您避开跑路陷阱，看清技术底细：
+            由网络通信工程师与安全实验室编辑撰写。深度涵盖底层协议、网络架构、避坑测速、流媒体解锁、AI与ChatGPT实战、以及跨境出海网络防护：
           </p>
         </div>
+
         <div class="cards-grid">
           ${posts.map(p => `
-            <div class="airport-card">
-              <div class="card-header">
-                <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.4rem;">发布日期：${p.date}</div>
-                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">
+            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div class="card-header" style="margin-bottom: 0.6rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">${p.category}</span>
+                  <span style="font-size: 0.8rem; color: var(--text-light);">${p.date}</span>
+                </div>
+                <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
                   <a href="${relHub}blog/${p.slug}/index.html" style="color: var(--text-main);">${p.h1}</a>
                 </h2>
               </div>
-              <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.2rem; flex-grow: 1;">
+              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1rem; flex-grow: 1;">
                 ${p.desc}
               </p>
-              <a href="${relHub}blog/${p.slug}/index.html" class="btn btn-outline btn-sm">阅读全文 &rarr;</a>
+              <div>
+                <a href="${relHub}blog/${p.slug}/index.html" class="btn btn-outline btn-sm">阅读深度全文 &rarr;</a>
+              </div>
             </div>
           `).join("")}
         </div>
@@ -1791,50 +1687,55 @@ function buildBlogPosts() {
   `;
 
   fs.writeFileSync(hubPath, renderPage({
-    title: "科学上网与机场生态科普文章专栏 | NetworkVPN.blog",
-    description: "汇聚关于机场与VPN技术原理、Shadowsocks/Trojan协议解析、晚高峰测速方法与防跑路避雷建议的专业原创文章。",
+    title: "科学上网与机场生态深度科普专栏 (100+篇) | NetworkVPN.blog",
+    description: "汇总 100+ 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。",
     canonicalPath: "blog/index.html",
     breadcrumbs: [{ name: "科普文章", url: "blog/index.html" }],
     content: hubContent,
     targetFilePath: hubPath
   }), "utf-8");
-  console.log("Built: blog/index.html");
+  console.log(`Built: blog/index.html (${posts.length} articles indexed)`);
 
-  // Sub Post Pages
-  posts.forEach(p => {
+  // Sub Post Pages (105 articles)
+  posts.forEach((p, idx) => {
     const targetPath = path.join(ROOT_DIR, "blog", p.slug, "index.html");
     ensureDir(path.dirname(targetPath));
     const rel = getRelPrefix(targetPath);
+
+    // Pick 8 related articles
+    const relatedPosts = posts.filter(other => other.slug !== p.slug && other.category === p.category);
+    const fallbackPosts = posts.filter(other => other.slug !== p.slug && other.category !== p.category);
+    const sidebarPosts = [...relatedPosts, ...fallbackPosts].slice(0, 8);
 
     const content = `
       <section class="section" style="padding-top: 2rem;">
         <div class="container content-layout">
           <article class="article-main">
             <header class="article-header">
-              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">技术深度科普</div>
-              <h1 style="font-size: 2rem; font-weight: 800; color: var(--text-main);">${p.h1}</h1>
+              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">${p.category}</div>
+              <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); line-height: 1.35;">${p.h1}</h1>
               <div class="article-meta">
                 <span>作者：NetworkVPN 评测室</span>
                 <span>发布日期：${p.date}</span>
-                <span>分类：科学上网资讯与技术</span>
+                <span>分类：${p.category}</span>
               </div>
             </header>
 
             <div class="article-body">
               <div class="quick-answer-card">
-                <div class="quick-answer-title">核心摘要</div>
+                <div class="quick-answer-title">核心要点速览</div>
                 <p>${p.desc}</p>
               </div>
 
               ${p.contentHtml}
 
               <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-                <h3>相关推荐与延伸阅读</h3>
+                <h3>相关核心导航与延伸推荐</h3>
                 <ul style="padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.8;">
-                  <li><a href="${rel}ranking/overall/index.html">🏆 2027年度机场节点综合实力排行榜 (14强)</a></li>
-                  <li><a href="${rel}recommend/budget/index.html">💰 高性价比平价梯子清单汇总</a></li>
+                  <li><a href="${rel}ranking/overall/index.html">🏆 2027年度机场节点综合实力排行榜 (14大优质服务商)</a></li>
+                  <li><a href="${rel}recommend/budget/index.html">💰 平价高性价比梯子清单汇总 (低至 ¥4.9/月起)</a></li>
                   <li><a href="${rel}compare/index.html">⚖️ 机场横向多维度参数比对工具</a></li>
-                  <li><a href="${rel}guides/windows/index.html">💻 Windows Clash Verge 图文教程</a></li>
+                  <li><a href="${rel}guides/index.html">📖 全平台科学上网客户端配置图文教程中心 (30篇指南)</a></li>
                 </ul>
               </div>
             </div>
@@ -1842,11 +1743,21 @@ function buildBlogPosts() {
 
           <aside class="article-sidebar">
             <div class="sidebar-widget">
-              <h3 class="widget-title">精选科普文章</h3>
+              <h3 class="widget-title">精选专栏文章</h3>
               <ul class="widget-list">
-                ${posts.map(other => `
+                ${sidebarPosts.map(other => `
                   <li><a href="${rel}blog/${other.slug}/index.html">${other.h1}</a></li>
                 `).join("")}
+              </ul>
+            </div>
+            <div class="sidebar-widget" style="margin-top: 1.5rem;">
+              <h3 class="widget-title">高口碑机场节点</h3>
+              <ul class="widget-list">
+                <li><a href="${rel}airport/breezenet/index.html">微风网络（¥8/月 200G 专线）</a></li>
+                <li><a href="${rel}airport/muguang/index.html">暮光网络（¥20/月 120G 专线）</a></li>
+                <li><a href="${rel}airport/feimaoyun/index.html">飞猫云（¥7/月 150G 高性价）</a></li>
+                <li><a href="${rel}airport/yinxingren/index.html">隐形人（IEPL纯专线 商务旗舰）</a></li>
+                <li><a href="${rel}airport/feiv/index.html">飞V（¥4.9/月 超低价备用）</a></li>
               </ul>
             </div>
           </aside>
@@ -1865,8 +1776,8 @@ function buildBlogPosts() {
       content,
       targetFilePath: targetPath
     }), "utf-8");
-    console.log(`Built: blog/${p.slug}/index.html`);
   });
+  console.log(`Built: ${posts.length} blog subpages`);
 }
 
 // -------------------------------------------------------------
