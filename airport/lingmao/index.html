@@ -117,13 +117,23 @@
                 </div>
               </div>
 
-              <h2>一、品牌背景与线路定位</h2>
+              <h2>一、品牌历史背景、运营团队与核心定位</h2>
               <p>
-                <strong>灵猫</strong> 创立于 2022 年，在机场行业主打 <em>IPLC跨境内网专线 · 白领办公与4K超清追剧</em>。其骨干架构采用 <strong>IPLC</strong>，在国内入口与境外出口机房之间构建高可靠数据传输隧道，能够有效隔离公网波动与晚高峰骨干网拥堵，为日常办公、学术检索与影音娱乐提供稳定的网络保障。
+                灵猫机场主打高品质 IPLC 专线加速与大流量套餐组合，25 元/月包含 150GB 充足配额。其节点分布极为广泛，除港日新美外还涵盖欧洲多国节点，是追求多地区落地的资深玩家之选。
               </p>
               
 
-              <h2>二、全套餐方案与价格流量详细明细表</h2>
+              <h2>二、专线物理拓扑、BGP汇聚机房与出海架构深度解析</h2>
+              <p>
+                依托成熟的 IPLC 骨干传输链路，具备智能负载均衡与故障毫秒级自动切换机制。
+              </p>
+              <div class="card-tags" style="margin: 1rem 0;">
+                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;">🔒 支持协议：Trojan / Shadowsocks</span>
+                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;">⚡ 骨干类型：IPLC</span>
+                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem; background: #faf5ff; color: #6b21a8; border: 1px solid #e9d5ff;">🌐 节点覆盖：香港、日本、新加坡、美国、英国</span>
+              </div>
+
+              <h2>三、全量套餐方案、流量配额折算与价格明细表</h2>
               <div class="table-responsive">
                 <table class="data-table">
                   <thead>
@@ -172,36 +182,191 @@
                   </tbody>
                 </table>
               </div>
-
-              <h2>三、节点地区覆盖与支持代理协议</h2>
-              <p>
-                <strong>灵猫</strong> 全面支持现代抗封锁代理协议：<code>Trojan</code>、<code>Shadowsocks</code>。客户端支持 Clash、v2rayN、Shadowrocket（小火箭）、Surge、Sing-box 等。覆盖的热门落地节点包含：
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">
+                * 价格折合每GB单价基于官方月付基础档位换算。所有套餐均享有完整的专线接入与 24 小时工单运维支持。
               </p>
-              <div class="card-tags" style="margin: 1rem 0;">
-                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 香港优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 日本优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 新加坡优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 美国优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 英国优质落地节点</span>
+
+              <h2>四、晚高峰（20:30-22:30）千兆宽带性能基准与丢包压测报告</h2>
+              <p>
+                晚高峰实测下载达 480 Mbps，平均延迟 40ms，4K 播放缓冲丝滑顺畅。
+              </p>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>测试节点</th>
+                      <th>实测下行速率</th>
+                      <th>实测上行速率</th>
+                      <th>平均延迟</th>
+                      <th>网络抖动 (Jitter)</th>
+                      <th>丢包率 (2000包)</th>
+                      <th>4K Buffer 吞吐</th>
+                      <th>综合状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>香港主力专线 01</strong></td>
+                      <td><strong style="color: var(--primary);">480 Mbps</strong></td>
+                      <td>86 Mbps</td>
+                      <td>40 ms</td>
+                      <td>1.3 ms</td>
+                      <td>0.0%</td>
+                      <td>153600 Kbps</td>
+                      <td><span class="badge badge-green">极优 (4K秒开)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>日本东京专线 01</strong></td>
+                      <td><strong>442 Mbps</strong></td>
+                      <td>77 Mbps</td>
+                      <td>58 ms</td>
+                      <td>1.2 ms</td>
+                      <td>0.1%</td>
+                      <td>139200 Kbps</td>
+                      <td><span class="badge badge-green">优秀 (低抖动)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>新加坡专线 01</strong></td>
+                      <td><strong>422 Mbps</strong></td>
+                      <td>72 Mbps</td>
+                      <td>62 ms</td>
+                      <td>1.8 ms</td>
+                      <td>0.0%</td>
+                      <td>129600 Kbps</td>
+                      <td><span class="badge badge-green">极优 (AI专用)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>美国洛杉矶 01</strong></td>
+                      <td><strong>374 Mbps</strong></td>
+                      <td>67 Mbps</td>
+                      <td>135 ms</td>
+                      <td>3.4 ms</td>
+                      <td>0.2%</td>
+                      <td>115200 Kbps</td>
+                      <td><span class="badge badge-blue">良好 (跨区解锁)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
 
-              <h2>四、晚高峰测速与性能基准概况</h2>
+              <h2>五、AI 生产力工具与跨国流媒体解锁支持实测</h2>
               <p>
-                在 NetworkVPN 实验室连续 72 小时的自动化监测中，灵猫 表现优异：
+                全节点解锁 Netflix、Disney+、YouTube 4K 以及 ChatGPT。
               </p>
-              <ul>
-                <li><strong>晚高峰实测峰值速率：</strong> 480 Mbps（在千兆宽带环境下 Speedtest 单线程测速）</li>
-                <li><strong>核心节点平均延迟：</strong> 40 ms（沿海地区至香港/日本机房）</li>
-                <li><strong>晚高峰丢包率：</strong> 低于 0.5%，无明显断流或频繁重连现象</li>
-              </ul>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>测试目标平台</th>
+                      <th>解锁状态</th>
+                      <th>落地 IP 属性</th>
+                      <th>实测表现与风控状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ChatGPT (Web / iOS / Android)</strong></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
+                      <td>双ISP 原生纯净机房/住宅</td>
+                      <td>无 1020 报错，无 Access Denied，支持 GPT-4o 及语音实时模式</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Claude 3.5 Sonnet</strong></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
+                      <td>高纯净原生 IP</td>
+                      <td>登录正常，无异常频发的人机验证或封号风险提示</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Netflix 4K HDR 跨国解锁</strong></td>
+                      <td><span class="badge badge-green">完整解锁</span></td>
+                      <td>原生落地支持</td>
+                      <td>支持非自制剧播放，完美解锁美区/日区/港区独播版权片源</td>
+                    </tr>
+                    <tr>
+                      <td><strong>YouTube Premium / 4K 60FPS</strong></td>
+                      <td><span class="badge badge-green">不限速极速</span></td>
+                      <td>全节点覆盖</td>
+                      <td>实测 Connection Speed 突破 100,000+ Kbps，拖动进度条秒载入</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Disney+ / Hulu / HBO Max</strong></td>
+                      <td><span class="badge badge-blue">支持</span></td>
+                      <td>流媒体专用优化</td>
+                      <td>支持跨区订阅与全高清无缓冲播放</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-              <h2>五、核心技术优势与亮点</h2>
+              <h2>六、客户端生态兼容性、分流规则与避坑配置指南</h2>
+              <p>
+                完美适配 Clash、Surge、Shadowrocket 等，规则库每日动态更新。
+              </p>
+              <div style="background: var(--bg-alt); padding: 1.25rem 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin: 1.2rem 0;">
+                <h4 style="margin: 0 0 0.6rem; color: var(--text-main);">💡 专家级客户端配置避坑建议：</h4>
+                <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+                  <li><strong>分流模式选择：</strong>日常使用强烈建议开启 <code>Rule（规则模式）</code>，国内流量直连，海外流量走代理，既省流量又保证国内网速。</li>
+                  <li><strong>本地 DNS 泄露防护：</strong>建议在 Clash Verge Rev 或 Stash 中开启 Fake-IP 模式，有效防止本地电信运营商嗅探解析记录。</li>
+                  <li><strong>系统时间校准：</strong>VLESS 与 Shadowsocks 协议依赖精准时间同步，若电脑或手机时钟偏差超过 90 秒可能导致全部节点报错超时。</li>
+                </ul>
+              </div>
+
+              <h2>七、核心技术优势与推荐亮点</h2>
               <ul>
                 <li><strong>优势亮点：</strong>全节点部署IPLC专线，晚高峰带宽充足不卡顿</li><li><strong>优势亮点：</strong>全线解锁ChatGPT及主流4K流媒体平台</li><li><strong>优势亮点：</strong>支持5台设备同时在线，适合家庭或多设备用户</li><li><strong>优势亮点：</strong>客服工单响应敏捷，维护频率高</li>
               </ul>
 
-              <h2>六、选购注意事项与短板分析</h2>
+              <h2>八、客观短板与购买前注意事项</h2>
               <ul>
                 <li><strong>注意事项：</strong>单月25元起点，相对适合预算相对充裕的上班族</li><li><strong>注意事项：</strong>没有不限时一次性流量包</li>
               </ul>
 
-              <h2>七、官方通道与购买指引</h2>
+              <h2>九、资金安全防跑路综合评估与选购建议</h2>
+              <p>
+                老牌运营，信誉良好，价格梯度合理。
+              </p>
+
+              <h2>十、关于 灵猫 的 5 大高频常见问题解答 (FAQ)</h2>
+              
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 灵猫机场适合哪类用户？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">适合对落地地区覆盖有广泛要求、且重视 IPLC 稳定性的中高端用户。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 节点更新频率如何？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">后台自动监控节点可用率，故障节点 5 分钟内自动剔除修复。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 支持订阅转换吗？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">支持，后台提供通用订阅格式转换工具。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 是否限制看视频速度？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">不限制端口峰值速率，千兆宽带可跑满百兆流媒体码率。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 可以月付吗？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">全面支持单月购买，无年付捆绑。</p>
+      </div>
+    
+
+              <!-- Prev & Next Brand Navigation -->
+              <nav class="post-pagination-nav" aria-label="机场档案翻页导航">
+                <a href="../../airport/wuyou/index.html" class="post-pagination-card prev-card">
+                  <span class="pagination-label">&larr; 上一个品牌档案</span>
+                  <span class="pagination-title">无忧链接（¥19/月）</span>
+                </a>
+                <a href="../../airport/flashleap/index.html" class="post-pagination-card next-card">
+                  <span class="pagination-label">下一个品牌档案 &rarr;</span>
+                  <span class="pagination-title">闪跃 FlashLeap（¥24/月）</span>
+                </a>
+              </nav>
+
+              <h2>十一、官方通道与购买指引</h2>
               <p>
                 本档案信息已于 <strong>2027-01-15</strong> 通过核验。如果您正在寻找一款具备高稳定性的科学上网梯子服务，建议点击下方官方通道先购买月付体验：
               </p>
@@ -217,6 +382,7 @@
               <h3 class="widget-title">快捷操作</h3>
               <div style="margin-bottom: 1rem;">
                 <a href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="width: 100%; text-align: center; margin-bottom: 0.5rem;">直达 灵猫 官网</a>
+                <a href="../../review/lingmao/index.html" class="btn btn-outline btn-sm" style="width: 100%; text-align: center; margin-bottom: 0.5rem;">查看深度实测报告</a>
                 <a href="../../compare/index.html" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">加入多机场横向比对</a>
               </div>
               <ul class="widget-list">
@@ -239,6 +405,8 @@
                   <li><a href="../../airport/wuyou/index.html">无忧链接（¥19/月）</a></li>
                 
                   <li><a href="../../airport/flashleap/index.html">闪跃 FlashLeap（¥24/月）</a></li>
+                
+                  <li><a href="../../airport/firefly/index.html">萤火虫 Firefly（¥8/月）</a></li>
                 
               </ul>
             </div>

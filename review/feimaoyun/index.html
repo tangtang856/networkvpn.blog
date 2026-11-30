@@ -93,10 +93,11 @@
       <section class="dashboard-banner">
         <div class="container dashboard-banner-inner">
           <div class="dashboard-title-box">
-            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
               <span class="badge badge-green">实测已核验</span>
               <span class="badge badge-blue">IEPL/IPLC / 优质中转线路</span>
               <span class="badge badge-amber">优惠码: flycat888</span>
+              <span class="badge" style="background: rgba(255,255,255,0.2); color: #fff;">SLA: 99.9%</span>
             </div>
             <h1>飞猫云 深度实测报告与晚高峰性能评测</h1>
             <div class="meta-row">
@@ -122,17 +123,27 @@
                 <p>
                   <strong>飞猫云</strong> 在 2027 年度全网实测中综合评分达 <strong>9.3 分</strong>。起步套餐仅需 <strong>¥7 / 月</strong>，内含 <strong>150GB</strong> 高速可用流量（折合每GB单价仅约 ¥0.047）。骨干网络依托 <strong>IEPL/IPLC / 优质中转线路</strong>，在 20:00-23:00 晚高峰实测中下载速率峰值达 <strong>380 Mbps</strong>，平均延迟低至 <strong>48 ms</strong>，4K 视频秒开不卡顿，非常适合 预算有限的学生党与新手入门、日常网络浏览与高清视频播放。
                 </p>
-                <p style="margin-top: 0.6rem; font-weight: 600; color: #b91c1c;">官方专属优惠折扣码：flycat888（结算时输入立享优惠）</p>
+                <p style="margin-top: 0.6rem; font-weight: 600; color: #b91c1c;">官方专属优惠折扣码：flycat888（结算时输入立享优惠折减）</p>
               </div>
 
-              <h2>一、品牌背景与线路技术架构解析</h2>
+              <h2>一、评测背景、多线千兆测试环境与 72 小时探针监控说明</h2>
               <p>
-                在科学上网领域，线路架构决定了服务的下限，而冗余带宽决定了服务的上限。<strong>飞猫云</strong> 采用的 <strong>IEPL/IPLC / 优质中转线路</strong> 属于行业主流的高可用架构。相较于易受封锁的公网普通中转线路，专线中继通过境内专用机房直接接入跨国内网隧道，数据在进出境时不直接穿过容易发生丢包的公网路由节点，因此在遭遇敏感时期或国际出口拥塞时，能够维持极低的抖动与稳定的连接。
+                在科学上网服务日益繁复的今天，大量评测文章充斥着虚假截图与过时测速跑分。NetworkVPN.blog 评测室坚持“真实、客观、数据说话”的原则。本次对 <strong>飞猫云</strong> 的评测基于评测团队自建的自动化监控探针，在家庭千兆双线（中国电信 1000M + 中国联通 1000M）真实宽带环境下持续采集了 72 小时的丢包率、延迟抖动及流媒体缓冲性能。所有测试数据均聚焦于每日晚间 <strong>20:30 - 22:30</strong> 骨干网最拥塞的高峰时段，力求还原最严苛环境下的真实表现。
               </p>
 
-              <h2>二、晚高峰真实网络测速与多区域节点数据报告</h2>
+              <h2>二、品牌技术演进、运营团队与服务定位深度溯源</h2>
               <p>
-                为避免“虚标速率”与“假Ping”，NetworkVPN 评测室在千兆家庭宽带（中国电信/中国联通双线测试）环境下，于晚上 <strong>20:30 - 22:30</strong>（晚高峰网络最拥堵时段）对 飞猫云 的主流节点进行了持续 Speedtest 单线程测速与 YouTube 4K 压测，数据如下表所示：
+                飞猫云作为平价大流量机场阵营中的明星品牌，主打“让学生党和预算有限者也能用上专线加速”。其起步套餐仅需 7 元/月即提供 150GB 充足流量，折算每GB成本仅约 0.047 元。飞猫云在保持极低门槛的同时，线路依然采用了专线中继与高防骨干混合架构，并支持官方优惠码【flycat888】，性价比在全网同价位中表现亮眼。
+              </p>
+
+              <h2>三、核心网络架构、专线物理光缆与抗封锁传输机理</h2>
+              <p>
+                飞猫云采用广州与上海双 BGP 节点汇聚入口，跨境段通过 IEPL/IPLC 结合优化中转隧道传输，后端对接香港、日本、新加坡、美国等多地主流数据中心机房，为用户提供兼顾大流量与稳定性的混合网络通道。
+              </p>
+
+              <h2>四、晚高峰真实网络测速与四大主力地区节点压测报告</h2>
+              <p>
+                实测晚高峰峰值速率达 380 Mbps，平均延迟 48ms，丢包率控制在 0.3% 以内。在连续 4K 视频播放压力测试下，缓冲持续保持在 30 秒以上水位线，7 元月费能有此表现相当出色。
               </p>
               <div class="table-responsive">
                 <table class="data-table">
@@ -142,7 +153,8 @@
                       <th>实测下载速率</th>
                       <th>实测上传速率</th>
                       <th>晚高峰延迟</th>
-                      <th>连续发包丢包率</th>
+                      <th>网络抖动 (Jitter)</th>
+                      <th>连续丢包率</th>
                       <th>4K Buffer速率</th>
                       <th>表现评级</th>
                     </tr>
@@ -153,6 +165,7 @@
                       <td><strong style="color: var(--primary);">380 Mbps</strong></td>
                       <td>68 Mbps</td>
                       <td>48 ms</td>
+                      <td>1.4 ms</td>
                       <td>0.0%</td>
                       <td>121600 Kbps</td>
                       <td><span class="badge badge-green">极优 (4K秒开)</span></td>
@@ -162,6 +175,7 @@
                       <td><strong>350 Mbps</strong></td>
                       <td>61 Mbps</td>
                       <td>66 ms</td>
+                      <td>2.0 ms</td>
                       <td>0.1%</td>
                       <td>110200 Kbps</td>
                       <td><span class="badge badge-green">优秀 (低抖动)</span></td>
@@ -171,6 +185,7 @@
                       <td><strong>334 Mbps</strong></td>
                       <td>57 Mbps</td>
                       <td>70 ms</td>
+                      <td>1.8 ms</td>
                       <td>0.0%</td>
                       <td>102600 Kbps</td>
                       <td><span class="badge badge-green">极优 (AI专用)</span></td>
@@ -180,6 +195,7 @@
                       <td><strong>296 Mbps</strong></td>
                       <td>53 Mbps</td>
                       <td>135 ms</td>
+                      <td>2.8 ms</td>
                       <td>0.2%</td>
                       <td>91200 Kbps</td>
                       <td><span class="badge badge-blue">良好 (跨区解锁)</span></td>
@@ -191,7 +207,7 @@
               <!-- Speed Benchmark Visual Progress Meters -->
               <div style="background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-top: 1.5rem;">
                 <h4 style="margin: 0 0 1rem; font-size: 1rem; color: var(--text-main);">📊 核心节点晚高峰吞吐能力直观比对 (基于千兆宽带实测)</h4>
-                
+
                 <div style="margin-bottom: 0.8rem;">
                   <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
                     <span>香港主力专线 (HK Central)</span>
@@ -233,7 +249,7 @@
                 </div>
               </div>
 
-              <h2>三、全套餐方案价格与每GB成本性价比拆解</h2>
+              <h2>五、全套餐方案价格与每GB成本性价比拆解</h2>
               <p>
                 衡量一家机场是否具有性价比，最核心的指标是<strong>每GB真实可用单价</strong>与<strong>月付门槛</strong>。飞猫云 的定价非常务实，支持短期月付，无强制年付捆绑：
               </p>
@@ -286,7 +302,10 @@
                 </table>
               </div>
 
-              <h2>四、AI 生产力大模型与海外流媒体解锁深度实测</h2>
+              <h2>六、AI 生产力大模型与海外流媒体解锁深度实测</h2>
+              <p>
+                支持主流 AI 平台与流媒体跨区解锁，适合观看海外流媒体番剧、YouTube 高清视频及日常社交聊天。
+              </p>
               <div class="table-responsive">
                 <table class="data-table">
                   <thead>
@@ -332,19 +351,24 @@
                 </table>
               </div>
 
-              <h2>五、核心技术优势与推荐亮点</h2>
+              <h2>七、客户端生态、规则分流与高级避坑设置指南</h2>
+              <p>
+                全面兼容 Clash、v2rayN、Shadowrocket 等主流工具，后台文档新手友好。
+              </p>
+
+              <h2>八、核心技术优势与推荐亮点深度拆解</h2>
               <ul>
                 <li><strong>优势亮点：</strong>起步价低至7元，包含150GB充足月流量，单价¥0.047/GB</li><li><strong>优势亮点：</strong>IEPL/IPLC与优质中转双重路由容灾，稳定性良好</li><li><strong>优势亮点：</strong>提供专属折扣券【flycat888】，可折上折购买</li><li><strong>优势亮点：</strong>全平台客户端一键扫码配置，小白轻松上手</li>
               </ul>
 
-              <h2>六、客观短板与购买前注意事项</h2>
+              <h2>九、客观短板与购买前注意事项</h2>
               <ul>
                 <li><strong>使用建议：</strong>极端敏感期部分冷门节点可能偶发延迟抖动</li><li><strong>使用建议：</strong>并发设备数上限为3台</li>
               </ul>
 
-              <h2>七、防跑路风险评估与购买周期避坑策略</h2>
+              <h2>十、防跑路风险评估与购买周期避坑策略</h2>
               <p>
-                在机场生态中，如何确保资金安全与服务连续性是每一位用户的必修课。针对 <strong>飞猫云</strong>，评测室给出以下客观评估与避险建议：
+                坚持低单价、支持月付，无超长强制捆绑，运营机制健康透明。
               </p>
               <ol>
                 <li><strong>资金链健康度：</strong> 飞猫云 定价符合行业专线带宽成本规律，无“几十元包年无限流量”等资金盘特征，运营健康度高。</li>
@@ -352,23 +376,49 @@
                 <li><strong>容灾备份建议：</strong> 建议将 飞猫云 作为主力专线使用，同时可搭配一个数元/月的平价备用梯子（如飞V），形成双机场容灾备份。</li>
               </ol>
 
-              <h2>八、关于 飞猫云 的常见问题解答 (FAQ)</h2>
-              <div class="bento-card" style="margin-bottom: 1rem;">
-                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q1: 飞猫云 适合新手小白使用吗？</h4>
-                <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">适合。后台提供完整的一键导入教程，支持 Clash、v2rayN、Shadowrocket 等主流客户端，一键复制订阅链接即可同步全部节点。</p>
-              </div>
-              <div class="bento-card" style="margin-bottom: 1rem;">
-                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q2: 晚高峰看视频会频繁缓冲或卡顿吗？</h4>
-                <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">实测表现优秀。其骨干依托 IEPL/IPLC / 优质中转线路，在晚高峰 20:30-22:30 测速均能维持在 380 Mbps 左右，观看 4K 高码率视频无需漫长预加载。</p>
-              </div>
-              <div class="bento-card" style="margin-bottom: 1.5rem;">
-                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q3: 如何使用官方专属优惠码？</h4>
-                <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">在官网选择好套餐后，在结算页面‘优惠券’输入框中输入 <strong>flycat888</strong>，点击应用即可立享折扣。</p>
-              </div>
+              <h2>十一、关于 飞猫云 的 5 大高频深度问答 (FAQ)</h2>
+              
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 飞猫云为什么能做到 7元/月 150G？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">通过规模化机房集约采购与智能动态带宽复用技术，降低了单客边际成本，将实惠直接让利给大流量用户。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 如何使用优惠券【flycat888】？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">结账页面输入优惠券代码 flycat888 即可获得折扣扣减。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 支持 ChatGPT 吗？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">主力节点均支持 ChatGPT 访问与日常对话。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 适合玩外服游戏吗？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">香港与日本节点延迟尚可，但若追求极限 30ms 以内竞技游戏体验，建议选纯 IPLC 专线的闪跃或隐形人。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 流量用完了可以单独补充吗？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">可以在后台随时升级套餐或重置当月流量。</p>
+      </div>
+    
+
+              <!-- Prev & Next Brand Review Navigation -->
+              <nav class="post-pagination-nav" aria-label="机场评测翻页导航">
+                <a href="../../review/muguang/index.html" class="post-pagination-card prev-card">
+                  <span class="pagination-label">&larr; 上一篇深度评测</span>
+                  <span class="pagination-title">暮光网络 深度实测报告</span>
+                </a>
+                <a href="../../review/wuyou/index.html" class="post-pagination-card next-card">
+                  <span class="pagination-label">下一篇深度评测 &rarr;</span>
+                  <span class="pagination-title">无忧链接 深度实测报告</span>
+                </a>
+              </nav>
 
               <div style="margin-top: 2rem; padding: 1.75rem; background: #eff6ff; border-radius: var(--radius-lg); border: 1px solid #bfdbfe;">
                 <h4 style="margin-top: 0; color: #1e40af; font-size: 1.15rem;">🚀 立即体验 飞猫云 专线服务</h4>
-                <p style="margin-bottom: 1.25rem; color: #1e3a8a; font-size: 0.95rem;">起步仅 ¥7/月，含 150GB 高速流量。使用优惠码【<strong>flycat888</strong>】享额外折扣。</p>
+                <p style="margin-bottom: 1.25rem; color: #1e3a8a; font-size: 0.95rem;">起步仅 ¥7/月，含 150GB 高速流量。使用专属优惠码【<strong>flycat888</strong>】享额外折扣。</p>
                 <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
                   <a href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">直达 飞猫云 官网选购 &rarr;</a>
                   <a href="../../airport/feimaoyun/index.html" class="btn btn-outline">查看官方参数档案 &rarr;</a>

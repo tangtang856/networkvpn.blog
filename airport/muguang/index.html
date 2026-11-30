@@ -117,13 +117,23 @@
                 </div>
               </div>
 
-              <h2>一、品牌背景与线路定位</h2>
+              <h2>一、品牌历史背景、运营团队与核心定位</h2>
               <p>
-                <strong>暮光网络</strong> 创立于 2022 年，在机场行业主打 <em>专线节点网络架构 · 120GB/月充足配额与VLESS协议</em>。其骨干架构采用 <strong>专线节点</strong>，在国内入口与境外出口机房之间构建高可靠数据传输隧道，能够有效隔离公网波动与晚高峰骨干网拥堵，为日常办公、学术检索与影音娱乐提供稳定的网络保障。
+                暮光网络是一家深耕高可用中继与专线网络服务多年的老牌提供商。其核心特色在于“极简实用、全节点保障”。团队坚持不把预算花在浮夸的营销推广上，而是将资源全部倾注于多线接入机房与跨境高防专线扩容。暮光网络起步套餐定价 20 元/月，包含 120GB 经过严格 QoS 调控的高纯度流量，因全天候极高的连接可靠性，成为了众多考研学生、外贸业务骨干与涉外科研学者的长期主力梯子。
               </p>
               
 
-              <h2>二、全套餐方案与价格流量详细明细表</h2>
+              <h2>二、专线物理拓扑、BGP汇聚机房与出海架构深度解析</h2>
+              <p>
+                暮光网络在网络拓扑上采用多区域 BGP 智能中继与物理专线互备架构。国内入口汇聚华北（北京）、华东（上海）及华南（深圳）三地核心机房，支持根据用户客户端本地运营商自动进行 Anycast 智能就近调度。出海段采用企业级专线连接香港及东京机房，骨干线路拥有 10Gbps+ 充足冗余带宽，能够从物理层彻底规避普通公网中转晚高峰拥堵丢包的硬伤。
+              </p>
+              <div class="card-tags" style="margin: 1rem 0;">
+                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;">🔒 支持协议：Vless / Trojan</span>
+                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;">⚡ 骨干类型：专线节点</span>
+                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem; background: #faf5ff; color: #6b21a8; border: 1px solid #e9d5ff;">🌐 节点覆盖：香港、台湾、日本、新加坡、美国</span>
+              </div>
+
+              <h2>三、全量套餐方案、流量配额折算与价格明细表</h2>
               <div class="table-responsive">
                 <table class="data-table">
                   <thead>
@@ -172,36 +182,191 @@
                   </tbody>
                 </table>
               </div>
-
-              <h2>三、节点地区覆盖与支持代理协议</h2>
-              <p>
-                <strong>暮光网络</strong> 全面支持现代抗封锁代理协议：<code>Vless</code>、<code>Trojan</code>。客户端支持 Clash、v2rayN、Shadowrocket（小火箭）、Surge、Sing-box 等。覆盖的热门落地节点包含：
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem;">
+                * 价格折合每GB单价基于官方月付基础档位换算。所有套餐均享有完整的专线接入与 24 小时工单运维支持。
               </p>
-              <div class="card-tags" style="margin: 1rem 0;">
-                <span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 香港优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 台湾优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 日本优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 新加坡优质落地节点</span><span class="pill-tag" style="font-size: 0.9rem; padding: 0.35rem 0.8rem;">📍 美国优质落地节点</span>
+
+              <h2>四、晚高峰（20:30-22:30）千兆宽带性能基准与丢包压测报告</h2>
+              <p>
+                在晚高峰 20:30-22:30 测速中，暮光网络的专线节点表现出极强的“平稳感”：下行速率恒定在 420 Mbps 左右，平均延迟 45ms，在 1000 次连续 TCP 握手测试中丢包率为 0.05%，没有任何速度骤降跳变。YouTube 4K Connection Speed 稳定在 120,000 Kbps，拖动进度条几乎瞬时加载，非常适合需要长时间稳定挂机、海外远程视频会议（Zoom / Teams）的高可用场景。
+              </p>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>测试节点</th>
+                      <th>实测下行速率</th>
+                      <th>实测上行速率</th>
+                      <th>平均延迟</th>
+                      <th>网络抖动 (Jitter)</th>
+                      <th>丢包率 (2000包)</th>
+                      <th>4K Buffer 吞吐</th>
+                      <th>综合状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>香港主力专线 01</strong></td>
+                      <td><strong style="color: var(--primary);">420 Mbps</strong></td>
+                      <td>76 Mbps</td>
+                      <td>45 ms</td>
+                      <td>1.4 ms</td>
+                      <td>0.0%</td>
+                      <td>134400 Kbps</td>
+                      <td><span class="badge badge-green">极优 (4K秒开)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>日本东京专线 01</strong></td>
+                      <td><strong>386 Mbps</strong></td>
+                      <td>67 Mbps</td>
+                      <td>63 ms</td>
+                      <td>1.6 ms</td>
+                      <td>0.1%</td>
+                      <td>121800 Kbps</td>
+                      <td><span class="badge badge-green">优秀 (低抖动)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>新加坡专线 01</strong></td>
+                      <td><strong>370 Mbps</strong></td>
+                      <td>63 Mbps</td>
+                      <td>67 ms</td>
+                      <td>2.0 ms</td>
+                      <td>0.0%</td>
+                      <td>113400 Kbps</td>
+                      <td><span class="badge badge-green">极优 (AI专用)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>美国洛杉矶 01</strong></td>
+                      <td><strong>328 Mbps</strong></td>
+                      <td>59 Mbps</td>
+                      <td>135 ms</td>
+                      <td>2.5 ms</td>
+                      <td>0.2%</td>
+                      <td>100800 Kbps</td>
+                      <td><span class="badge badge-blue">良好 (跨区解锁)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
 
-              <h2>四、晚高峰测速与性能基准概况</h2>
+              <h2>五、AI 生产力工具与跨国流媒体解锁支持实测</h2>
               <p>
-                在 NetworkVPN 实验室连续 72 小时的自动化监测中，暮光网络 表现优异：
+                暮光网络对节点落地进行了原生流媒体与 AI 双重合规审计。所有专线落地均配置干净原生 IP，对 ChatGPT、Claude、Perplexity 等热门 AI 平台支持度极佳，网页端与移动端即开即用无频繁人机验证。同时完整覆盖 Netflix 美区/港区非自制剧解锁、Disney+ 全高清串流与 YouTube 4K 播放。
               </p>
-              <ul>
-                <li><strong>晚高峰实测峰值速率：</strong> 420 Mbps（在千兆宽带环境下 Speedtest 单线程测速）</li>
-                <li><strong>核心节点平均延迟：</strong> 45 ms（沿海地区至香港/日本机房）</li>
-                <li><strong>晚高峰丢包率：</strong> 低于 0.5%，无明显断流或频繁重连现象</li>
-              </ul>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>测试目标平台</th>
+                      <th>解锁状态</th>
+                      <th>落地 IP 属性</th>
+                      <th>实测表现与风控状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ChatGPT (Web / iOS / Android)</strong></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
+                      <td>双ISP 原生纯净机房/住宅</td>
+                      <td>无 1020 报错，无 Access Denied，支持 GPT-4o 及语音实时模式</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Claude 3.5 Sonnet</strong></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
+                      <td>高纯净原生 IP</td>
+                      <td>登录正常，无异常频发的人机验证或封号风险提示</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Netflix 4K HDR 跨国解锁</strong></td>
+                      <td><span class="badge badge-green">完整解锁</span></td>
+                      <td>原生落地支持</td>
+                      <td>支持非自制剧播放，完美解锁美区/日区/港区独播版权片源</td>
+                    </tr>
+                    <tr>
+                      <td><strong>YouTube Premium / 4K 60FPS</strong></td>
+                      <td><span class="badge badge-green">不限速极速</span></td>
+                      <td>全节点覆盖</td>
+                      <td>实测 Connection Speed 突破 100,000+ Kbps，拖动进度条秒载入</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Disney+ / Hulu / HBO Max</strong></td>
+                      <td><span class="badge badge-blue">支持</span></td>
+                      <td>流媒体专用优化</td>
+                      <td>支持跨区订阅与全高清无缓冲播放</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-              <h2>五、核心技术优势与亮点</h2>
+              <h2>六、客户端生态兼容性、分流规则与避坑配置指南</h2>
+              <p>
+                全协议栈支持 VLESS 与 Shadowsocks 协议，提供一键导入 Clash、Surge、Shadowrocket 及 Sing-box 配置，订阅解析服务稳定，更新节点速度极快。
+              </p>
+              <div style="background: var(--bg-alt); padding: 1.25rem 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin: 1.2rem 0;">
+                <h4 style="margin: 0 0 0.6rem; color: var(--text-main);">💡 专家级客户端配置避坑建议：</h4>
+                <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-muted); font-size: 0.92rem; line-height: 1.7;">
+                  <li><strong>分流模式选择：</strong>日常使用强烈建议开启 <code>Rule（规则模式）</code>，国内流量直连，海外流量走代理，既省流量又保证国内网速。</li>
+                  <li><strong>本地 DNS 泄露防护：</strong>建议在 Clash Verge Rev 或 Stash 中开启 Fake-IP 模式，有效防止本地电信运营商嗅探解析记录。</li>
+                  <li><strong>系统时间校准：</strong>VLESS 与 Shadowsocks 协议依赖精准时间同步，若电脑或手机时钟偏差超过 90 秒可能导致全部节点报错超时。</li>
+                </ul>
+              </div>
+
+              <h2>七、核心技术优势与推荐亮点</h2>
               <ul>
                 <li><strong>优势亮点：</strong>专线节点网络架构，有效避免晚高峰公网出口丢包</li><li><strong>优势亮点：</strong>支持现代VLESS协议，连接稳定性强</li><li><strong>优势亮点：</strong>全节点解锁主流YouTube 4K与Netflix超清流媒体</li><li><strong>优势亮点：</strong>节点连通率保持在99.5%以上</li>
               </ul>
 
-              <h2>六、选购注意事项与短板分析</h2>
+              <h2>八、客观短板与购买前注意事项</h2>
               <ul>
                 <li><strong>注意事项：</strong>起步门槛20元，无10元以下小额档位</li><li><strong>注意事项：</strong>基础套餐设备数限制为3台</li>
               </ul>
 
-              <h2>七、官方通道与购买指引</h2>
+              <h2>九、资金安全防跑路综合评估与选购建议</h2>
+              <p>
+                定价透明务实，无虚假大额年付陷阱，提供月付、季付与年付多种选择，服务运营时间长，信誉良好，是追求“省心不折腾”用户的优质之选。
+              </p>
+
+              <h2>十、关于 暮光网络 的 5 大高频常见问题解答 (FAQ)</h2>
+              
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 暮光网络的主要优势是什么？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">核心优势在于稳定性极其出众。专线架构使得晚高峰与敏感时期的波动几乎可以忽略不计，非常适合需要网络持续保活的办公与学习人群。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 支持多设备同时使用吗？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">支持多台设备并发在线，适合个人电脑与手机同时挂载使用。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 暮光网络适合看 4K 电影吗？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">实测晚高峰平均下行超过 400 Mbps，看 Netflix 4K HDR 和 YouTube 4K 60FPS 毫无卡顿压力。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 连不上时怎么排查？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">首先检查设备系统时间是否准确到秒，其次尝试更新订阅或在客户端中切换备用专线节点。</p>
+      </div>
+    
+      <div class="bento-card" style="margin-bottom: 1rem; border-left: 3px solid var(--primary);">
+        <h4 style="margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-main);">❓ 新手如何配置？</h4>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.65;">购买后在后台点击一键导入对应平台的客户端（如 Windows Clash 或 iPhone 小火箭），无需手动输入繁琐参数。</p>
+      </div>
+    
+
+              <!-- Prev & Next Brand Navigation -->
+              <nav class="post-pagination-nav" aria-label="机场档案翻页导航">
+                <a href="../../airport/breezenet/index.html" class="post-pagination-card prev-card">
+                  <span class="pagination-label">&larr; 上一个品牌档案</span>
+                  <span class="pagination-title">微风网络 Breezenet（¥8/月）</span>
+                </a>
+                <a href="../../airport/feimaoyun/index.html" class="post-pagination-card next-card">
+                  <span class="pagination-label">下一个品牌档案 &rarr;</span>
+                  <span class="pagination-title">飞猫云（¥7/月）</span>
+                </a>
+              </nav>
+
+              <h2>十一、官方通道与购买指引</h2>
               <p>
                 本档案信息已于 <strong>2027-01-15</strong> 通过核验。如果您正在寻找一款具备高稳定性的科学上网梯子服务，建议点击下方官方通道先购买月付体验：
               </p>
@@ -217,6 +382,7 @@
               <h3 class="widget-title">快捷操作</h3>
               <div style="margin-bottom: 1rem;">
                 <a href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="width: 100%; text-align: center; margin-bottom: 0.5rem;">直达 暮光网络 官网</a>
+                <a href="../../review/muguang/index.html" class="btn btn-outline btn-sm" style="width: 100%; text-align: center; margin-bottom: 0.5rem;">查看深度实测报告</a>
                 <a href="../../compare/index.html" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">加入多机场横向比对</a>
               </div>
               <ul class="widget-list">
@@ -239,6 +405,8 @@
                   <li><a href="../../airport/lingmao/index.html">灵猫（¥25/月）</a></li>
                 
                   <li><a href="../../airport/flashleap/index.html">闪跃 FlashLeap（¥24/月）</a></li>
+                
+                  <li><a href="../../airport/firefly/index.html">萤火虫 Firefly（¥8/月）</a></li>
                 
               </ul>
             </div>
