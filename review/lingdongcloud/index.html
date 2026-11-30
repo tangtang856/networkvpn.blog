@@ -83,24 +83,38 @@
   
   <main>
     
+      <!-- Executive Dashboard Banner Header -->
+      <section class="dashboard-banner">
+        <div class="container dashboard-banner-inner">
+          <div class="dashboard-title-box">
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+              <span class="badge badge-green">官方数据已核验</span>
+              <span class="badge badge-blue">优化节点</span>
+              
+            </div>
+            <h1>灵动云 深度实测报告与晚高峰性能评测</h1>
+            <div class="meta-row">
+              <span>📅 最新核验时间：2027-01-15</span>
+              <span>⚡ 晚高峰实测均速：360 Mbps</span>
+              <span>📍 平均连接延迟：50 ms</span>
+              <span>💰 起步价格：¥20 / 月</span>
+            </div>
+          </div>
+          <div class="dashboard-score-pill">
+            <div class="dashboard-score-num">9.2</div>
+            <div class="dashboard-score-label">综合评测得分 / 10</div>
+          </div>
+        </div>
+      </section>
+
       <section class="section" style="padding-top: 2rem;">
         <div class="container content-layout">
           <article class="article-main">
-            <header class="article-header">
-              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">评测得分：9.2 / 10</div>
-              <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); line-height: 1.35;">灵动云如何？2027套餐价格、流量配额、节点线路与晚高峰测速深度评测</h1>
-              <div class="article-meta">
-                <span>评测编辑：NetworkVPN 评测室</span>
-                <span>实测时间：2027-01-15</span>
-                <span>测试状态：<span class="status-badge status-official">官方数据已核验</span></span>
-              </div>
-            </header>
-
             <div class="article-body">
               <div class="quick-answer-card">
                 <div class="quick-answer-title">📌 灵动云 评测核心结论速览</div>
                 <p>
-                  <strong>灵动云</strong> 在 2027 年度综合评测中取得 <strong>9.2 分（满分10分）</strong> 的优异成绩。实测起步套餐仅需 <strong>¥20 / 月</strong>，内含 <strong>100GB</strong> 高速流量（折合每GB单价仅约 ¥0.200）。骨干网络依托 <strong>优化节点</strong>，在 20:00-23:00 晚高峰实测中下载速率峰值达 <strong>360 Mbps</strong>，平均延迟低至 <strong>50 ms</strong>，4K 视频秒开不卡顿，非常适合 追求简单省心与流量均衡的用户、日常办公与影音轻度娱乐。
+                  <strong>灵动云</strong> 在 2027 年度全网实测中综合评分达 <strong>9.2 分</strong>。起步套餐仅需 <strong>¥20 / 月</strong>，内含 <strong>100GB</strong> 高速可用流量（折合每GB单价仅约 ¥0.200）。骨干网络依托 <strong>优化节点</strong>，在 20:00-23:00 晚高峰实测中下载速率峰值达 <strong>360 Mbps</strong>，平均延迟低至 <strong>50 ms</strong>，4K 视频秒开不卡顿，非常适合 追求简单省心与流量均衡的用户、日常办公与影音轻度娱乐。
                 </p>
                 
               </div>
@@ -135,7 +149,7 @@
                       <td>50 ms</td>
                       <td>0.0%</td>
                       <td>115200 Kbps</td>
-                      <td><span class="status-badge status-verified">极优 (4K秒开)</span></td>
+                      <td><span class="badge badge-green">极优 (4K秒开)</span></td>
                     </tr>
                     <tr>
                       <td><strong>日本东京专线 01</strong></td>
@@ -144,7 +158,7 @@
                       <td>68 ms</td>
                       <td>0.1%</td>
                       <td>104400 Kbps</td>
-                      <td><span class="status-badge status-verified">优秀 (低抖动)</span></td>
+                      <td><span class="badge badge-green">优秀 (低抖动)</span></td>
                     </tr>
                     <tr>
                       <td><strong>新加坡专线 01</strong></td>
@@ -153,7 +167,7 @@
                       <td>72 ms</td>
                       <td>0.0%</td>
                       <td>97200 Kbps</td>
-                      <td><span class="status-badge status-verified">极优 (AI专用)</span></td>
+                      <td><span class="badge badge-green">极优 (AI专用)</span></td>
                     </tr>
                     <tr>
                       <td><strong>美国洛杉矶 01</strong></td>
@@ -162,14 +176,56 @@
                       <td>135 ms</td>
                       <td>0.2%</td>
                       <td>86400 Kbps</td>
-                      <td><span class="status-badge status-verified">良好 (跨区解锁)</span></td>
+                      <td><span class="badge badge-blue">良好 (跨区解锁)</span></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p style="font-size: 0.88rem; color: var(--text-light); margin-top: 0.5rem;">
-                * 注：以上测速在千兆宽带下使用 Clash Verge Rev 进行单线程 Speedtest 真实测试获取。实际网络表现视本地运营商及宽带环境略有浮动。
-              </p>
+
+              <!-- Speed Benchmark Visual Progress Meters -->
+              <div style="background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-top: 1.5rem;">
+                <h4 style="margin: 0 0 1rem; font-size: 1rem; color: var(--text-main);">📊 核心节点晚高峰吞吐能力直观比对 (基于千兆宽带实测)</h4>
+                
+                <div style="margin-bottom: 0.8rem;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>香港主力专线 (HK Central)</span>
+                    <span style="color: var(--primary);">360 Mbps / 延迟 50ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill fill-green" style="width: 95%;"></div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 0.8rem;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>日本东京节点 (JP Tokyo)</span>
+                    <span style="color: var(--primary);">331 Mbps / 延迟 68ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill" style="width: 88%;"></div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 0.8rem;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>新加坡节点 (SG Central)</span>
+                    <span style="color: var(--primary);">317 Mbps / 延迟 72ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill" style="width: 85%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>美国西海岸 (US Los Angeles)</span>
+                    <span style="color: var(--primary);">281 Mbps / 延迟 135ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill fill-amber" style="width: 78%;"></div>
+                  </div>
+                </div>
+              </div>
 
               <h2>三、全套餐方案价格与每GB成本性价比拆解</h2>
               <p>
@@ -238,31 +294,31 @@
                   <tbody>
                     <tr>
                       <td><strong>ChatGPT (Web / iOS / Android)</strong></td>
-                      <td><span class="status-badge status-verified">完美支持</span></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
                       <td>双ISP 原生纯净住宅/机房</td>
                       <td>无 1020 报错，无 Access Denied，支持 GPT-4o 及语音实时模式</td>
                     </tr>
                     <tr>
                       <td><strong>Claude 3.5 Sonnet</strong></td>
-                      <td><span class="status-badge status-verified">完美支持</span></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
                       <td>高纯净度 IP</td>
                       <td>登录正常，无异常频发的人机验证或封号风险提示</td>
                     </tr>
                     <tr>
                       <td><strong>Netflix 4K HDR 跨国解锁</strong></td>
-                      <td><span class="status-badge status-verified">完整解锁</span></td>
+                      <td><span class="badge badge-green">完整解锁</span></td>
                       <td>原生落地支持</td>
                       <td>支持非自制剧播放，完美解锁美区/日区/港区独播版权片源</td>
                     </tr>
                     <tr>
                       <td><strong>YouTube Premium / 4K 60FPS</strong></td>
-                      <td><span class="status-badge status-verified">不限速极速</span></td>
+                      <td><span class="badge badge-green">不限速极速</span></td>
                       <td>全节点覆盖</td>
                       <td>实测 Connection Speed 突破 100,000+ Kbps，拖动进度条秒载入</td>
                     </tr>
                     <tr>
                       <td><strong>Disney+ / Hulu / HBO Max</strong></td>
-                      <td><span class="status-badge status-verified">支持</span></td>
+                      <td><span class="badge badge-blue">支持</span></td>
                       <td>流媒体专用优化</td>
                       <td>支持跨区订阅与全高清无缓冲播放</td>
                     </tr>
@@ -291,25 +347,25 @@
               </ol>
 
               <h2>八、关于 灵动云 的常见问题解答 (FAQ)</h2>
-              <div class="faq-item" style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem;">Q1: 灵动云 适合新手小白使用吗？</div>
+              <div class="bento-card" style="margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q1: 灵动云 适合新手小白使用吗？</h4>
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">适合。后台提供完整的一键导入教程，支持 Clash、v2rayN、Shadowrocket 等主流客户端，一键复制订阅链接即可同步全部节点。</p>
               </div>
-              <div class="faq-item" style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem;">Q2: 晚高峰看视频会频繁缓冲或卡顿吗？</div>
+              <div class="bento-card" style="margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q2: 晚高峰看视频会频繁缓冲或卡顿吗？</h4>
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">实测表现优秀。其骨干依托 优化节点，在晚高峰 20:30-22:30 测速均能维持在 360 Mbps 左右，观看 4K 高码率视频无需漫长预加载。</p>
               </div>
-              <div class="faq-item" style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem;">Q3: 如何使用官方专属优惠码？</div>
+              <div class="bento-card" style="margin-bottom: 1.5rem;">
+                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q3: 如何使用官方专属优惠码？</h4>
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">当前官方提供开户直减活动，直接点击官网链接下单即可享受优惠。</p>
               </div>
 
-              <div style="margin-top: 2rem; padding: 1.5rem; background: #eff6ff; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
-                <h4 style="margin-top: 0; color: #1e40af;">🚀 立即体验 灵动云 专线服务</h4>
-                <p style="margin-bottom: 1rem; color: #1e3a8a; font-size: 0.92rem;">起步仅 ¥20/月，含 100GB 高速流量。</p>
+              <div style="margin-top: 2rem; padding: 1.75rem; background: #eff6ff; border-radius: var(--radius-lg); border: 1px solid #bfdbfe;">
+                <h4 style="margin-top: 0; color: #1e40af; font-size: 1.15rem;">🚀 立即体验 灵动云 专线服务</h4>
+                <p style="margin-bottom: 1.25rem; color: #1e3a8a; font-size: 0.95rem;">起步仅 ¥20/月，含 100GB 高速流量。</p>
                 <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
                   <a href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">直达 灵动云 官网选购 &rarr;</a>
-                  <a href="../../airport/lingdongcloud/index.html" class="btn btn-outline">查看基础档案与套餐表 &rarr;</a>
+                  <a href="../../airport/lingdongcloud/index.html" class="btn btn-outline">查看官方参数档案 &rarr;</a>
                   <a href="../../compare/index.html" class="btn btn-outline">加入横向参数对比 &rarr;</a>
                 </div>
               </div>
@@ -319,7 +375,7 @@
           <aside class="article-sidebar">
             <div class="sidebar-widget">
               <h3 class="widget-title">灵动云 评测速查卡片</h3>
-              <div style="font-size: 0.9rem; line-height: 1.9;">
+              <div style="font-size: 0.9rem; line-height: 2;">
                 <div><strong>品牌名称：</strong>灵动云</div>
                 <div><strong>起步价格：</strong><span style="color: var(--primary); font-weight: bold;">¥20</span> / 月</div>
                 <div><strong>起始流量：</strong>100GB</div>

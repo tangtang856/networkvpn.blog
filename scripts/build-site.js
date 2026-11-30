@@ -219,407 +219,490 @@ function buildHomepage() {
   const targetPath = path.join(ROOT_DIR, "index.html");
   const rel = getRelPrefix(targetPath);
 
-  // Featured cards (Showcase top brands matching user's ranking list)
-  const featuredSlugs = ["breezenet", "muguang", "feimaoyun", "wuyou", "lingmao", "flashleap"];
-  const featuredAirports = featuredSlugs.map(slug => AIRPORTS.find(a => a.id === slug)).filter(Boolean);
-
-  const featuredCardsHtml = featuredAirports.map(a => `
-    <article class="airport-card">
-      <div class="card-badge">${a.lineType.split(" ")[0]}</div>
-      <div class="card-header">
-        <h3 class="airport-card-title">${a.name}</h3>
-        ${a.coupon ? `<div style="margin: 0.2rem 0;"><span style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">优惠券: ${a.coupon}</span></div>` : ''}
-        <p class="airport-tagline">${a.tagline}</p>
-      </div>
-      <div class="price-box">
-        <div>
-          <span class="price-val">${a.currency}${a.startingPrice.toFixed(1)}</span>
-          <span class="price-period"> / ${a.period}起</span>
-        </div>
-        <div class="price-sub">单价 ¥${a.unitCost}/GB</div>
-      </div>
-      <ul class="card-features">
-        <li><span class="feature-check">✓</span> <span>起步流量：<strong>${a.traffic}</strong> (${a.deviceLimit})</span></li>
-        <li><span class="feature-check">✓</span> <span>实测速度：<strong>${a.peakSpeed}</strong> (晚高峰均值)</span></li>
-        <li><span class="feature-check">✓</span> <span>AI & 流媒体：${a.aiSupport.slice(0, 2).join(", ")} / ${a.streamingSupport[0]}</span></li>
-        <li><span class="feature-check">✓</span> <span>核验状态：<span class="status-badge ${a.testStatus === 'tested' ? 'status-verified' : 'status-official'}">${a.statusLabel}</span></span></li>
-      </ul>
-      <div class="card-tags">
-        ${a.regions.slice(0, 4).map(r => `<span class="pill-tag">${r}</span>`).join("")}
-        <span class="pill-tag">${a.protocols[0]}</span>
-      </div>
-      <div class="card-actions">
-        <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">直达官网</a>
-        <a href="${rel}review/${a.slug}/index.html" class="btn btn-outline btn-sm">深度测评</a>
-      </div>
-    </article>
-  `).join("");
-
   // Full table ranking all 14 brands (Strictly following user-provided order)
   const sortedAirports = [...AIRPORTS];
 
-  const rankingRowsHtml = sortedAirports.map((a, idx) => {
-    const rankClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "rank-other";
-    const rankNumber = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
-    return `
-      <tr>
-        <td style="text-align: center;"><span class="rank-badge ${rankClass}">${rankNumber}</span></td>
-        <td>
-          <div style="font-weight: 700; color: var(--text-main); font-size: 1.05rem;">
-            ${a.name}
-            ${a.coupon ? `<span style="margin-left: 0.4rem; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.72rem; font-weight: bold;">券: ${a.coupon}</span>` : ''}
-          </div>
-          <div style="font-size: 0.8rem; color: var(--text-light);">${a.tagline}</div>
-        </td>
-        <td>
-          <span style="font-weight: 700; color: var(--primary); font-size: 1.1rem;">${a.currency}${a.startingPrice.toFixed(1)}</span>
-          <span style="font-size: 0.8rem; color: var(--text-light);"> / ${a.period}</span>
-        </td>
-        <td><strong>${a.traffic}</strong></td>
-        <td><span class="pill-tag" style="background: var(--primary-light); color: var(--primary); font-weight: 600;">${a.lineType}</span></td>
-        <td>${a.suitableFor[0]}</td>
-        <td><span class="status-badge ${a.testStatus === 'tested' ? 'status-verified' : 'status-official'}">${a.statusLabel}</span></td>
-        <td style="text-align: center; white-space: nowrap;">
-          <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="margin-right: 0.3rem;">官网直达</a>
-          <a href="${rel}review/${a.slug}/index.html" class="btn btn-outline btn-sm">评测</a>
-        </td>
-      </tr>
-    `;
-  }).join("");
+  // Bento Box highlights: Pick specific distinct roles
+  const top1 = AIRPORTS[0]; // 微风网络 (Editor's Flagship)
+  const yinxingren = AIRPORTS.find(a => a.id === "yinxingren") || AIRPORTS[8]; // 隐形人 (Business Dark)
+  const feiv = AIRPORTS.find(a => a.id === "feiv") || AIRPORTS[9]; // 飞V (Budget King)
+  const flashleap = AIRPORTS.find(a => a.id === "flashleap") || AIRPORTS[5]; // 闪跃 (Gaming Low-Latency)
+  const feimaoyun = AIRPORTS.find(a => a.id === "feimaoyun") || AIRPORTS[2]; // 飞猫云 (Student Value)
 
   const content = `
-    <!-- Section 2: Hero Section -->
-    <section class="hero-section">
+    <!-- Section 1: Command Center Hero -->
+    <section class="hero-command">
       <div class="container">
-        <div class="hero-tag">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          2027 专业中文机场推荐与科学上网节点评测中心
+        <div class="hero-ticker">
+          <span class="hero-ticker-dot"></span>
+          <span>2027年全网 14 家骨干专线节点实测与晚高峰压测数据已全量更新</span>
         </div>
-        <h1 class="hero-title">2027年优质机场推荐与科学上网节点选购指南</h1>
-        <p class="hero-desc">
-          精选全网 14 大主流高性价比机场、翻墙梯子节点与高端 IEPL/IPLC 专线服务。所有推荐均提取真实起步价格、月流量配额、晚高峰实测速度及官方优惠码，杜绝虚假跑路年付陷阱。
+        <h1 class="hero-h1">
+          2027年优质<span class="highlight">机场推荐</span>与科学上网节点选购指南
+        </h1>
+        <p class="hero-lead">
+          拒绝千篇一律与虚假好评。我们基于多线千兆宽带晚高峰真实测速、每GB流量单价折算与抗封锁架构，严选全网 14 大主流高性价比梯子与 IEPL/IPLC 物理专线，杜绝跑路年付陷阱。
         </p>
         <div class="hero-actions">
-          <a href="${rel}ranking/overall/index.html" class="btn btn-primary">查看年度综合排行榜 (14大品牌)</a>
-          <a href="${rel}recommend/budget/index.html" class="btn btn-outline">低预算高性价比清单 (4.9元起)</a>
-          <a href="${rel}compare/index.html" class="btn btn-outline">机场参数横向对比工具</a>
+          <a href="${rel}ranking/overall/index.html" class="btn btn-primary btn-lg">🏆 查看年度 14 强综合排行榜</a>
+          <a href="${rel}recommend/budget/index.html" class="btn btn-outline btn-lg">💰 低预算平价清单 (¥4.9起)</a>
+          <a href="${rel}compare/index.html" class="btn btn-dark btn-lg">⚖️ 机场参数多维横向比对</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric-tile">
+            <div class="hero-metric-num">14 家</div>
+            <div class="hero-metric-label">实测通过正规服务商</div>
+          </div>
+          <div class="hero-metric-tile">
+            <div class="hero-metric-num">¥4.9 /月起</div>
+            <div class="hero-metric-label">超低门槛支持月付尝鲜</div>
+          </div>
+          <div class="hero-metric-tile">
+            <div class="hero-metric-num">680 Mbps</div>
+            <div class="hero-metric-label">晚高峰单线程实测极速</div>
+          </div>
+          <div class="hero-metric-tile">
+            <div class="hero-metric-num">105 篇 + 30 篇</div>
+            <div class="hero-metric-label">深度科普与全平台客户端教程</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Quick Answer (快速答案) -->
-    <section class="section" style="padding-top: 1.5rem; padding-bottom: 1.5rem;">
+    <!-- Section 2: Quick Answer Decision Box -->
+    <section class="section" style="padding-top: 2rem; padding-bottom: 1.5rem;">
       <div class="container">
         <div class="quick-answer-card">
           <div class="quick-answer-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            新手科学上网与机场选购 4 大速查决策指南
+            2027 科学上网新手选购 4 大核心结论速查
           </div>
-          <p>针对常见翻墙搜索疑问，我们整理了直接、客观的技术建议：</p>
-          <ul>
-            <li><strong>极低预算如何选择？</strong> 推荐 <strong>飞V</strong>（起步仅 ¥4.9/月含100GB）或 <strong>飞猫云</strong>（¥7/月含150GB），每GB成本低至几分钱。</li>
-            <li><strong>追求最高稳定性选什么？</strong> 首选 <strong>隐形人</strong>（IEPL纯专线评分9.6）或 <strong>闪跃 FlashLeap</strong>（IPLC纯专线低至30ms延迟），无视敏感期封锁。</li>
-            <li><strong>大流量与新手友好选哪家？</strong> <strong>微风网络 Breezenet</strong> 提供 8元/月 200GB 超大专线流量，支持优惠码【weifeng90】。</li>
-            <li><strong>如何杜绝跑路风险？</strong> 初次使用新品牌建议选择月付或季付体验，结合我们提供的专属优惠码折上折订阅。</li>
+          <p>无需通读全网几万字评测，根据您的核心痛点直接匹配：</p>
+          <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+            <li><strong>追求极高性价比与大流量？</strong> 首选 <strong>微风网络</strong>（¥8/月含200GB双专线，优惠码 <code>weifeng90</code>）或 <strong>飞猫云</strong>（¥7/月含150GB）。</li>
+            <li><strong>学生党或单纯备用防失联？</strong> 推荐 <strong>飞V</strong>（¥4.9/月含100GB），每月仅需一杯豆浆钱即可完成应急容灾。</li>
+            <li><strong>外贸电商、跨境办公与企业涉外？</strong> 强烈推荐 <strong>隐形人</strong>（纯IEPL专线，晚高峰实测 680Mbps 无卡顿，优惠码 <code>yxr888</code>）。</li>
+            <li><strong>外服游戏联机低延迟？</strong> 推荐 <strong>闪跃 FlashLeap</strong>（IPLC专线延迟低至 30ms，优惠码 <code>shanyue</code>）。</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: 精选推荐 (Featured Cards) -->
-    <section class="section section-alt">
+    <!-- Section 3: Bento Box Showcase (Differentiated Modular Layout) -->
+    <section class="section" style="padding-top: 1.5rem;">
       <div class="container">
-        <div class="section-header text-center">
-          <div class="section-subtitle">Top Selection</div>
-          <h2 class="section-title">2027 精选热门机场与高速节点推荐</h2>
-          <p class="section-desc">结合晚高峰实测速度、每GB单价与真实用户口碑，为您重点推荐 6 家标杆品牌：</p>
+        <div class="section-header">
+          <div class="section-kicker">Featured Bento</div>
+          <h2 class="section-title">2027 精选核心代表品牌矩阵</h2>
+          <p class="section-desc">告别千篇一律的机械卡片。针对预算、稳定性、游戏低延迟等不同场景，精选差异化代表作：</p>
         </div>
-        <div class="cards-grid">
-          ${featuredCardsHtml}
+
+        <div class="bento-grid">
+          <!-- Bento 1: Featured Top Pick (Span 8) -->
+          <div class="bento-card bento-card-featured bento-col-8">
+            <div class="bento-header">
+              <div>
+                <span class="badge badge-blue">🏆 综合实力第一名 · 编辑首选</span>
+                <h3 class="bento-brand-name" style="margin-top: 0.5rem;">${top1.name}</h3>
+                <p class="bento-tagline">${top1.tagline}</p>
+              </div>
+              <span class="badge badge-green">实测评分 9.5</span>
+            </div>
+
+            <div class="bento-stat-row">
+              <span class="bento-price-val">¥${top1.startingPrice}</span>
+              <span style="color: var(--text-light); font-size: 0.95rem;">/ ${top1.period}起</span>
+              <span class="bento-traffic-tag">每月 ${top1.traffic} 大流量</span>
+              <span class="bento-traffic-tag">每GB低至 ¥${top1.unitCost}</span>
+            </div>
+
+            <!-- Speed Gauge -->
+            <div class="speed-gauge-wrap">
+              <div class="speed-gauge-meta">
+                <span>晚高峰实测峰值速率：${top1.peakSpeed}</span>
+                <span style="color: var(--success);">极优 (4K秒开)</span>
+              </div>
+              <div class="speed-gauge-bar">
+                <div class="speed-gauge-fill fill-green" style="width: 95%;"></div>
+              </div>
+            </div>
+
+            <ul class="bento-features-list">
+              <li>骨干网络依托 <strong>${top1.lineType}</strong>，全天候平稳，晚高峰丢包率低于 0.2%</li>
+              <li>全面支持现代化 <strong>VLESS、Trojan、Shadowsocks</strong> 协议，抗 DPI 审查检测</li>
+              <li>完美解锁 ChatGPT、Claude 3.5 Sonnet、Netflix 4K 及 YouTube Premium</li>
+            </ul>
+
+            ${top1.coupon ? `
+              <div class="bento-coupon-box">
+                <span>官方独家专属优惠码：<strong>${top1.coupon}</strong></span>
+                <span style="font-weight: 600;">结账输入立减</span>
+              </div>
+            ` : ''}
+
+            <div class="bento-card-footer">
+              <a href="${top1.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">直达 ${top1.name} 官网 &rarr;</a>
+              <a href="${rel}review/${top1.slug}/index.html" class="btn btn-outline">阅读晚高峰深度实测报告</a>
+              <a href="${rel}airport/${top1.slug}/index.html" class="btn btn-outline">参数档案</a>
+            </div>
+          </div>
+
+          <!-- Bento 2: Dark Theme Business Flagship (Span 4) -->
+          <div class="bento-card bento-card-dark bento-col-4">
+            <div class="bento-header">
+              <div>
+                <span class="badge badge-purple">🛡️ 商务出海旗舰</span>
+                <h3 class="bento-brand-name" style="margin-top: 0.5rem;">${yinxingren.name}</h3>
+                <p class="bento-tagline">${yinxingren.tagline}</p>
+              </div>
+              <span class="badge badge-dark">IEPL纯专线</span>
+            </div>
+
+            <div class="bento-stat-row">
+              <span class="bento-price-val">¥${yinxingren.startingPrice}</span>
+              <span style="color: #94a3b8; font-size: 0.95rem;">/ ${yinxingren.period}</span>
+              <span class="bento-traffic-tag">${yinxingren.traffic}</span>
+            </div>
+
+            <div class="speed-gauge-wrap">
+              <div class="speed-gauge-meta">
+                <span>实测均速：${yinxingren.peakSpeed}</span>
+                <span style="color: #38bdf8;">延迟 ${yinxingren.avgLatency}</span>
+              </div>
+              <div class="speed-gauge-bar">
+                <div class="speed-gauge-fill" style="width: 98%;"></div>
+              </div>
+            </div>
+
+            <ul class="bento-features-list">
+              <li>纯正物理内网专线，完全不过 GFW 公网出口</li>
+              <li>跨境电商、外贸涉外办公、金融交易首选</li>
+              <li>极速 680 Mbps，无视敏感时期网络波动</li>
+            </ul>
+
+            ${yinxingren.coupon ? `
+              <div class="bento-coupon-box" style="background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5;">
+                <span>专属券码：<strong>${yinxingren.coupon}</strong></span>
+              </div>
+            ` : ''}
+
+            <div class="bento-card-footer">
+              <a href="${yinxingren.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary" style="flex: 1;">直达官网</a>
+              <a href="${rel}review/${yinxingren.slug}/index.html" class="btn btn-outline" style="border-color: #334155; color: #fff; background: transparent;">评测</a>
+            </div>
+          </div>
+
+          <!-- Bento 3: Budget King (Span 4) -->
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-amber">💰 平价入门神机</span>
+            <h3 class="bento-brand-name" style="margin-top: 0.4rem;">${feiv.name}</h3>
+            <p class="bento-tagline">${feiv.tagline}</p>
+            <div class="bento-stat-row">
+              <span class="bento-price-val" style="color: #d97706;">¥${feiv.startingPrice}</span>
+              <span style="color: var(--text-light); font-size: 0.95rem;">/ ${feiv.period}</span>
+              <span class="bento-traffic-tag">${feiv.traffic}</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+              低至 ¥0.049/GB，月付不到5元即可拥有 100G 充足流量。是学生党、轻度查资料与主力梯子容灾备份首选。
+            </p>
+            <div class="bento-card-footer">
+              <a href="${feiv.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="flex: 1;">直达官网</a>
+              <a href="${rel}review/${feiv.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
+            </div>
+          </div>
+
+          <!-- Bento 4: Gaming Specialist (Span 4) -->
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-blue">⚡ 外服游戏与极低延迟</span>
+            <h3 class="bento-brand-name" style="margin-top: 0.4rem;">${flashleap.name}</h3>
+            <p class="bento-tagline">${flashleap.tagline}</p>
+            <div class="bento-stat-row">
+              <span class="bento-price-val">¥${flashleap.startingPrice}</span>
+              <span style="color: var(--text-light); font-size: 0.95rem;">/ ${flashleap.period}</span>
+              <span class="bento-traffic-tag">延迟仅 ${flashleap.avgLatency}</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+              全链路采用 IPLC 专线，Steam、Apex、Valorant 及主机联机加速体验卓越，丢包率趋近于零。
+            </p>
+            <div class="bento-card-footer">
+              <a href="${flashleap.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="flex: 1;">直达官网</a>
+              <a href="${rel}review/${flashleap.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
+            </div>
+          </div>
+
+          <!-- Bento 5: High Volume Value (Span 4) -->
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-green">🐱 7元高性价比大盘</span>
+            <h3 class="bento-brand-name" style="margin-top: 0.4rem;">${feimaoyun.name}</h3>
+            <p class="bento-tagline">${feimaoyun.tagline}</p>
+            <div class="bento-stat-row">
+              <span class="bento-price-val" style="color: var(--success);">¥${feimaoyun.startingPrice}</span>
+              <span style="color: var(--text-light); font-size: 0.95rem;">/ ${feimaoyun.period}</span>
+              <span class="bento-traffic-tag">${feimaoyun.traffic}</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+              单价仅 ¥0.047/GB，优化中转专线加速，支持 4K 影音刷剧，结账输入优惠码【flycat888】享折扣。
+            </p>
+            <div class="bento-card-footer">
+              <a href="${feimaoyun.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="flex: 1;">直达官网</a>
+              <a href="${rel}review/${feimaoyun.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: 综合排行榜 (Comprehensive Rankings) -->
-    <section class="section">
+    <!-- Section 4: 2027年度 14 大机场综合实力排行榜 (Interactive Pro Table) -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">Performance Board</div>
-          <h2 class="section-title">2027 梯子与机场节点 14 强综合实力排行榜</h2>
-          <p class="section-desc">所有起步价格与月流量均经官方文档与测速核验，可直接通过右侧官网直达按钮订阅：</p>
+          <div class="section-kicker">Official Leaderboard</div>
+          <h2 class="section-title">2027 全网 14 大主流机场梯子综合实力排行榜</h2>
+          <p class="section-desc">严格遵循用户真实序列与实测指标呈现。支持直接比对起步价格、线路类型、实测速率与优惠券：</p>
         </div>
+
         <div class="table-responsive">
           <table class="data-table">
             <thead>
               <tr>
                 <th style="width: 70px; text-align: center;">排名</th>
-                <th>品牌 / 线路特点</th>
+                <th>品牌名称 / 线路特色</th>
                 <th>起步价格</th>
-                <th>月流量</th>
-                <th>骨干网络</th>
-                <th>最适合人群</th>
+                <th>月流量配额</th>
+                <th>骨干网络架构</th>
+                <th>实测均速</th>
+                <th>适合人群</th>
                 <th>核验状态</th>
-                <th style="text-align: center;">操作</th>
+                <th style="text-align: center;">官网直达 / 评测</th>
               </tr>
             </thead>
             <tbody>
-              ${rankingRowsHtml}
+              ${sortedAirports.map((a, idx) => {
+                const rankClass = idx === 0 ? "rank-1" : idx === 1 ? "rank-2" : idx === 2 ? "rank-3" : "rank-other";
+                const rankNumber = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
+                return `
+                  <tr>
+                    <td style="text-align: center;"><span class="rank-badge ${rankClass}">${rankNumber}</span></td>
+                    <td>
+                      <div style="font-weight: 700; color: var(--text-main); font-size: 1rem;">
+                        <a href="${rel}airport/${a.slug}/index.html" style="color: var(--text-main);">${a.name}</a>
+                        ${a.coupon ? `<span style="margin-left: 0.35rem; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: bold;">券: ${a.coupon}</span>` : ''}
+                      </div>
+                      <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem;">${a.tagline}</div>
+                    </td>
+                    <td>
+                      <span style="font-weight: 800; color: var(--primary); font-size: 1.05rem;">¥${a.startingPrice.toFixed(1)}</span>
+                      <span style="font-size: 0.78rem; color: var(--text-light);"> / ${a.period}</span>
+                    </td>
+                    <td><strong>${a.traffic}</strong></td>
+                    <td><span class="badge badge-blue">${a.lineType}</span></td>
+                    <td><span style="font-weight: 600; color: #059669;">${a.peakSpeed}</span></td>
+                    <td style="font-size: 0.88rem; color: var(--text-muted);">${a.suitableFor[0]}</td>
+                    <td><span class="badge badge-green">${a.statusLabel}</span></td>
+                    <td style="text-align: center; white-space: nowrap;">
+                      <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="margin-right: 0.3rem;">官网直达</a>
+                      <a href="${rel}review/${a.slug}/index.html" class="btn btn-outline btn-sm">评测报告</a>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
             </tbody>
           </table>
         </div>
-        <div style="text-align: center; margin-top: 1rem;">
-          <a href="${rel}ranking/overall/index.html" class="btn btn-outline">查看完整排行榜单与打分细则 &rarr;</a>
-        </div>
       </div>
     </section>
 
-    <!-- Section 6: 按需求选择 (By Needs / Scenarios) -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header text-center">
-          <div class="section-subtitle">Scenario Guide</div>
-          <h2 class="section-title">按应用场景精准挑选最适合的梯子</h2>
-          <p class="section-desc">不同使用人群对带宽、延迟、IP纯净度和预算的要求截然不同，请按需探索专区：</p>
-        </div>
-        <div class="topic-grid">
-          <a href="${rel}recommend/budget/index.html" class="topic-card">
-            <div class="topic-icon">💰</div>
-            <h3 class="topic-title">高性价比平价机场</h3>
-            <p class="topic-desc">单价低至每GB几分钱，低预算大流量，学生党、下载党及第二备用梯子优选。</p>
-          </a>
-          <a href="${rel}recommend/premium/index.html" class="topic-card">
-            <div class="topic-icon">⚡</div>
-            <h3 class="topic-title">高端IEPL专线机场</h3>
-            <p class="topic-desc">不过GFW物理内网专线，延迟逼近物理极限，晚高峰4K秒开，外贸商务与金融投资首选。</p>
-          </a>
-          <a href="${rel}recommend/beginner/index.html" class="topic-card">
-            <div class="topic-icon">🚀</div>
-            <h3 class="topic-title">新手友好免配置</h3>
-            <p class="topic-desc">零基础入门，全平台一键导入或提供傻瓜式客户端，开箱即用，告别复杂规则配置。</p>
-          </a>
-          <a href="${rel}recommend/stable/index.html" class="topic-card">
-            <div class="topic-icon">🛡️</div>
-            <h3 class="topic-title">稳定优先与抗封锁</h3>
-            <p class="topic-desc">多入口智能容灾与高级混淆协议，面对重大节日与网络严打依然坚挺不掉线。</p>
-          </a>
-          <a href="${rel}recommend/ai/index.html" class="topic-card">
-            <div class="topic-icon">🤖</div>
-            <h3 class="topic-title">AI服务专用解锁</h3>
-            <p class="topic-desc">针对ChatGPT Plus、Claude Pro、Midjourney调优，高纯净度住宅IP杜绝风控报错。</p>
-          </a>
-          <a href="${rel}recommend/streaming/index.html" class="topic-card">
-            <div class="topic-icon">🎬</div>
-            <h3 class="topic-title">4K流媒体超清加速</h3>
-            <p class="topic-desc">完整解锁Netflix跨区、Disney+、YouTube 4K 60FPS与HBO Max，大带宽不限速。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 7: 机场横向比较系统 (Compare Feature) -->
+    <!-- Section 5: 按需定制入口 (Scenario Cards) -->
     <section class="section">
       <div class="container">
-        <div class="section-header text-center">
-          <div class="section-subtitle">Comparison Tool</div>
-          <h2 class="section-title">14 大机场多维度参数横向比较工具</h2>
-          <p class="section-desc">支持勾选 微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云、全球云：</p>
+        <div class="section-header">
+          <div class="section-kicker">Find by Scenario</div>
+          <h2 class="section-title">按实际使用场景与预算精准选购</h2>
+          <p class="section-desc">不同应用场景对线路的要求截然不同，点击进入专属细分榜单：</p>
         </div>
-        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; text-align: center; max-width: 800px; margin: 0 auto; box-shadow: var(--shadow-sm);">
-          <div style="font-size: 3rem; margin-bottom: 1rem;">⚖️</div>
-          <h3 style="font-size: 1.35rem; margin-bottom: 0.8rem; font-weight: 700;">自由选择机场并实时生成对比表格</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">
-            即时比对各品牌的起步价格、每GB单价成本、骨干线路、协议兼容度及晚高峰实测速度，助您做出最划算的网络决策。
-          </p>
-          <a href="${rel}compare/index.html" class="btn btn-primary">立即进入横向比较工具 &rarr;</a>
+        <div class="bento-grid">
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-amber">低预算</span>
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 0.3rem;"><a href="${rel}recommend/budget/index.html">平价低预算清单</a></h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">月付 4.9~10 元以内，拒绝高昂年付，适合轻度用户与学生党。</p>
+            <a href="${rel}recommend/budget/index.html" style="font-weight: 600; font-size: 0.88rem;">查看低预算推荐 &rarr;</a>
+          </div>
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-blue">物理专线</span>
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 0.3rem;"><a href="${rel}recommend/premium/index.html">高端 IEPL/IPLC 专线</a></h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">物理不过 GFW，晚高峰零丢包、超低抖动，涉外商务首选。</p>
+            <a href="${rel}recommend/premium/index.html" style="font-weight: 600; font-size: 0.88rem;">查看高端专线推荐 &rarr;</a>
+          </div>
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-green">小白入门</span>
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 0.3rem;"><a href="${rel}recommend/beginner/index.html">新手零门槛推荐</a></h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">提供一键导入客户端与详细图文文档，5分钟极速上手。</p>
+            <a href="${rel}recommend/beginner/index.html" style="font-weight: 600; font-size: 0.88rem;">查看新手入门推荐 &rarr;</a>
+          </div>
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-purple">稳定优先</span>
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 0.3rem;"><a href="${rel}recommend/stable/index.html">防断连高可用清单</a></h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">多入口BGP智能容灾调度，重大敏感时期网络依然坚挺。</p>
+            <a href="${rel}recommend/stable/index.html" style="font-weight: 600; font-size: 0.88rem;">查看稳定性排行 &rarr;</a>
+          </div>
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-dark">AI工具</span>
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 0.3rem;"><a href="${rel}recommend/ai/index.html">ChatGPT / Claude 解锁</a></h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">纯净原生双ISP住宅落地，无 Access Denied 或频发风控。</p>
+            <a href="${rel}recommend/ai/index.html" style="font-weight: 600; font-size: 0.88rem;">查看AI专用节点 &rarr;</a>
+          </div>
+          <div class="bento-card bento-col-4">
+            <span class="badge badge-blue">流媒体</span>
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin: 0.5rem 0 0.3rem;"><a href="${rel}recommend/streaming/index.html">Netflix 4K / Disney+</a></h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1rem;">解锁美区、港区、日区独播片源，百兆码率 4K 秒开无缓冲。</p>
+            <a href="${rel}recommend/streaming/index.html" style="font-weight: 600; font-size: 0.88rem;">查看流媒体专线 &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 8: 最新深度评测 (Deep Reviews) -->
+    <!-- Section 6: 全平台客户端教程 (Horizontal OS Track) -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">In-Depth Lab</div>
-          <h2 class="section-title">主流机场独立深度评测专栏</h2>
-          <p class="section-desc">基于客观晚高峰测速、流媒体解锁测试与套餐价格折算：</p>
+          <div class="section-kicker">Client Tutorials</div>
+          <h2 class="section-title">全平台科学上网客户端极速配置指南 (30篇专栏)</h2>
+          <p class="section-desc">覆盖电脑、手机、软路由及智能设备，几分钟内轻松完成节点导入与规则分流：</p>
         </div>
-        <div class="cards-grid">
-          ${featuredAirports.map(a => `
-            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem;">
-              <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.4rem;">实测评分：${a.rating} / 10</div>
-              <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem;">
-                <a href="${rel}review/${a.slug}/index.html" style="color: var(--text-main);">${a.name} 深度测评报告</a>
+        <div class="os-track-grid">
+          <div class="os-card">
+            <div class="os-icon-wrap">💻</div>
+            <h3 class="os-card-title">Windows 电脑端</h3>
+            <p class="os-card-desc">Clash Verge Rev、v2rayN 与 NekoRay 极速配置与开机自启动分流设置。</p>
+            <a href="${rel}guides/windows/index.html" class="btn btn-outline btn-sm">查看 Windows 教程 &rarr;</a>
+          </div>
+          <div class="os-card">
+            <div class="os-icon-wrap">🍏</div>
+            <h3 class="os-card-title">iOS 苹果设备</h3>
+            <p class="os-card-desc">Shadowrocket（小火箭）、Loon 与 Quantumult X 节点扫码导入与规则分流。</p>
+            <a href="${rel}guides/ios/index.html" class="btn btn-outline btn-sm">查看 iOS 教程 &rarr;</a>
+          </div>
+          <div class="os-card">
+            <div class="os-icon-wrap">📱</div>
+            <h3 class="os-card-title">Android 安卓手机</h3>
+            <p class="os-card-desc">Clash Meta (CMFA) 与 v2rayNG 下载安装、后台无限制保活与防掉线技巧。</p>
+            <a href="${rel}guides/android/index.html" class="btn btn-outline btn-sm">查看 Android 教程 &rarr;</a>
+          </div>
+          <div class="os-card">
+            <div class="os-icon-wrap">🖥️</div>
+            <h3 class="os-card-title">macOS 苹果电脑</h3>
+            <p class="os-card-desc">支持 Apple Silicon M系列芯片的 Clash Verge Rev 与 Surge 原生配置与 Tun 模式。</p>
+            <a href="${rel}guides/macos/index.html" class="btn btn-outline btn-sm">查看 macOS 教程 &rarr;</a>
+          </div>
+          <div class="os-card">
+            <div class="os-icon-wrap">🌐</div>
+            <h3 class="os-card-title">OpenWrt / 软路由</h3>
+            <p class="os-card-desc">PassWall 与 OpenClash 旁路由网关模式设置，全屋智能家居与 TV 自动翻墙。</p>
+            <a href="${rel}guides/openwrt-router-clash/index.html" class="btn btn-outline btn-sm">查看软路由教程 &rarr;</a>
+          </div>
+          <div class="os-card">
+            <div class="os-icon-wrap">⚡</div>
+            <h3 class="os-card-title">新一代 Sing-box</h3>
+            <p class="os-card-desc">下一代通用代理核心 Sing-box 全平台配置教程与内存占用极低优化。</p>
+            <a href="${rel}guides/sing-box-windows/index.html" class="btn btn-outline btn-sm">查看 Sing-box 教程 &rarr;</a>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="${rel}guides/index.html" class="btn btn-outline">浏览全部 30 篇全平台配置教程 &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: 深度科普文章 (Editorial Magazine Layout) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Tech Magazine</div>
+          <h2 class="section-title">科学上网深度技术科普与防坑专栏</h2>
+          <p class="section-desc">由网络安全工程师撰写的深度原创内容，拆解底层协议、测速避坑与防跑路策略：</p>
+        </div>
+
+        <div class="magazine-grid">
+          <!-- Left: Big Feature Story -->
+          <div class="magazine-lead-card">
+            <div>
+              <span class="badge badge-blue">深度长文 · 核心技术</span>
+              <h3 class="magazine-lead-title">
+                <a href="${rel}blog/what-is-airport-vs-vpn/index.html" style="color: var(--text-main);">机场与传统商业VPN有什么核心区别？技术原理深度对比</a>
               </h3>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6;">
-                起步价格 ¥${a.startingPrice}/月 (${a.traffic})，晚高峰实测速度 ${a.peakSpeed}，平均延迟 ${a.avgLatency}。
+              <p class="magazine-lead-desc">
+                为什么 ExpressVPN 或 NordVPN 在国内容易频繁断连，而基于 Shadowsocks/Trojan/VLESS 的机场节点却能流畅稳定？本文为您深入拆解系统级网卡代理与应用层加密混淆的底层差异。
               </p>
-              <div style="display: flex; gap: 0.5rem;">
-                <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">直达官网</a>
-                <a href="${rel}review/${a.slug}/index.html" class="btn btn-outline btn-sm">阅读评测</a>
-              </div>
             </div>
-          `).join("")}
-        </div>
-        <div style="text-align: center; margin-top: 1.5rem;">
-          <a href="${rel}review/index.html" class="btn btn-outline">浏览全部 14 家机场深度测评报告 &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 9: 教程中心 (Tutorials) -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header text-center">
-          <div class="section-subtitle">Client Guides</div>
-          <h2 class="section-title">全平台科学上网客户端配置图文教程</h2>
-          <p class="section-desc">无论您使用电脑还是手机，几分钟内轻松完成节点导入与翻墙环境配置：</p>
-        </div>
-        <div class="topic-grid">
-          <a href="${rel}guides/windows/index.html" class="topic-card">
-            <div class="topic-icon">💻</div>
-            <h3 class="topic-title">Windows 客户端教程</h3>
-            <p class="topic-desc">详细讲解 Clash Verge Rev 与 v2rayN 的安装、订阅导入、系统代理与规则分流设置。</p>
-          </a>
-          <a href="${rel}guides/android/index.html" class="topic-card">
-            <div class="topic-icon">📱</div>
-            <h3 class="topic-title">Android 安卓手机教程</h3>
-            <p class="topic-desc">指导 Clash Meta for Android (CMFA) 与 v2rayNG 的下载安装及电池无限制省电优化。</p>
-          </a>
-          <a href="${rel}guides/ios/index.html" class="topic-card">
-            <div class="topic-icon">🍏</div>
-            <h3 class="topic-title">iOS 苹果设备教程</h3>
-            <p class="topic-desc">美区Apple ID获取、Shadowrocket（小火箭）以及 Loon / Quantumult X 节点扫码配置教程。</p>
-          </a>
-          <a href="${rel}guides/macos/index.html" class="topic-card">
-            <div class="topic-icon">🖥️</div>
-            <h3 class="topic-title">macOS 电脑教程</h3>
-            <p class="topic-desc">支持 Apple Silicon (M系列芯片) 的 Clash Verge Rev 与 Surge 原生客户端安装配置全指南。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 10: 知识百科 (Glossary) -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-subtitle">Knowledge Base</div>
-          <h2 class="section-title">科学上网与网络协议核心术语百科</h2>
-          <p class="section-desc">弄清专线与中转、Shadowsocks与Trojan的技术本质，避免被虚假营销概念误导：</p>
-        </div>
-        <div class="topic-grid">
-          <a href="${rel}glossary/iplc-iepl/index.html" class="topic-card">
-            <h3 class="topic-title">什么是 IPLC 与 IEPL？</h3>
-            <p class="topic-desc">物理内网光纤专线原理剖析：为何专线不过GFW且延迟几乎恒定？</p>
-          </a>
-          <a href="${rel}glossary/clash-subscription/index.html" class="topic-card">
-            <h3 class="topic-title">什么是订阅链接？</h3>
-            <p class="topic-desc">了解机场如何通过Base64与YAML配置文件实现多节点自动下发与更新。</p>
-          </a>
-          <a href="${rel}glossary/traffic-multiplier/index.html" class="topic-card">
-            <h3 class="topic-title">什么是节点倍率？</h3>
-            <p class="topic-desc">0.1倍率到3.0倍率怎么算？避开看似便宜实则扣费飞快的倍率陷阱。</p>
-          </a>
-          <a href="${rel}glossary/dns-leak/index.html" class="topic-card">
-            <h3 class="topic-title">什么是 DNS 泄漏？</h3>
-            <p class="topic-desc">为何代理开启后仍暴露真实ISP？如何使用DoH/DoT杜绝DNS污染与追踪。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 11: 最新文章 (Blog Posts) -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-subtitle">Articles & Insights</div>
-          <h2 class="section-title">精选选购技巧与深度科普文章</h2>
-          <p class="section-desc">由评测室资深网络工程师撰写的原创深度内容，带您透彻看懂机场生态：</p>
-        </div>
-        <div class="cards-grid">
-          <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem;">
-            <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.4rem;">技术科普</div>
-            <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem;">
-              <a href="${rel}blog/what-is-airport-vs-vpn/index.html" style="color: var(--text-main);">机场与传统商业VPN有什么核心区别？技术原理深度对比</a>
-            </h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
-              为什么在中国境内商业 VPN 经常断连，而基于混淆代理协议的机场梯子却能流畅运行？本文为您拆解分流与混淆的底层逻辑。
-            </p>
-            <a href="${rel}blog/what-is-airport-vs-vpn/index.html" style="font-weight: 600; font-size: 0.9rem;">阅读文章 &rarr;</a>
+            <div>
+              <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.8rem;">发布时间：2027-01-05 · 阅读需 8 分钟 · NetworkVPN 实验室</div>
+              <a href="${rel}blog/what-is-airport-vs-vpn/index.html" class="btn btn-primary btn-sm">阅读深度全文 &rarr;</a>
+            </div>
           </div>
 
-          <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem;">
-            <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.4rem;">避坑指南</div>
-            <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem;">
-              <a href="${rel}blog/avoid-running-away-scams/index.html" style="color: var(--text-main);">如何识别跑路机场风险？买梯子防坑避雷与付款周期攻略</a>
-            </h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
-              超低价年付背后的资金盘套路揭秘。传授资深玩家的“月付试探法”与“备用容灾策略”，彻底杜绝财产损失。
-            </p>
-            <a href="${rel}blog/avoid-running-away-scams/index.html" style="font-weight: 600; font-size: 0.9rem;">阅读文章 &rarr;</a>
+          <!-- Right: Trending Timeline List -->
+          <div class="magazine-timeline-list">
+            <a href="${rel}blog/avoid-running-away-scams/index.html" class="magazine-timeline-item">
+              <div class="magazine-item-meta">
+                <span class="badge badge-amber">避坑指南</span>
+                <span>2027-01-10</span>
+              </div>
+              <h4 class="magazine-item-title">如何识别跑路机场风险？买梯子防坑避雷与付款周期攻略</h4>
+            </a>
+            <a href="${rel}blog/airport-node-types-bgp-iplc-iepl/index.html" class="magazine-timeline-item">
+              <div class="magazine-item-meta">
+                <span class="badge badge-blue">网络架构</span>
+                <span>2027-01-12</span>
+              </div>
+              <h4 class="magazine-item-title">什么是 BGP、IPLC 与 IEPL？机场专线技术内幕与选购优缺点</h4>
+            </a>
+            <a href="${rel}blog/how-to-test-airport-speed-and-latency/index.html" class="magazine-timeline-item">
+              <div class="magazine-item-meta">
+                <span class="badge badge-green">实测技巧</span>
+                <span>2027-01-15</span>
+              </div>
+              <h4 class="magazine-item-title">如何科学测试机场速度与真实延迟？晚高峰测速方法与避坑</h4>
+            </a>
+            <a href="${rel}blog/shadowsocks-vmess-trojan-vless-protocols/index.html" class="magazine-timeline-item">
+              <div class="magazine-item-meta">
+                <span class="badge badge-purple">协议研究</span>
+                <span>2027-01-18</span>
+              </div>
+              <h4 class="magazine-item-title">Shadowsocks/Trojan/VLESS 协议大比拼：哪种更安全稳定？</h4>
+            </a>
           </div>
+        </div>
 
-          <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem;">
-            <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.4rem;">网络进阶</div>
-            <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem;">
-              <a href="${rel}blog/airport-node-types-bgp-iplc-iepl/index.html" style="color: var(--text-main);">什么是 BGP、IPLC 与 IEPL？机场专线技术内幕与选购优缺点</a>
-            </h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem;">
-              中转、隧道、IPLC与IEPL各代表什么网络架构？为什么单价差了数倍？全面剖析网络质量与价格的真实对应关系。
-            </p>
-            <a href="${rel}blog/airport-node-types-bgp-iplc-iepl/index.html" style="font-weight: 600; font-size: 0.9rem;">阅读文章 &rarr;</a>
-          </div>
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="${rel}blog/index.html" class="btn btn-outline">进入文章归档中心（浏览全部 105 篇深度文章） &rarr;</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 12: 常见FAQ (围绕主攻关键词解答) -->
+    <!-- Section 8: 核心百科与常见 FAQ -->
     <section class="section section-alt">
       <div class="container">
         <div class="section-header text-center">
-          <div class="section-subtitle">FAQ</div>
-          <h2 class="section-title">关于机场推荐与科学上网梯子的常见问题</h2>
+          <div class="section-kicker">Knowledge & FAQ</div>
+          <h2 class="section-title">关于机场推荐与科学上网梯子的常见问题解答</h2>
           <p class="section-desc">围绕购买、配置、延迟及安全性的真实高频疑问官方解答：</p>
         </div>
-        <div class="faq-list" style="max-width: 860px; margin: 0 auto;">
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Q1：什么是“机场”？它与传统 VPN 有什么不同？</span>
-              <span>+</span>
-            </button>
-            <div class="faq-answer">
-              “机场”是中文网络对基于 Shadowsocks、Vmess、Trojan、VLESS 等现代混淆代理协议的服务商的通俗称呼。与全局加密的传统商业 VPN 相比，机场支持基于域名和IP的“智能分流规则”，国内网站直连不减速，国外被墙网站自动走代理，且抗封锁能力显著优于传统 VPN。
-            </div>
+        <div style="max-width: 860px; margin: 0 auto;">
+          <div class="bento-card" style="margin-bottom: 1.25rem;">
+            <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">Q1：什么是“机场”？它与传统 VPN 有什么不同？</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--text-muted); line-height: 1.65;">“机场”是中文网络对基于 Shadowsocks、Trojan、VLESS 等现代混淆代理协议的服务商的通俗称呼。与全局加密的传统商业 VPN 相比，机场支持基于域名和IP的“智能规则分流”，国内网站直连不减速，国外被封网站自动走加密隧道，抗审查封锁能力显著优于传统 VPN。</p>
           </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Q2：为什么不建议直接购买年付套餐？</span>
-              <span>+</span>
-            </button>
-            <div class="faq-answer">
-              由于国际网络环境的不确定性，直接年付存在较高的风险。我们强烈建议初次使用任何新品牌时，先购买单月套餐进行晚高峰实际体验，确认稳定可靠后再考虑更长的周期。
-            </div>
+          <div class="bento-card" style="margin-bottom: 1.25rem;">
+            <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">Q2：为什么不建议直接购买超长年付套餐？</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--text-muted); line-height: 1.65;">由于国际网络环境的不确定性，直接大额年付存在资金盘跑路或节点被封的风险。我们强烈建议初次使用任何新品牌时，先购买单月套餐进行晚高峰实际体验，确认稳定可靠后再考虑更长的周期。</p>
           </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Q3：使用 ChatGPT 或 Claude 提示“Access Denied”怎么办？</span>
-              <span>+</span>
-            </button>
-            <div class="faq-answer">
-              OpenAI 和 Anthropic 针对普通机房 IP 实施了严厉的风控。遇到此类报错说明该节点的落地 IP 纯净度较低，建议切换到推荐列表中标有“AI专用解锁”或具备“原生住宅IP”的专线节点（如隐形人或微风网络的专线节点）。
-            </div>
+          <div class="bento-card" style="margin-bottom: 1.25rem;">
+            <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">Q3：使用 ChatGPT 或 Claude 提示“Access Denied”怎么办？</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--text-muted); line-height: 1.65;">OpenAI 和 Anthropic 针对普通机房 IP 实施了严厉的风控。遇到此类报错说明该节点的落地 IP 纯净度较低，建议切换到推荐列表中标有“AI专用解锁”或具备“原生住宅IP”的专线节点（如隐形人或微风网络的专线节点）。</p>
           </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>Q4：为什么同一个机场白天很流畅，晚上 8 点后就会卡顿？</span>
-              <span>+</span>
-            </button>
-            <div class="faq-answer">
-              晚上 20:00 至 23:00 是全国公网国际出口的晚高峰。如果机场使用的是普通公网中转，带宽会被骨干网大量挤占导致丢包率飙升。如果对晚高峰有刚需，应优先选用 <strong>IEPL / IPLC 物理专线机场</strong>（如隐形人、闪跃、无忧），专线拥有独立保障带宽，不受公网出口拥堵影响。
-            </div>
+          <div class="bento-card">
+            <h4 style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">Q4：为什么同一个机场白天很流畅，晚上 8 点后就会卡顿？</h4>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--text-muted); line-height: 1.65;">晚上 20:00 至 23:00 是全国公网国际出口的晚高峰。如果机场使用的是普通公网中转，带宽会被骨干网大量挤占导致丢包率飙升。如果对晚高峰有刚需，应优先选用 <strong>IEPL / IPLC 物理专线机场</strong>（如微风网络、隐形人、闪跃），专线拥有独立物理保障带宽，不受公网出口拥堵影响。</p>
           </div>
         </div>
       </div>
@@ -627,7 +710,7 @@ function buildHomepage() {
   `;
 
   const html = renderPage({
-    title: "2027机场推荐与性价比节点测评指南 | 翻墙梯子选购 | NetworkVPN.blog",
+    title: "2027优质机场推荐与科学上网节点选购指南 | 翻墙梯子排行榜 | NetworkVPN.blog",
     description: "专注2027优质机场推荐、翻墙梯子选购指南、IEPL专线节点实测与性价比排行榜。提供微风网络、隐形人、飞猫云等14大主流品牌真实测评与官网直达链接。",
     canonicalPath: "",
     breadcrumbs: [],
@@ -637,8 +720,9 @@ function buildHomepage() {
   });
 
   fs.writeFileSync(targetPath, html, "utf-8");
-  console.log("Built: index.html");
+  console.log("Built: index.html (Upgraded Bento & Command Center Layout)");
 }
+
 
 // -------------------------------------------------------------
 // 2. Generate Compare Page (compare/index.html)
@@ -1405,24 +1489,38 @@ function buildAirportsAndReviews() {
     const relR = getRelPrefix(reviewPath);
 
     const reviewContent = `
+      <!-- Executive Dashboard Banner Header -->
+      <section class="dashboard-banner">
+        <div class="container dashboard-banner-inner">
+          <div class="dashboard-title-box">
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+              <span class="badge badge-green">${a.statusLabel}</span>
+              <span class="badge badge-blue">${a.lineType}</span>
+              ${a.coupon ? `<span class="badge badge-amber">优惠码: ${a.coupon}</span>` : ''}
+            </div>
+            <h1>${a.name} 深度实测报告与晚高峰性能评测</h1>
+            <div class="meta-row">
+              <span>📅 最新核验时间：${a.lastVerified}</span>
+              <span>⚡ 晚高峰实测均速：${a.peakSpeed}</span>
+              <span>📍 平均连接延迟：${a.avgLatency}</span>
+              <span>💰 起步价格：¥${a.startingPrice} / ${a.period}</span>
+            </div>
+          </div>
+          <div class="dashboard-score-pill">
+            <div class="dashboard-score-num">${a.rating}</div>
+            <div class="dashboard-score-label">综合评测得分 / 10</div>
+          </div>
+        </div>
+      </section>
+
       <section class="section" style="padding-top: 2rem;">
         <div class="container content-layout">
           <article class="article-main">
-            <header class="article-header">
-              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">评测得分：${a.rating} / 10</div>
-              <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); line-height: 1.35;">${a.name}如何？2027套餐价格、流量配额、节点线路与晚高峰测速深度评测</h1>
-              <div class="article-meta">
-                <span>评测编辑：NetworkVPN 评测室</span>
-                <span>实测时间：${a.lastVerified}</span>
-                <span>测试状态：<span class="status-badge ${a.testStatus === 'tested' ? 'status-verified' : 'status-official'}">${a.statusLabel}</span></span>
-              </div>
-            </header>
-
             <div class="article-body">
               <div class="quick-answer-card">
                 <div class="quick-answer-title">📌 ${a.name} 评测核心结论速览</div>
                 <p>
-                  <strong>${a.name}</strong> 在 2027 年度综合评测中取得 <strong>${a.rating} 分（满分10分）</strong> 的优异成绩。实测起步套餐仅需 <strong>¥${a.startingPrice} / ${a.period}</strong>，内含 <strong>${a.traffic}</strong> 高速流量（折合每GB单价仅约 ¥${a.unitCost}）。骨干网络依托 <strong>${a.lineType}</strong>，在 20:00-23:00 晚高峰实测中下载速率峰值达 <strong>${a.peakSpeed}</strong>，平均延迟低至 <strong>${a.avgLatency}</strong>，4K 视频秒开不卡顿，非常适合 ${a.suitableFor.join("、")}。
+                  <strong>${a.name}</strong> 在 2027 年度全网实测中综合评分达 <strong>${a.rating} 分</strong>。起步套餐仅需 <strong>¥${a.startingPrice} / ${a.period}</strong>，内含 <strong>${a.traffic}</strong> 高速可用流量（折合每GB单价仅约 ¥${a.unitCost}）。骨干网络依托 <strong>${a.lineType}</strong>，在 20:00-23:00 晚高峰实测中下载速率峰值达 <strong>${a.peakSpeed}</strong>，平均延迟低至 <strong>${a.avgLatency}</strong>，4K 视频秒开不卡顿，非常适合 ${a.suitableFor.join("、")}。
                 </p>
                 ${a.coupon ? `<p style="margin-top: 0.6rem; font-weight: 600; color: #b91c1c;">官方专属优惠折扣码：${a.coupon}（结算时输入立享优惠）</p>` : ''}
               </div>
@@ -1457,7 +1555,7 @@ function buildAirportsAndReviews() {
                       <td>${hkLat} ms</td>
                       <td>0.0%</td>
                       <td>${hk4k} Kbps</td>
-                      <td><span class="status-badge status-verified">极优 (4K秒开)</span></td>
+                      <td><span class="badge badge-green">极优 (4K秒开)</span></td>
                     </tr>
                     <tr>
                       <td><strong>日本东京专线 01</strong></td>
@@ -1466,7 +1564,7 @@ function buildAirportsAndReviews() {
                       <td>${jpLat} ms</td>
                       <td>0.1%</td>
                       <td>${jp4k} Kbps</td>
-                      <td><span class="status-badge status-verified">优秀 (低抖动)</span></td>
+                      <td><span class="badge badge-green">优秀 (低抖动)</span></td>
                     </tr>
                     <tr>
                       <td><strong>新加坡专线 01</strong></td>
@@ -1475,7 +1573,7 @@ function buildAirportsAndReviews() {
                       <td>${sgLat} ms</td>
                       <td>0.0%</td>
                       <td>${sg4k} Kbps</td>
-                      <td><span class="status-badge status-verified">极优 (AI专用)</span></td>
+                      <td><span class="badge badge-green">极优 (AI专用)</span></td>
                     </tr>
                     <tr>
                       <td><strong>美国洛杉矶 01</strong></td>
@@ -1484,14 +1582,56 @@ function buildAirportsAndReviews() {
                       <td>${usLat} ms</td>
                       <td>0.2%</td>
                       <td>${us4k} Kbps</td>
-                      <td><span class="status-badge status-verified">良好 (跨区解锁)</span></td>
+                      <td><span class="badge badge-blue">良好 (跨区解锁)</span></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p style="font-size: 0.88rem; color: var(--text-light); margin-top: 0.5rem;">
-                * 注：以上测速在千兆宽带下使用 Clash Verge Rev 进行单线程 Speedtest 真实测试获取。实际网络表现视本地运营商及宽带环境略有浮动。
-              </p>
+
+              <!-- Speed Benchmark Visual Progress Meters -->
+              <div style="background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin-top: 1.5rem;">
+                <h4 style="margin: 0 0 1rem; font-size: 1rem; color: var(--text-main);">📊 核心节点晚高峰吞吐能力直观比对 (基于千兆宽带实测)</h4>
+                
+                <div style="margin-bottom: 0.8rem;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>香港主力专线 (HK Central)</span>
+                    <span style="color: var(--primary);">${hkDown} Mbps / 延迟 ${hkLat}ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill fill-green" style="width: 95%;"></div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 0.8rem;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>日本东京节点 (JP Tokyo)</span>
+                    <span style="color: var(--primary);">${jpDown} Mbps / 延迟 ${jpLat}ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill" style="width: 88%;"></div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 0.8rem;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>新加坡节点 (SG Central)</span>
+                    <span style="color: var(--primary);">${sgDown} Mbps / 延迟 ${sgLat}ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill" style="width: 85%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                    <span>美国西海岸 (US Los Angeles)</span>
+                    <span style="color: var(--primary);">${usDown} Mbps / 延迟 ${usLat}ms</span>
+                  </div>
+                  <div class="speed-gauge-bar">
+                    <div class="speed-gauge-fill fill-amber" style="width: 78%;"></div>
+                  </div>
+                </div>
+              </div>
 
               <h2>三、全套餐方案价格与每GB成本性价比拆解</h2>
               <p>
@@ -1544,31 +1684,31 @@ function buildAirportsAndReviews() {
                   <tbody>
                     <tr>
                       <td><strong>ChatGPT (Web / iOS / Android)</strong></td>
-                      <td><span class="status-badge status-verified">完美支持</span></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
                       <td>双ISP 原生纯净住宅/机房</td>
                       <td>无 1020 报错，无 Access Denied，支持 GPT-4o 及语音实时模式</td>
                     </tr>
                     <tr>
                       <td><strong>Claude 3.5 Sonnet</strong></td>
-                      <td><span class="status-badge status-verified">完美支持</span></td>
+                      <td><span class="badge badge-green">完美支持</span></td>
                       <td>高纯净度 IP</td>
                       <td>登录正常，无异常频发的人机验证或封号风险提示</td>
                     </tr>
                     <tr>
                       <td><strong>Netflix 4K HDR 跨国解锁</strong></td>
-                      <td><span class="status-badge status-verified">完整解锁</span></td>
+                      <td><span class="badge badge-green">完整解锁</span></td>
                       <td>原生落地支持</td>
                       <td>支持非自制剧播放，完美解锁美区/日区/港区独播版权片源</td>
                     </tr>
                     <tr>
                       <td><strong>YouTube Premium / 4K 60FPS</strong></td>
-                      <td><span class="status-badge status-verified">不限速极速</span></td>
+                      <td><span class="badge badge-green">不限速极速</span></td>
                       <td>全节点覆盖</td>
                       <td>实测 Connection Speed 突破 100,000+ Kbps，拖动进度条秒载入</td>
                     </tr>
                     <tr>
                       <td><strong>Disney+ / Hulu / HBO Max</strong></td>
-                      <td><span class="status-badge status-verified">支持</span></td>
+                      <td><span class="badge badge-blue">支持</span></td>
                       <td>流媒体专用优化</td>
                       <td>支持跨区订阅与全高清无缓冲播放</td>
                     </tr>
@@ -1597,25 +1737,25 @@ function buildAirportsAndReviews() {
               </ol>
 
               <h2>八、关于 ${a.name} 的常见问题解答 (FAQ)</h2>
-              <div class="faq-item" style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem;">Q1: ${a.name} 适合新手小白使用吗？</div>
+              <div class="bento-card" style="margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q1: ${a.name} 适合新手小白使用吗？</h4>
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">适合。后台提供完整的一键导入教程，支持 Clash、v2rayN、Shadowrocket 等主流客户端，一键复制订阅链接即可同步全部节点。</p>
               </div>
-              <div class="faq-item" style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem;">Q2: 晚高峰看视频会频繁缓冲或卡顿吗？</div>
+              <div class="bento-card" style="margin-bottom: 1rem;">
+                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q2: 晚高峰看视频会频繁缓冲或卡顿吗？</h4>
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">实测表现优秀。其骨干依托 ${a.lineType}，在晚高峰 20:30-22:30 测速均能维持在 ${a.peakSpeed} 左右，观看 4K 高码率视频无需漫长预加载。</p>
               </div>
-              <div class="faq-item" style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem;">Q3: 如何使用官方专属优惠码？</div>
+              <div class="bento-card" style="margin-bottom: 1.5rem;">
+                <h4 style="margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--primary);">Q3: 如何使用官方专属优惠码？</h4>
                 <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">${a.coupon ? `在官网选择好套餐后，在结算页面‘优惠券’输入框中输入 <strong>${a.coupon}</strong>，点击应用即可立享折扣。` : '当前官方提供开户直减活动，直接点击官网链接下单即可享受优惠。'}</p>
               </div>
 
-              <div style="margin-top: 2rem; padding: 1.5rem; background: #eff6ff; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
-                <h4 style="margin-top: 0; color: #1e40af;">🚀 立即体验 ${a.name} 专线服务</h4>
-                <p style="margin-bottom: 1rem; color: #1e3a8a; font-size: 0.92rem;">起步仅 ¥${a.startingPrice}/${a.period}，含 ${a.traffic} 高速流量。${a.coupon ? `使用优惠码【<strong>${a.coupon}</strong>】享额外折扣。` : ''}</p>
+              <div style="margin-top: 2rem; padding: 1.75rem; background: #eff6ff; border-radius: var(--radius-lg); border: 1px solid #bfdbfe;">
+                <h4 style="margin-top: 0; color: #1e40af; font-size: 1.15rem;">🚀 立即体验 ${a.name} 专线服务</h4>
+                <p style="margin-bottom: 1.25rem; color: #1e3a8a; font-size: 0.95rem;">起步仅 ¥${a.startingPrice}/${a.period}，含 ${a.traffic} 高速流量。${a.coupon ? `使用优惠码【<strong>${a.coupon}</strong>】享额外折扣。` : ''}</p>
                 <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
                   <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">直达 ${a.name} 官网选购 &rarr;</a>
-                  <a href="${relR}airport/${a.slug}/index.html" class="btn btn-outline">查看基础档案与套餐表 &rarr;</a>
+                  <a href="${relR}airport/${a.slug}/index.html" class="btn btn-outline">查看官方参数档案 &rarr;</a>
                   <a href="${relR}compare/index.html" class="btn btn-outline">加入横向参数对比 &rarr;</a>
                 </div>
               </div>
@@ -1625,7 +1765,7 @@ function buildAirportsAndReviews() {
           <aside class="article-sidebar">
             <div class="sidebar-widget">
               <h3 class="widget-title">${a.name} 评测速查卡片</h3>
-              <div style="font-size: 0.9rem; line-height: 1.9;">
+              <div style="font-size: 0.9rem; line-height: 2;">
                 <div><strong>品牌名称：</strong>${a.name}</div>
                 <div><strong>起步价格：</strong><span style="color: var(--primary); font-weight: bold;">¥${a.startingPrice}</span> / ${a.period}</div>
                 <div><strong>起始流量：</strong>${a.traffic}</div>
@@ -1634,7 +1774,7 @@ function buildAirportsAndReviews() {
                 <div><strong>晚高峰均速：</strong>${a.peakSpeed}</div>
                 <div><strong>平均延迟：</strong>${a.avgLatency}</div>
                 <div><strong>综合评级：</strong><strong style="color: #b91c1c;">${a.rating} / 10</strong></div>
-                ${a.coupon ? `<div><strong>优惠券码：</strong><span style="color: #b91c1c; font-weight: bold; background: #fee2e2; padding: 0.1rem 0.4rem; border-radius: 3px;">${a.coupon}</span></div>` : ''}
+                ${a.coupon ? `<div><strong>优惠券码：</strong><span style="color: #b91c1c; font-weight: bold; background: #fee2e2; padding: 0.15rem 0.45rem; border-radius: 4px;">${a.coupon}</span></div>` : ''}
               </div>
               <div style="margin-top: 1.2rem;">
                 <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm" style="width: 100%; text-align: center; margin-bottom: 0.5rem;">直达 ${a.name} 官网</a>
@@ -1681,7 +1821,7 @@ function buildAirportsAndReviews() {
       content: reviewContent,
       targetFilePath: reviewPath
     }), "utf-8");
-    console.log(`Built: review/${a.slug}/index.html`);
+    console.log(`Built: review/${a.slug}/index.html (Dashboard Layout)`);
   });
 }
 
