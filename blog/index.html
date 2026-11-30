@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>科学上网与机场生态深度科普专栏 (100+篇) | NetworkVPN.blog</title>
-  <meta name="description" content="汇总 100+ 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。">
+  <title>科学上网与机场生态深度科普专栏 (105篇) | NetworkVPN.blog</title>
+  <meta name="description" content="汇总 105 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。">
   <meta name="keywords" content="机场推荐, 机场节点, 性价比机场, 梯子推荐, vpn, vpn机场, vpn节点, vpn推荐">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://networkvpn.blog/blog/index.html">
   
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="科学上网与机场生态深度科普专栏 (100+篇) | NetworkVPN.blog">
-  <meta property="og:description" content="汇总 100+ 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。">
+  <meta property="og:title" content="科学上网与机场生态深度科普专栏 (105篇) | NetworkVPN.blog">
+  <meta property="og:description" content="汇总 105 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。">
   <meta property="og:url" content="https://networkvpn.blog/blog/index.html">
   <meta property="og:site_name" content="NetworkVPN.blog">
   
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="科学上网与机场生态深度科普专栏 (100+篇) | NetworkVPN.blog">
-  <meta name="twitter:description" content="汇总 100+ 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。">
+  <meta name="twitter:title" content="科学上网与机场生态深度科普专栏 (105篇) | NetworkVPN.blog">
+  <meta name="twitter:description" content="汇总 105 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。">
 
   <!-- Native Pure CSS (Strict Relative Path) -->
   <link rel="stylesheet" href="../css/style.css">
@@ -89,19 +89,35 @@
     <section class="section" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">Blog & Articles Archive</div>
-          <h1 class="section-title">科学上网与机场生态深度专栏 (100+ 篇精选深度文章)</h1>
+          <div class="section-kicker">Blog & Articles Archive</div>
+          <h1 class="section-title">科学上网与机场生态深度专栏 (105 篇精选深度文章)</h1>
           <p class="section-desc">
             由网络通信工程师与安全实验室编辑撰写。深度涵盖底层协议、网络架构、避坑测速、流媒体解锁、AI与ChatGPT实战、以及跨境出海网络防护：
           </p>
         </div>
 
-        <div class="cards-grid">
+        <!-- Real-time Filter & Search Tool -->
+        <div style="margin-bottom: 2rem;">
+          <input type="text" id="blogSearchInput" class="article-search-box" placeholder="🔍 快速搜索 105 篇深度文章标题或核心关键词..." aria-label="搜索文章">
+          <div class="filter-pill-bar">
+            <button class="filter-pill active" data-category="all">全部文章 (105)</button>
+            <button class="filter-pill" data-category="技术科普">技术科普</button>
+            <button class="filter-pill" data-category="选购避坑">选购防坑</button>
+            <button class="filter-pill" data-category="协议研究">协议技术</button>
+            <button class="filter-pill" data-category="实测技巧">实测与测速</button>
+            <button class="filter-pill" data-category="流媒体解锁">流媒体解锁</button>
+            <button class="filter-pill" data-category="AI 工具专用">AI工具/ChatGPT</button>
+            <button class="filter-pill" data-category="安全隐私">安全与隐私</button>
+            <button class="filter-pill" data-category="跨境出海">跨境出海办公</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="blogCardsContainer">
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="技术科普" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">技术科普</span>
+                  <span class="badge badge-blue">技术科普</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-05</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -116,10 +132,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="协议研究" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">协议研究</span>
+                  <span class="badge badge-blue">协议研究</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-06</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -134,10 +150,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="实测技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">实测技巧</span>
+                  <span class="badge badge-blue">实测技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-07</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -152,10 +168,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购避坑" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购避坑</span>
+                  <span class="badge badge-blue">选购避坑</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-08</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -170,10 +186,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络架构" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络架构</span>
+                  <span class="badge badge-blue">网络架构</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-09</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -188,10 +204,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-10</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -206,10 +222,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-11</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -224,10 +240,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-11</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -242,10 +258,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-12</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -260,10 +276,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="安全隐私" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">安全隐私</span>
+                  <span class="badge badge-blue">安全隐私</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-12</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -278,10 +294,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-13</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -296,10 +312,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="进阶玩法" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">进阶玩法</span>
+                  <span class="badge badge-blue">进阶玩法</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-13</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -314,10 +330,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购避坑" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购避坑</span>
+                  <span class="badge badge-blue">选购避坑</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-14</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -332,10 +348,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="省钱攻略" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">省钱攻略</span>
+                  <span class="badge badge-blue">省钱攻略</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-14</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -350,10 +366,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-15</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -368,10 +384,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-15</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -386,10 +402,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-16</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -404,10 +420,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="安全隐私" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">安全隐私</span>
+                  <span class="badge badge-blue">安全隐私</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-16</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -422,10 +438,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购技巧</span>
+                  <span class="badge badge-blue">选购技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-17</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -440,10 +456,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="游戏加速" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">游戏加速</span>
+                  <span class="badge badge-blue">游戏加速</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-17</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -458,10 +474,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购避坑" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购避坑</span>
+                  <span class="badge badge-blue">选购避坑</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-18</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -476,10 +492,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="服务评测" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">服务评测</span>
+                  <span class="badge badge-blue">服务评测</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-18</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -494,10 +510,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="节点分析" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">节点分析</span>
+                  <span class="badge badge-blue">节点分析</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-19</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -512,10 +528,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络架构" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络架构</span>
+                  <span class="badge badge-blue">网络架构</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-19</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -530,10 +546,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="综合横评" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">综合横评</span>
+                  <span class="badge badge-blue">综合横评</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-20</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -548,10 +564,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="专线技术" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">专线技术</span>
+                  <span class="badge badge-blue">专线技术</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-20</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -566,10 +582,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="协议研究" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">协议研究</span>
+                  <span class="badge badge-blue">协议研究</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-21</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -584,10 +600,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="协议研究" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">协议研究</span>
+                  <span class="badge badge-blue">协议研究</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-21</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -602,10 +618,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络架构" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络架构</span>
+                  <span class="badge badge-blue">网络架构</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-22</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -620,10 +636,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="性能调优" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">性能调优</span>
+                  <span class="badge badge-blue">性能调优</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-22</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -638,10 +654,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络安全" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络安全</span>
+                  <span class="badge badge-blue">网络安全</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-23</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -656,10 +672,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="实测技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">实测技巧</span>
+                  <span class="badge badge-blue">实测技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-23</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -674,10 +690,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="客户端技术" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">客户端技术</span>
+                  <span class="badge badge-blue">客户端技术</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-24</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -692,10 +708,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="客户端技术" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">客户端技术</span>
+                  <span class="badge badge-blue">客户端技术</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-24</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -710,10 +726,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="性能调优" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">性能调优</span>
+                  <span class="badge badge-blue">性能调优</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-25</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -728,10 +744,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="性能调优" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">性能调优</span>
+                  <span class="badge badge-blue">性能调优</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-25</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -746,10 +762,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络架构" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络架构</span>
+                  <span class="badge badge-blue">网络架构</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-26</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -764,10 +780,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="实测技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">实测技巧</span>
+                  <span class="badge badge-blue">实测技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-26</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -782,10 +798,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络架构" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络架构</span>
+                  <span class="badge badge-blue">网络架构</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-27</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -800,10 +816,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="性能调优" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">性能调优</span>
+                  <span class="badge badge-blue">性能调优</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-27</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -818,10 +834,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="前沿技术" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">前沿技术</span>
+                  <span class="badge badge-blue">前沿技术</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-28</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -836,10 +852,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络架构" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络架构</span>
+                  <span class="badge badge-blue">网络架构</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-28</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -854,10 +870,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="协议研究" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">协议研究</span>
+                  <span class="badge badge-blue">协议研究</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-29</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -872,10 +888,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="专线技术" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">专线技术</span>
+                  <span class="badge badge-blue">专线技术</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-29</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -890,10 +906,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="前沿技术" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">前沿技术</span>
+                  <span class="badge badge-blue">前沿技术</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-30</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -908,10 +924,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-10</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -926,10 +942,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-11</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -944,10 +960,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-12</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -962,10 +978,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-13</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -980,10 +996,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-14</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -998,10 +1014,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-15</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1016,10 +1032,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-16</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1034,10 +1050,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-17</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1052,10 +1068,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-18</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1070,10 +1086,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-19</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1088,10 +1104,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-20</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1106,10 +1122,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-21</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1124,10 +1140,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-22</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1142,10 +1158,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="流媒体解锁" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">流媒体解锁</span>
+                  <span class="badge badge-blue">流媒体解锁</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-23</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1160,10 +1176,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="实测技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">实测技巧</span>
+                  <span class="badge badge-blue">实测技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-24</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1178,10 +1194,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-10</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1196,10 +1212,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-11</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1214,10 +1230,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-12</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1232,10 +1248,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-13</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1250,10 +1266,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-14</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1268,10 +1284,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-15</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1286,10 +1302,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-16</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1304,10 +1320,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-17</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1322,10 +1338,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-18</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1340,10 +1356,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-19</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1358,10 +1374,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-20</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1376,10 +1392,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-21</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1394,10 +1410,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-22</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1412,10 +1428,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="AI 工具专用" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">AI 工具专用</span>
+                  <span class="badge badge-blue">AI 工具专用</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-23</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1430,10 +1446,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="安全隐私" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">安全隐私</span>
+                  <span class="badge badge-blue">安全隐私</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-24</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1448,10 +1464,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-10</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1466,10 +1482,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-11</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1484,10 +1500,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-12</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1502,10 +1518,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-13</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1520,10 +1536,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-14</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1538,10 +1554,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-15</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1556,10 +1572,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-16</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1574,10 +1590,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-17</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1592,10 +1608,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-18</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1610,10 +1626,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-19</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1628,10 +1644,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-20</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1646,10 +1662,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-21</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1664,10 +1680,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-22</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1682,10 +1698,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-23</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1700,10 +1716,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="跨境出海" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">跨境出海</span>
+                  <span class="badge badge-blue">跨境出海</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-24</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1718,10 +1734,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="网络安全" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">网络安全</span>
+                  <span class="badge badge-blue">网络安全</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-10</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1736,10 +1752,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="高级技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">高级技巧</span>
+                  <span class="badge badge-blue">高级技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-11</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1754,10 +1770,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="安全科普" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">安全科普</span>
+                  <span class="badge badge-blue">安全科普</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-12</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1772,10 +1788,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="合规政策" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">合规政策</span>
+                  <span class="badge badge-blue">合规政策</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-13</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1790,10 +1806,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="安全科普" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">安全科普</span>
+                  <span class="badge badge-blue">安全科普</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-14</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1808,10 +1824,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="安全隐私" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">安全隐私</span>
+                  <span class="badge badge-blue">安全隐私</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-15</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1826,10 +1842,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购避坑" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购避坑</span>
+                  <span class="badge badge-blue">选购避坑</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-16</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1844,10 +1860,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="高级技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">高级技巧</span>
+                  <span class="badge badge-blue">高级技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-17</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1862,10 +1878,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="实操技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">实操技巧</span>
+                  <span class="badge badge-blue">实操技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-18</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1880,10 +1896,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="安全科普" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">安全科普</span>
+                  <span class="badge badge-blue">安全科普</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-19</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1898,10 +1914,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="选购指南" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">选购指南</span>
+                  <span class="badge badge-blue">选购指南</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-20</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1916,10 +1932,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="实操技巧" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">实操技巧</span>
+                  <span class="badge badge-blue">实操技巧</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-21</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1934,10 +1950,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="术语百科" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">术语百科</span>
+                  <span class="badge badge-blue">术语百科</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-22</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1952,10 +1968,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="生产力工具" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">生产力工具</span>
+                  <span class="badge badge-blue">生产力工具</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-23</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -1970,10 +1986,10 @@
               </div>
             </div>
           
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="总结展望" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">总结展望</span>
+                  <span class="badge badge-blue">总结展望</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">2027-01-24</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">

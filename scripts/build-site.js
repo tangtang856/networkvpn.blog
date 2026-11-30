@@ -1856,7 +1856,7 @@ function buildGuidesPages() {
     <section class="section" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">Client Guides Hub</div>
+          <div class="section-kicker">Client Guides Hub</div>
           <h1 class="section-title">全平台科学上网客户端配置图文教程中心 (30篇权威指南)</h1>
           <p class="section-desc">
             全面覆盖 Windows、macOS、Android、iOS、Linux、软路由及智能设备。手把手指导正规客户端下载、机场订阅导入、规则分流与高级防断连优化：
@@ -1865,7 +1865,7 @@ function buildGuidesPages() {
 
         ${Object.keys(categoriesMap).map(catName => `
           <div style="margin-top: 2.5rem; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--text-main); border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; display: inline-block;">
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; display: inline-block;">
               📂 ${catName}
             </h2>
             <div class="topic-grid" style="margin-top: 1rem;">
@@ -1873,13 +1873,13 @@ function buildGuidesPages() {
                 <a href="${relHub}guides/${g.slug}/index.html" class="topic-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                   <div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                      <span class="card-badge" style="position: static; font-size: 0.75rem; padding: 0.15rem 0.5rem;">${g.clientName}</span>
+                      <span class="badge badge-blue">${g.clientName}</span>
                       <span style="font-size: 0.8rem; color: var(--text-light);">${g.date}</span>
                     </div>
                     <h3 class="topic-title" style="font-size: 1.1rem; margin-bottom: 0.4rem;">${g.h1}</h3>
                     <p class="topic-desc" style="font-size: 0.88rem; line-height: 1.5;">${g.desc}</p>
                   </div>
-                  <div style="margin-top: 0.8rem; font-size: 0.85rem; font-weight: 600; color: var(--primary);">
+                  <div style="margin-top: 0.8rem; font-size: 0.85rem; font-weight: 700; color: var(--primary);">
                     查看图文配置教程 &rarr;
                   </div>
                 </a>
@@ -1902,10 +1902,14 @@ function buildGuidesPages() {
   console.log("Built: guides/index.html");
 
   // Sub Guides (30 tutorials)
-  guides.forEach(g => {
+  guides.forEach((g, idx) => {
     const targetPath = path.join(ROOT_DIR, "guides", g.slug, "index.html");
     ensureDir(path.dirname(targetPath));
     const rel = getRelPrefix(targetPath);
+
+    // Prev & Next Tutorial for seamless navigation
+    const prevGuide = idx > 0 ? guides[idx - 1] : guides[guides.length - 1];
+    const nextGuide = idx < guides.length - 1 ? guides[idx + 1] : guides[0];
 
     const relatedGuides = guides.filter(other => other.slug !== g.slug).slice(0, 8);
 
@@ -1914,7 +1918,7 @@ function buildGuidesPages() {
         <div class="container content-layout">
           <article class="article-main">
             <header class="article-header">
-              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">${g.category}</div>
+              <div class="badge badge-blue" style="margin-bottom: 0.5rem;">${g.category}</div>
               <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); line-height: 1.35;">${g.h1}</h1>
               <div class="article-meta">
                 <span>核心工具：${g.clientName}</span>
@@ -1963,12 +1967,26 @@ function buildGuidesPages() {
                 <li><strong>国内网站打不开：</strong> 确认没有误开“全局代理”模式且分流规则处于正常激活状态。</li>
               </ul>
 
-              <div style="margin-top: 2rem; padding: 1.5rem; background: #eff6ff; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
-                <h4 style="margin-top: 0; color: #1e40af;">🚀 还没有称心的稳定机场？</h4>
-                <p style="margin-bottom: 1rem; color: #1e3a8a; font-size: 0.92rem;">精选全网 14 大实测低延迟、无视晚高峰的优质机场节点，涵盖低至 ¥4.9/月的入门款与顶级 IPLC 专线：</p>
-                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                  <a href="${rel}ranking/overall/index.html" class="btn btn-primary btn-sm">查看综合排行榜 &rarr;</a>
-                  <a href="${rel}compare/index.html" class="btn btn-outline btn-sm">横向参数对比工具 &rarr;</a>
+              <!-- Prev & Next Tutorial Navigation -->
+              <nav class="post-pagination-nav" aria-label="教程翻页导航">
+                <a href="${rel}guides/${prevGuide.slug}/index.html" class="post-pagination-card prev-card">
+                  <span class="pagination-label">&larr; 上一篇配置教程</span>
+                  <span class="pagination-title">${prevGuide.h1}</span>
+                </a>
+                <a href="${rel}guides/${nextGuide.slug}/index.html" class="post-pagination-card next-card">
+                  <span class="pagination-label">下一篇配置教程 &rarr;</span>
+                  <span class="pagination-title">${nextGuide.h1}</span>
+                </a>
+              </nav>
+
+              <!-- Internal Links Hub -->
+              <div class="internal-link-hub">
+                <div class="internal-link-hub-title">🚀 快捷导航与推荐服务商</div>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
+                  <a href="${rel}ranking/overall/index.html" class="btn btn-primary btn-sm">综合实力排行榜 &rarr;</a>
+                  <a href="${rel}recommend/budget/index.html" class="btn btn-outline btn-sm">平价低预算清单 &rarr;</a>
+                  <a href="${rel}compare/index.html" class="btn btn-outline btn-sm">横向参数比对 &rarr;</a>
+                  <a href="${rel}guides/index.html" class="btn btn-outline btn-sm">返回教程中心 &rarr;</a>
                 </div>
               </div>
             </div>
@@ -2009,7 +2027,7 @@ function buildGuidesPages() {
       targetFilePath: targetPath
     }), "utf-8");
   });
-  console.log(`Built: ${guides.length} guides subpages`);
+  console.log(`Built: ${guides.length} guides subpages (with Prev/Next links)`);
 }
 
 // -------------------------------------------------------------
@@ -2027,19 +2045,35 @@ function buildBlogPosts() {
     <section class="section" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header">
-          <div class="section-subtitle">Blog & Articles Archive</div>
-          <h1 class="section-title">科学上网与机场生态深度专栏 (100+ 篇精选深度文章)</h1>
+          <div class="section-kicker">Blog & Articles Archive</div>
+          <h1 class="section-title">科学上网与机场生态深度专栏 (105 篇精选深度文章)</h1>
           <p class="section-desc">
             由网络通信工程师与安全实验室编辑撰写。深度涵盖底层协议、网络架构、避坑测速、流媒体解锁、AI与ChatGPT实战、以及跨境出海网络防护：
           </p>
         </div>
 
-        <div class="cards-grid">
+        <!-- Real-time Filter & Search Tool -->
+        <div style="margin-bottom: 2rem;">
+          <input type="text" id="blogSearchInput" class="article-search-box" placeholder="🔍 快速搜索 105 篇深度文章标题或核心关键词..." aria-label="搜索文章">
+          <div class="filter-pill-bar">
+            <button class="filter-pill active" data-category="all">全部文章 (105)</button>
+            <button class="filter-pill" data-category="技术科普">技术科普</button>
+            <button class="filter-pill" data-category="选购避坑">选购防坑</button>
+            <button class="filter-pill" data-category="协议研究">协议技术</button>
+            <button class="filter-pill" data-category="实测技巧">实测与测速</button>
+            <button class="filter-pill" data-category="流媒体解锁">流媒体解锁</button>
+            <button class="filter-pill" data-category="AI 工具专用">AI工具/ChatGPT</button>
+            <button class="filter-pill" data-category="安全隐私">安全与隐私</button>
+            <button class="filter-pill" data-category="跨境出海">跨境出海办公</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="blogCardsContainer">
           ${posts.map(p => `
-            <div class="airport-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="airport-card article-list-item" data-category="${p.category}" style="display: flex; flex-direction: column; justify-content: space-between;">
               <div class="card-header" style="margin-bottom: 0.6rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span class="card-badge" style="position: static; font-size: 0.72rem; padding: 0.12rem 0.45rem;">${p.category}</span>
+                  <span class="badge badge-blue">${p.category}</span>
                   <span style="font-size: 0.8rem; color: var(--text-light);">${p.date}</span>
                 </div>
                 <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.4;">
@@ -2060,8 +2094,8 @@ function buildBlogPosts() {
   `;
 
   fs.writeFileSync(hubPath, renderPage({
-    title: "科学上网与机场生态深度科普专栏 (100+篇) | NetworkVPN.blog",
-    description: "汇总 100+ 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。",
+    title: "科学上网与机场生态深度科普专栏 (105篇) | NetworkVPN.blog",
+    description: "汇总 105 篇关于翻墙梯子选购、Shadowsocks/Trojan协议解析、晚高峰测速方法、Netflix/Disney+解锁与防跑路避坑的原创深度文章。",
     canonicalPath: "blog/index.html",
     breadcrumbs: [{ name: "科普文章", url: "blog/index.html" }],
     content: hubContent,
@@ -2075,6 +2109,10 @@ function buildBlogPosts() {
     ensureDir(path.dirname(targetPath));
     const rel = getRelPrefix(targetPath);
 
+    // Prev & Next Article for seamless navigation across all 105 posts
+    const prevPost = idx > 0 ? posts[idx - 1] : posts[posts.length - 1];
+    const nextPost = idx < posts.length - 1 ? posts[idx + 1] : posts[0];
+
     // Pick 8 related articles
     const relatedPosts = posts.filter(other => other.slug !== p.slug && other.category === p.category);
     const fallbackPosts = posts.filter(other => other.slug !== p.slug && other.category !== p.category);
@@ -2085,7 +2123,7 @@ function buildBlogPosts() {
         <div class="container content-layout">
           <article class="article-main">
             <header class="article-header">
-              <div class="card-badge" style="position: static; display: inline-block; margin-bottom: 0.5rem;">${p.category}</div>
+              <div class="badge badge-blue" style="margin-bottom: 0.5rem;">${p.category}</div>
               <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--text-main); line-height: 1.35;">${p.h1}</h1>
               <div class="article-meta">
                 <span>作者：NetworkVPN 评测室</span>
@@ -2102,14 +2140,33 @@ function buildBlogPosts() {
 
               ${p.contentHtml}
 
-              <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-                <h3>相关核心导航与延伸推荐</h3>
-                <ul style="padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.8;">
+              <!-- Seamless Prev & Next Article Navigation -->
+              <nav class="post-pagination-nav" aria-label="文章翻页导航">
+                <a href="${rel}blog/${prevPost.slug}/index.html" class="post-pagination-card prev-card">
+                  <span class="pagination-label">&larr; 上一篇推荐阅读</span>
+                  <span class="pagination-title">${prevPost.h1}</span>
+                </a>
+                <a href="${rel}blog/${nextPost.slug}/index.html" class="post-pagination-card next-card">
+                  <span class="pagination-label">下一篇推荐阅读 &rarr;</span>
+                  <span class="pagination-title">${nextPost.h1}</span>
+                </a>
+              </nav>
+
+              <!-- Internal Links Hub -->
+              <div class="internal-link-hub">
+                <div class="internal-link-hub-title">🔗 延伸核心导航与推荐服务商</div>
+                <ul style="padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.85; margin: 0 0 1rem;">
                   <li><a href="${rel}ranking/overall/index.html">🏆 2027年度机场节点综合实力排行榜 (14大优质服务商)</a></li>
                   <li><a href="${rel}recommend/budget/index.html">💰 平价高性价比梯子清单汇总 (低至 ¥4.9/月起)</a></li>
                   <li><a href="${rel}compare/index.html">⚖️ 机场横向多维度参数比对工具</a></li>
                   <li><a href="${rel}guides/index.html">📖 全平台科学上网客户端配置图文教程中心 (30篇指南)</a></li>
                 </ul>
+                <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                  <a href="${rel}airport/breezenet/index.html" class="pill-tag">微风网络（¥8/月 200G专线）</a>
+                  <a href="${rel}airport/yinxingren/index.html" class="pill-tag">隐形人（纯IEPL专线）</a>
+                  <a href="${rel}airport/feiv/index.html" class="pill-tag">飞V（¥4.9/月 平价备用）</a>
+                  <a href="${rel}airport/feimaoyun/index.html" class="pill-tag">飞猫云（¥7/月 150G）</a>
+                </div>
               </div>
             </div>
           </article>
@@ -2150,9 +2207,8 @@ function buildBlogPosts() {
       targetFilePath: targetPath
     }), "utf-8");
   });
-  console.log(`Built: ${posts.length} blog subpages`);
+  console.log(`Built: ${posts.length} blog subpages (with Prev/Next links)`);
 }
-
 // -------------------------------------------------------------
 // 8. Generate Glossary Pages
 // -------------------------------------------------------------

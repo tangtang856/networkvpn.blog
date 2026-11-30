@@ -47,4 +47,48 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+
+  // 4. Interactive Category Pill Filter & Search for 105 Blog Articles
+  const blogSearchInput = document.getElementById("blogSearchInput");
+  const blogCardsContainer = document.getElementById("blogCardsContainer");
+  const filterPills = document.querySelectorAll(".filter-pill");
+
+  let currentCategory = "all";
+  let currentSearchQuery = "";
+
+  function filterBlogPosts() {
+    if (!blogCardsContainer) return;
+    const cards = blogCardsContainer.querySelectorAll(".article-list-item");
+    cards.forEach((card) => {
+      const cardCategory = card.getAttribute("data-category") || "";
+      const text = card.textContent.toLowerCase();
+
+      const matchCategory = currentCategory === "all" || cardCategory.includes(currentCategory);
+      const matchSearch = !currentSearchQuery || text.includes(currentSearchQuery);
+
+      if (matchCategory && matchSearch) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  if (filterPills.length > 0) {
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentCategory = pill.getAttribute("data-category") || "all";
+        filterBlogPosts();
+      });
+    });
+  }
+
+  if (blogSearchInput) {
+    blogSearchInput.addEventListener("input", (e) => {
+      currentSearchQuery = e.target.value.toLowerCase().trim();
+      filterBlogPosts();
+    });
+  }
 });
