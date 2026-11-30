@@ -1059,17 +1059,30 @@ function buildRankingPages() {
             <h2 class="section-title" style="font-size: 1.4rem;">上榜机场亮点深度解析</h2>
           </div>
           <div class="cards-grid">
-            ${sorted.slice(0, 6).map(a => `
-              <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem;">
-                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">${a.name}</h3>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.8rem;">${a.tagline}</p>
-                <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                  <strong>核心优势：</strong>
-                  <ul style="padding-left: 1.2rem; margin-top: 0.4rem;">
-                    ${a.advantages.slice(0, 2).map(adv => `<li>${adv}</li>`).join("")}
-                  </ul>
+            ${sorted.slice(0, 6).map((a, cardIdx) => `
+              <div class="airport-card">
+                <div class="card-badge">TOP ${cardIdx + 1} · ${a.statusLabel}</div>
+                <div class="card-header">
+                  <h3 class="airport-card-title">${a.name}</h3>
+                  ${a.coupon ? `<div style="margin: 0.25rem 0;"><span style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">优惠券: ${a.coupon}</span></div>` : ''}
+                  <p class="airport-tagline">${a.tagline}</p>
                 </div>
-                <div style="display: flex; gap: 0.5rem;">
+
+                <div class="price-box">
+                  <div>
+                    <span class="price-val">¥${a.startingPrice}</span>
+                    <span class="price-period"> / ${a.period}起</span>
+                  </div>
+                  <div class="price-sub">${a.traffic} · ¥${a.unitCost}/GB</div>
+                </div>
+
+                <ul class="card-features">
+                  <li><span class="feature-check">✓</span> <span><strong>骨干网络：</strong>${a.lineType}</span></li>
+                  <li><span class="feature-check">✓</span> <span><strong>晚高峰测速：</strong>${a.peakSpeed} (延迟 ${a.avgLatency})</span></li>
+                  <li><span class="feature-check">✓</span> <span><strong>核心优势：</strong>${a.advantages[0]}</span></li>
+                </ul>
+
+                <div class="card-actions">
                   <a href="${a.affUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">直达官网</a>
                   <a href="${rel}review/${a.slug}/index.html" class="btn btn-outline btn-sm">完整测评报告</a>
                 </div>
