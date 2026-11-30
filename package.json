@@ -1,0 +1,25 @@
+{
+  "name": "networkvpn-blog",
+  "version": "1.0.0",
+  "description": "NetworkVPN.blog - 2025 专业中文机场推荐与科学上网节点评测门户",
+  "main": "index.html",
+  "scripts": {
+    "build": "node scripts/build-site.js",
+    "audit": "node scripts/audit-seo.js",
+    "check-links": "node scripts/check-links.js",
+    "indexnow": "node scripts/submit-indexnow.js",
+    "test": "node scripts/audit-seo.js && node scripts/check-links.js"
+  },
+  "keywords": [
+    "机场推荐",
+    "机场节点",
+    "性价比机场",
+    "梯子推荐",
+    "vpn",
+    "vpn机场",
+    "vpn节点",
+    "vpn推荐"
+  ],
+  "author": "NetworkVPN.blog Editorial Team",
+  "license": "MIT"
+}

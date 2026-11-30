@@ -1,0 +1,33 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Transactional/Commercial,index.html,Homepage,P0,2025机场推荐与性价比节点测评指南 | NetworkVPN.blog,2025年优质机场推荐与科学上网节点选购指南
+梯子推荐,Commercial,index.html,Homepage,P0,2025机场推荐与性价比节点测评指南 | NetworkVPN.blog,2025年优质机场推荐与科学上网节点选购指南
+性价比机场,Commercial,recommend/budget/index.html,Category,P0,高性价比机场推荐 | 2025平价稳定梯子节点汇总,高性价比机场与平价翻墙梯子推荐清单
+稳定机场,Commercial,recommend/stable/index.html,Category,P0,高可用稳定机场推荐 | 晚高峰抗封锁专线节点选购,晚高峰零丢包与超稳定专线机场节点推荐
+机场节点,Informational/Commercial,airport/index.html,Hub,P0,2025全球高速机场节点大全与选购数据库,精选高速机场节点与主流线路数据库
+vpn,Informational,blog/what-is-airport-vs-vpn/index.html,Article,P1,机场与传统VPN有什么区别？技术原理解析与选购建议,深度解析：机场（Proxy）与传统商业VPN的核心区别
+vpn机场,Commercial,recommend/premium/index.html,Category,P1,优质VPN机场与高端IEPL专线节点推荐,高端专线VPN机场：超低延迟与外企商务级连接
+vpn节点,Informational/Commercial,ranking/overall/index.html,Ranking,P0,2025年度机场综合实力排行榜 | 顶级翻墙节点测评,2025年度机场节点综合实力排行榜
+vpn推荐,Commercial,ranking/value/index.html,Ranking,P0,2025最高性价比VPN与机场推荐排行榜,2025年度最高性价比梯子与节点排名榜单
+便宜机场,Transactional,ranking/budget/index.html,Ranking,P1,低预算平价机场排行榜 | 学生党百兆流量梯子,低预算平价机场与学生党备用梯子排行榜
+新手梯子,Informational,recommend/beginner/index.html,Category,P1,新手友好型机场推荐 | 一键客户端免配置教程,零基础新手入门机场与傻瓜式一键客户端推荐
+AI解锁机场,Commercial,recommend/ai/index.html,Category,P1,ChatGPT与Claude专用解锁机场节点推荐,针对OpenAI与Claude优化的原生IP高纯净度机场
+流媒体机场,Commercial,recommend/streaming/index.html,Category,P1,4K流媒体解锁机场推荐 | Netflix/Disney+/YouTube全速,Netflix/Disney+/YouTube 4K超高清流媒体解锁机场推荐
+机场横向比较,Commercial/Investigative,compare/index.html,Tool,P0,机场参数横向对比工具 | 价格/流量/线路实时比对,全网主流机场多维度参数横向比较工具
+Windows梯子教程,Informational,guides/windows/index.html,Guide,P1,Windows电脑端Clash与v2rayN配置教程,Windows系统科学上网客户端配置与节点导入图文教程
+Android梯子教程,Informational,guides/android/index.html,Guide,P1,安卓手机Clash Meta与v2rayNG设置教程,Android安卓手机科学上网客户端配置全攻略
+iOS梯子教程,Informational,guides/ios/index.html,Guide,P1,苹果iOS小火箭Shadowrocket配置教程,iPhone/iPad使用Shadowrocket与Loon配置节点教程
+macOS梯子教程,Informational,guides/macos/index.html,Guide,P1,Mac电脑端Clash Verge Rev安装与使用教程,macOS苹果电脑端科学上网客户端极速配置指南
+防跑路指南,Informational,blog/avoid-running-away-scams/index.html,Article,P1,如何防止机场跑路？买梯子防坑避雷与周期选择指南,如何识别跑路机场风险？资深玩家教你避开低价年付陷阱
+测速指南,Informational,blog/how-to-test-airport-speed-and-latency/index.html,Article,P1,如何科学测试机场速度与真实延迟？晚高峰测速方法,科学测试机场真实网速与晚高峰丢包率的标准方法
+协议解析,Informational,blog/shadowsocks-vmess-trojan-vless-protocols/index.html,Article,P1,Shadowsocks/Vmess/Trojan/VLESS协议全解析,代理协议大比拼：SS、Vmess、Trojan、VLESS哪种更安全稳定？
+专线解析,Informational,blog/airport-node-types-bgp-iplc-iepl/index.html,Article,P1,BGP、IPLC、IEPL内网专线全解与选购建议,什么是BGP、IPLC与IEPL？机场专线技术内幕与选购优缺点
+IPLC百科,Informational,glossary/iplc-iepl/index.html,Glossary,P2,什么是IPLC和IEPL专线？ | 科学上网术语百科,什么是IPLC与IEPL？不过GFW的内网物理专线原理解析
+Clash订阅百科,Informational,glossary/clash-subscription/index.html,Glossary,P2,什么是Clash订阅链接？如何更新与转换配置,什么是订阅链接？机场配置托管与自动更新原理解析
+流量倍率百科,Informational,glossary/traffic-multiplier/index.html,Glossary,P2,什么是机场节点倍率？0.1倍率到3倍率如何计算,节点倍率详解：0.1x与3x如何折算实际使用流量
+DNS泄漏百科,Informational,glossary/dns-leak/index.html,Glossary,P2,什么是DNS泄漏？如何检测与修复代理DNS污染,DNS泄漏防范：如何确保翻墙流量的绝对隐私与无污染解析
+分流规则百科,Informational,glossary/rule-routing/index.html,Glossary,P2,什么是分流规则？PAC与GeoIP智能路由原理解析,分流规则详解：国内直连与国外代理的分流机制
+飞鸟云评测,Commercial/Investigative,review/feiniao/index.html,Review,P0,飞鸟云机场深度评测 | 晚高峰专线测速与流媒体解锁体验,飞鸟云机场深度评测：全专线接入与超低延迟晚高峰表现
+极客云评测,Commercial/Investigative,review/jike/index.html,Review,P0,极客云机场深度评测 | 老牌BGP隧道与性价比套餐解析,极客云机场深度评测：老牌中转机场的稳定度与套餐全景分析
+跨岛云评测,Commercial/Investigative,review/kuadao/index.html,Review,P0,跨岛云机场深度评测 | 原生IP纯净度与AI高负载表现,跨岛云机场深度评测：专为ChatGPT/Claude与流媒体优化的原生节点
+乌云网络评测,Commercial/Investigative,review/wuyun/index.html,Review,P0,乌云网络机场深度评测 | 平价大流量套餐实测,乌云网络机场深度评测：高性价比大流量梯子的性能与限制
+星速专线评测,Commercial/Investigative,review/xingsu/index.html,Review,P0,星速专线机场深度评测 | 企业级IEPL内网稳定性测评,星速专线机场深度评测：企业级IEPL无视网络波动的顶级表现

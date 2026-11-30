@@ -1,0 +1,10 @@
+# robots.txt for https://networkvpn.blog
+User-agent: *
+Allow: /
+
+# Exclude internal technical resources
+Disallow: /scripts/
+Disallow: /src/
+
+# Sitemap Declaration
+Sitemap: https://networkvpn.blog/sitemap.xml
